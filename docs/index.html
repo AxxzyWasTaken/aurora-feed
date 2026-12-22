@@ -1200,7 +1200,7 @@
     <section class="mast" aria-label="Report summary">
       <div class="mast-meta">
         <span class="eyebrow">Real-Silicon Power Efficiency Report · Public Telemetry</span>
-        <span class="sync-stamp">Synced 2026-12-22 19:57 UTC</span>
+        <span class="sync-stamp">Synced 2026-12-22 20:04 UTC</span>
       </div>
       <h1>M4 Max on Linux: <span class="nowrap">15.5 W <span class="arrow">→</span> <span class="after">2.54 W</span></span></h1>
       <p class="deck">
@@ -1637,26 +1637,26 @@
 
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">Aurora Endurance Mode</span>
-            <span class="panel-scope">amber-monochrome · Omarchy</span>
+            <span class="panel-title">CPU Scheduler, CLPC &amp; Daemons</span>
+            <span class="panel-scope">cpufreq · EAS · clpc · userspace</span>
           </div>
-          <div class="card-db" aria-label="Endurance mode targets">
-            <div class="micro-row" style="--b:92%;--a:52%;--l:52%;--w:40%">
-              <span class="micro-name">Scroll 48/60 Hz</span>
+          <div class="card-db" aria-label="CPU scheduler and daemon idle wakeups">
+            <div class="micro-row" style="--b:90%;--a:8%;--l:8%;--w:82%">
+              <span class="micro-name">Idle daemon sw/s</span>
               <span class="micro-track"><i class="micro-rail"></i><i class="micro-stem"></i><i class="micro-dot before"></i><i class="micro-dot after"></i></span>
-              <span class="micro-val"><span class="before-v">7.0</span> → <b>~4.0 W</b></span>
+              <span class="micro-val"><span class="before-v">8.7</span> → <b>0.0 sw/s</b></span>
             </div>
-            <div class="micro-row" style="--b:96%;--a:4%;--l:4%;--w:92%">
-              <span class="micro-name">Lit wallpaper px</span>
+            <div class="micro-row" style="--b:84%;--a:30%;--l:30%;--w:54%">
+              <span class="micro-name">CLPC idle DCS</span>
               <span class="micro-track"><i class="micro-rail"></i><i class="micro-stem"></i><i class="micro-dot before"></i><i class="micro-dot after"></i></span>
-              <span class="micro-val"><span class="before-v">100%</span> → <b>0.14%</b></span>
+              <span class="micro-val"><span class="before-v">DCS 2</span> → <b>DCS 0</b></span>
             </div>
           </div>
           <ul>
-            <li><strong>99.86% pure-black mini-LED wallpaper:</strong> Stark amber-monochrome palette keeps local-dimming zones dark to minimize <code>PDBR</code> draw.</li>
-            <li><strong>E-core pinning + <code>1.26 GHz</code> P-core floor:</strong> Steers interactive desktop tasks onto E-cores and prevents 4.5 GHz / <code>DCS 5</code> boost spikes.</li>
-            <li><strong><code>48 / 60 Hz</code> panel switch + auto-dim:</strong> Cuts active scroll display/GPU work nearly in half alongside compositor blur/shadow/animation stripping.</li>
-            <li><strong>Byte-exact atomic state restore:</strong> 1-click Omarchy CLI &amp; Quickshell toggle snapshots and restores every setting cleanly on exit.</li>
+            <li><strong>Cluster-park <code>verify_timer</code> &amp; deferred unpark (<code>#7641</code>):</strong> Cancels stale DVFS timers before idle-park gates so P-clusters sleep cleanly across WFI/retention windows.</li>
+            <li><strong>E-core steering (<code>#7638</code>–<code>#7640</code>):</strong> Routes <code>apple-aic</code> IRQs, <code>psimon</code> RT workers (<code>kthread_affine_preferred</code>), and zero-util EAS wakes away from idle big cores.</li>
+            <li><strong>T6041 CLPC <code>min_freq → DCS 0</code> (<code>#7645</code>):</strong> Lowers idle memory-fabric floor on T6041 while preserving peak boost and BORE <code>7.0.2</code> interactive latency.</li>
+            <li><strong>0 Hz idle daemons &amp; unbound workqueues:</strong> Restored <code>workqueue/cpumask=3fff</code> on <code>drm_aurora</code> and silenced idle polling in <code>ane-spotlightd</code> (<code>ane-apps#1</code>) and <code>aurora-settingsd</code>.</li>
           </ul>
         </div>
       </div>
@@ -1726,7 +1726,7 @@
       <div class="flexhead">
         <h2 id="h-ledger">Public Engineering Ledger</h2>
         <div class="ledger-tally">
-          <b>3</b> milestones · <b>47</b> merged · <b>53</b> open · 103 entries
+          <b>2</b> milestones · <b>47</b> merged · <b>53</b> open · 102 entries
         </div>
       </div>
       <p class="section-lead">
@@ -1745,7 +1745,7 @@
           <button class="filter-btn" data-filter="merged" type="button">Merged</button>
         </div>
         <input class="ledger-search" id="feed-search" type="search" placeholder="Search PR #, repo, keyword…" aria-label="Search engineering ledger">
-        <span class="count-note" id="visible-count">Showing 103 of 103</span>
+        <span class="count-note" id="visible-count">Showing 102 of 102</span>
       </div>
 
       <div class="ledger" id="feed">
@@ -1880,18 +1880,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-22T19:02:16Z" title="2026-12-22 19:02 UTC">2026-12-22</time>
-      </article>
-      <article class="ledger-row is-milestone" id="milestone-aurora-endurance-mode" data-tags="milestone omarchy power" data-search="omarchy aurora endurance mode (amber-monochrome) built a 1-click stark amber-monochrome ultra low power mode for omarchy with atomic state-restore cli and quickshell bar widget. 99.86% pure-black mini-led wallpaper for minimal backlight zone draw automatic 60 hz / 48 hz display refresh rate switching switches system profile to power-saver with atomic state-restore cli integrated 1-click quickshell status bar toggle widget milestone omarchy power">
-        <div class="ledger-status"><span class="pill pill-milestone">MILESTONE</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omarchy</span>
-            <a class="ledger-title" href="https://axxzywastaken.github.io/aurora-feed/#milestone-aurora-endurance-mode">Aurora Endurance Mode (amber-monochrome)</a>
-          </div>
-          <p class="ledger-summary">Built a 1-click stark amber-monochrome Ultra Low Power mode for Omarchy with atomic state-restore CLI and Quickshell bar widget.</p>
-          <ul class="ledger-details"><li>99.86% pure-black mini-LED wallpaper for minimal backlight zone draw</li><li>Automatic 60 Hz / 48 Hz display refresh rate switching</li><li>Switches system profile to power-saver with atomic state-restore CLI</li><li>Integrated 1-click Quickshell status bar toggle widget</li></ul>
-        </div>
-        <time class="ledger-date" datetime="2026-12-22T19:00:00Z" title="2026-12-22 19:00 UTC">2026-12-22</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7645" data-tags="linux open" data-search="aurora-silicon/linux#7645 soc: apple: clpc: refine t6041 dcs/soc ladder, stepped hold decay, and min_freq q=0 refine t6041 (m4 max) cpu memory/fabric floor mapping, stepped hold decay, and idle min_freq quartile mapping while keeping all other socs (t8132, t8140, t6040, t8142, t8152, t6050) untouched: - dcs/soc ladder…  linux open">
         <div class="ledger-status"><span class="pill pill-open">OPEN</span></div>

@@ -2147,26 +2147,26 @@ REPORT_BODY = """
 
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">Aurora Endurance Mode</span>
-            <span class="panel-scope">amber-monochrome · Omarchy</span>
+            <span class="panel-title">CPU Scheduler, CLPC &amp; Daemons</span>
+            <span class="panel-scope">cpufreq · EAS · clpc · userspace</span>
           </div>
-          <div class="card-db" aria-label="Endurance mode targets">
-            <div class="micro-row" style="--b:92%;--a:52%;--l:52%;--w:40%">
-              <span class="micro-name">Scroll 48/60 Hz</span>
+          <div class="card-db" aria-label="CPU scheduler and daemon idle wakeups">
+            <div class="micro-row" style="--b:90%;--a:8%;--l:8%;--w:82%">
+              <span class="micro-name">Idle daemon sw/s</span>
               <span class="micro-track"><i class="micro-rail"></i><i class="micro-stem"></i><i class="micro-dot before"></i><i class="micro-dot after"></i></span>
-              <span class="micro-val"><span class="before-v">7.0</span> → <b>~4.0 W</b></span>
+              <span class="micro-val"><span class="before-v">8.7</span> → <b>0.0 sw/s</b></span>
             </div>
-            <div class="micro-row" style="--b:96%;--a:4%;--l:4%;--w:92%">
-              <span class="micro-name">Lit wallpaper px</span>
+            <div class="micro-row" style="--b:84%;--a:30%;--l:30%;--w:54%">
+              <span class="micro-name">CLPC idle DCS</span>
               <span class="micro-track"><i class="micro-rail"></i><i class="micro-stem"></i><i class="micro-dot before"></i><i class="micro-dot after"></i></span>
-              <span class="micro-val"><span class="before-v">100%</span> → <b>0.14%</b></span>
+              <span class="micro-val"><span class="before-v">DCS 2</span> → <b>DCS 0</b></span>
             </div>
           </div>
           <ul>
-            <li><strong>99.86% pure-black mini-LED wallpaper:</strong> Stark amber-monochrome palette keeps local-dimming zones dark to minimize <code>PDBR</code> draw.</li>
-            <li><strong>E-core pinning + <code>1.26 GHz</code> P-core floor:</strong> Steers interactive desktop tasks onto E-cores and prevents 4.5 GHz / <code>DCS 5</code> boost spikes.</li>
-            <li><strong><code>48 / 60 Hz</code> panel switch + auto-dim:</strong> Cuts active scroll display/GPU work nearly in half alongside compositor blur/shadow/animation stripping.</li>
-            <li><strong>Byte-exact atomic state restore:</strong> 1-click Omarchy CLI &amp; Quickshell toggle snapshots and restores every setting cleanly on exit.</li>
+            <li><strong>Cluster-park <code>verify_timer</code> &amp; deferred unpark (<code>#7641</code>):</strong> Cancels stale DVFS timers before idle-park gates so P-clusters sleep cleanly across WFI/retention windows.</li>
+            <li><strong>E-core steering (<code>#7638</code>–<code>#7640</code>):</strong> Routes <code>apple-aic</code> IRQs, <code>psimon</code> RT workers (<code>kthread_affine_preferred</code>), and zero-util EAS wakes away from idle big cores.</li>
+            <li><strong>T6041 CLPC <code>min_freq → DCS 0</code> (<code>#7645</code>):</strong> Lowers idle memory-fabric floor on T6041 while preserving peak boost and BORE <code>7.0.2</code> interactive latency.</li>
+            <li><strong>0 Hz idle daemons &amp; unbound workqueues:</strong> Restored <code>workqueue/cpumask=3fff</code> on <code>drm_aurora</code> and silenced idle polling in <code>ane-spotlightd</code> (<code>ane-apps#1</code>) and <code>aurora-settingsd</code>.</li>
           </ul>
         </div>
       </div>

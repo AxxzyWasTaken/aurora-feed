@@ -5,7 +5,7 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 19:57:04 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:04:55 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>[OPEN] aurora-silicon/linux#7651: hwmon: macsmc: add short per-sensor temperature TTL cache</title>
@@ -134,20 +134,6 @@ Intersect the requested mask_val with aic_irq_cpus inside aic2_routed_irq_set_af
       <description>aurora-silicon/linux#7640 (OPEN)
 
 Avoid pinning zero-utilization (!task_util_est(p) &amp;&amp; p_util_min == 0) idle wakes onto idle big CPUs in find_energy_efficient_cpu(): - Previously, find_energy_efficient_cpu() returned prev_cpu immediately when…</description>
-    </item>
-    <item>
-      <title>Aurora Endurance Mode (amber-monochrome)</title>
-      <link>https://axxzywastaken.github.io/aurora-feed/#milestone-aurora-endurance-mode</link>
-      <guid isPermaLink="false">milestone:aurora-endurance-mode-2026-12-22</guid>
-      <pubDate>Tue, 22 Dec 2026 19:00:00 GMT</pubDate>
-      <category>milestone</category>
-      <category>omarchy</category>
-      <category>power</category>
-      <description>Built a 1-click stark amber-monochrome Ultra Low Power mode for Omarchy with atomic state-restore CLI and Quickshell bar widget.
-- 99.86% pure-black mini-LED wallpaper for minimal backlight zone draw
-- Automatic 60 Hz / 48 Hz display refresh rate switching
-- Switches system profile to power-saver with atomic state-restore CLI
-- Integrated 1-click Quickshell status bar toggle widget</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7645: soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and min_freq q=0</title>
