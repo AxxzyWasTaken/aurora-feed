@@ -1718,7 +1718,7 @@ REPORT_BODY = """
         <strong>Mesa</strong>, and <strong>Hyprland</strong> on a 16-inch Apple M4 Max. Static desktop idle now lands
         within <strong>~100 mW</strong> of the lit mini-LED hardware floor (<strong>-47%</strong> under macOS), zero-GPU
         hardware underlay slashes windowed 1080p60 playback by <strong>-64%</strong>, and continuous 120fps scrolling
-        drops <strong>-55%</strong> — with zero peak 3D throughput regression.
+        drops <strong>-60%</strong> — with zero peak 3D throughput regression.
       </p>
       <div class="dateline" aria-label="Hardware test parameters">
         <span>Apple M4 Max (J616C · T6041)</span>
@@ -1739,8 +1739,8 @@ REPORT_BODY = """
         <div class="hero-lbl"><b>Idle Battery Runtime</b> · 99.6 Wh</div>
       </div>
       <div class="hero-stat" role="listitem">
-        <div class="hero-num">-55%</div>
-        <div class="hero-lbl"><b>120fps Scroll</b> · 15.5 W → 7.0 W</div>
+        <div class="hero-num">-60%</div>
+        <div class="hero-lbl"><b>120fps Scroll</b> · 15.5 W → 6.2 W</div>
       </div>
       <div class="hero-stat accent-ink" role="listitem">
         <div class="hero-num">4962</div>
@@ -1828,18 +1828,18 @@ REPORT_BODY = """
           </div>
         </div>
 
-        <div class="db-row db-grid-cols" style="--w-b:96.88%;--w-a:43.75%;--w-l:43.75%;--w-w:53.13%;--h-b:16.00%;--h-a:35.50%;--h-l:16.00%;--h-w:19.50%">
+        <div class="db-row db-grid-cols" style="--w-b:96.88%;--w-a:38.75%;--w-l:38.75%;--w-w:58.13%;--h-b:16.00%;--h-a:40.25%;--h-l:16.00%;--h-w:24.25%">
           <div class="db-name">
             <strong>120fps Nonstop Scroll</strong>
-            <small>fps=120 long=0 · DCS 0 / SOC 0</small>
+            <small>min 6.07 W · host_gpu 30‰ · DCS 0 / SOC 0</small>
           </div>
           <div class="db-track" aria-hidden="true">
             <i class="db-rail"></i><i class="db-ref"></i><i class="db-stem"></i>
             <i class="db-dot before"></i><i class="db-dot after"></i>
           </div>
           <div class="db-val">
-            <span class="u-w"><span class="before-v">15.50</span> → <b>7.00 W</b><span class="save">-55%</span></span>
-            <span class="u-h"><span class="before-v">6.4</span> → <b>14.2 h</b><span class="save">+7.8 h</span></span>
+            <span class="u-w"><span class="before-v">15.50</span> → <b>6.20 W</b><span class="save">-60%</span></span>
+            <span class="u-h"><span class="before-v">6.4</span> → <b>16.1 h</b><span class="save">+9.7 h</span></span>
           </div>
         </div>
 
@@ -1912,17 +1912,17 @@ REPORT_BODY = """
         <div class="rail-row">
           <div class="rail-label">
             <strong>120fps Nonstop Scroll</strong>
-            <small>PSTR 6.98 W · Batt 7.00 W</small>
+            <small>PSTR 6.20 W · min 6.07 W</small>
           </div>
           <div class="rail-track" aria-label="120fps scroll rail breakdown">
-            <div class="rail-seg c-psvr" data-rail="psvr" style="--w:36.27%" title="PSVR GPU/Fabric: 2.72 W">2.72 W</div>
-            <div class="rail-seg c-soc" data-rail="soc" style="--w:9.60%" title="PHPC non-PSVR: 0.72 W"></div>
-            <div class="rail-seg c-dram" data-rail="dram" style="--w:15.73%" title="PPMC+PPSC DRAM: 1.18 W">1.18 W</div>
-            <div class="rail-seg c-panel" data-rail="panel" style="--w:26.40%" title="PMVC Panel/3.8V: 1.98 W">1.98 W</div>
-            <div class="rail-seg c-pdbr" data-rail="pdbr" style="--w:8.67%" title="PDBR Backlight: 0.65 W"></div>
-            <div class="rail-seg c-aux" data-rail="aux" style="--w:2.00%" title="P5SR 5V Aux: 0.15 W"></div>
+            <div class="rail-seg c-psvr" data-rail="psvr" style="--w:24.80%" title="PSVR GPU/Fabric: 1.86 W">1.86 W</div>
+            <div class="rail-seg c-soc" data-rail="soc" style="--w:11.33%" title="PHPC non-PSVR: 0.85 W"></div>
+            <div class="rail-seg c-dram" data-rail="dram" style="--w:16.13%" title="PPMC+PPSC DRAM: 1.21 W">1.21 W</div>
+            <div class="rail-seg c-panel" data-rail="panel" style="--w:28.27%" title="PMVC Panel/3.8V: 2.12 W">2.12 W</div>
+            <div class="rail-seg c-pdbr" data-rail="pdbr" style="--w:8.53%" title="PDBR Backlight: 0.64 W"></div>
+            <div class="rail-seg c-aux" data-rail="aux" style="--w:4.53%" title="P5SR 5V Aux: 0.34 W"></div>
           </div>
-          <div class="rail-total">6.98 W<small>716.5 IRQ/s</small></div>
+          <div class="rail-total">6.20 W<small>484.0 IRQ/s</small></div>
         </div>
 
         <div class="rail-scale" aria-hidden="true">
@@ -1969,7 +1969,7 @@ REPORT_BODY = """
               <td><span class="r-a win">2.62 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">3.43 W</span><span class="r-d">+0.81 W</span></td>
               <td><span class="r-a">3.81 W</span><span class="r-d">+1.19 W</span></td>
-              <td><span class="r-a">6.98 W</span><span class="r-d">+4.36 W</span></td>
+              <td><span class="r-a win">6.20 W</span><span class="r-d">+3.58 W</span></td>
             </tr>
             <tr>
               <td>Battery</td>
@@ -1977,7 +1977,7 @@ REPORT_BODY = """
               <td><span class="r-a win">2.56 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a win">3.21 W</span><span class="r-d win">+0.65 W</span></td>
               <td><span class="r-a">3.89 W</span><span class="r-d">+1.33 W</span></td>
-              <td><span class="r-a">7.00 W</span><span class="r-d">+4.44 W</span></td>
+              <td><span class="r-a win">6.20 W</span><span class="r-d">+3.64 W</span></td>
             </tr>
             <tr>
               <td>PHPC</td>
@@ -1985,7 +1985,7 @@ REPORT_BODY = """
               <td><span class="r-a">1.13 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">1.26 W</span><span class="r-d cool">+0.13 W</span></td>
               <td><span class="r-a">1.78 W</span><span class="r-d">+0.65 W</span></td>
-              <td><span class="r-a">3.44 W</span><span class="r-d">+2.31 W</span></td>
+              <td><span class="r-a">2.71 W</span><span class="r-d">+1.58 W</span></td>
             </tr>
             <tr class="nested">
               <td>↳ PSVR</td>
@@ -1993,7 +1993,7 @@ REPORT_BODY = """
               <td><span class="r-a">0.73 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a win">0.77 W</span><span class="r-d win">+0.04 W</span></td>
               <td><span class="r-a">1.31 W</span><span class="r-d">+0.58 W</span></td>
-              <td><span class="r-a">2.72 W</span><span class="r-d">+1.99 W</span></td>
+              <td><span class="r-a">1.86 W</span><span class="r-d">+1.13 W</span></td>
             </tr>
             <tr>
               <td>PMVC</td>
@@ -2001,7 +2001,7 @@ REPORT_BODY = """
               <td><span class="r-a">1.27 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">1.58 W</span><span class="r-d">+0.31 W</span></td>
               <td><span class="r-a">1.60 W</span><span class="r-d">+0.33 W</span></td>
-              <td><span class="r-a">3.16 W</span><span class="r-d">+1.89 W</span></td>
+              <td><span class="r-a">3.33 W</span><span class="r-d">+2.06 W</span></td>
             </tr>
             <tr class="nested">
               <td>↳ PPMC+PPSC</td>
@@ -2009,7 +2009,7 @@ REPORT_BODY = """
               <td><span class="r-a">0.54 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">0.67 W</span><span class="r-d">+0.13 W</span></td>
               <td><span class="r-a">0.71 W</span><span class="r-d">+0.17 W</span></td>
-              <td><span class="r-a">1.18 W</span><span class="r-d">+0.64 W</span></td>
+              <td><span class="r-a">1.21 W</span><span class="r-d">+0.67 W</span></td>
             </tr>
             <tr>
               <td>PDBR</td>
@@ -2017,7 +2017,7 @@ REPORT_BODY = """
               <td><span class="r-a">0.36 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">0.57 W</span><span class="r-d">+0.21 W</span></td>
               <td><span class="r-a">0.57 W</span><span class="r-d">+0.21 W</span></td>
-              <td><span class="r-a">0.65 W</span><span class="r-d">+0.29 W</span></td>
+              <td><span class="r-a">0.64 W</span><span class="r-d">+0.28 W</span></td>
             </tr>
             <tr>
               <td>P5SR</td>
@@ -2025,7 +2025,7 @@ REPORT_BODY = """
               <td><span class="r-a">0.09 W</span><span class="r-d muted">base</span></td>
               <td><span class="r-a">0.09 W</span><span class="r-d muted">0.00 W</span></td>
               <td><span class="r-a">0.09 W</span><span class="r-d muted">0.00 W</span></td>
-              <td><span class="r-a">0.15 W</span><span class="r-d">+0.06 W</span></td>
+              <td><span class="r-a">0.34 W</span><span class="r-d">+0.25 W</span></td>
             </tr>
             <tr>
               <td>GPU IRQ/s</td>
@@ -2033,7 +2033,7 @@ REPORT_BODY = """
               <td class="cool">0.0 /s</td>
               <td class="win">0.9 /s</td>
               <td>178.8 /s</td>
-              <td>716.5 /s</td>
+              <td>484.0 /s</td>
             </tr>
           </tbody>
         </table>
@@ -2126,10 +2126,10 @@ REPORT_BODY = """
             <span class="panel-scope">drm/aurora · Mesa · Hyprland</span>
           </div>
           <div class="card-db" aria-label="GPU and compositor improvements">
-            <div class="micro-row" style="--b:96%;--a:43%;--l:43%;--w:53%">
+            <div class="micro-row" style="--b:96%;--a:38%;--l:38%;--w:58%">
               <span class="micro-name">120fps Scroll</span>
               <span class="micro-track"><i class="micro-rail"></i><i class="micro-stem"></i><i class="micro-dot before"></i><i class="micro-dot after"></i></span>
-              <span class="micro-val"><span class="before-v">15.5</span> → <b>7.0 W</b></span>
+              <span class="micro-val"><span class="before-v">15.5</span> → <b>6.2 W</b></span>
             </div>
             <div class="micro-row is-parity" style="--b:88%;--a:88%;--l:88%;--w:0%">
               <span class="micro-name">glmark2 3D</span>
@@ -2141,7 +2141,7 @@ REPORT_BODY = """
             <li><strong>Continuous &amp; graded CLPC effort:</strong> Smooth <code>schedutil</code> GPU effort + stepped T6041 <code>DCS 0 / SOC 0</code> decay cut light-load voltage while keeping <code>q=3</code> peak hold intact.</li>
             <li><strong>ABI-safe Hyprland <code>23.10</code> (0 header changes):</strong> 32 px TBDR damage snap, opaque rounded interior blend skip, 0 Hz idle timers, and paused underlay demotion.</li>
             <li><strong>Honest rejection of <code>LINEAR</code> RGB underlay:</strong> Uncompressed full-window scroll surfaces added <strong>+0.65 W</strong> DRAM bandwidth and broke <code>dp3</code>/sRGB color parity — dropped cleanly.</li>
-            <li><strong>Next target (Mesa):</strong> Eliminating 3–6 redundant multi-context atlas upload and stale timeline CDM copy passes per scroll frame.</li>
+            <li><strong>Hyprland layer <code>xray</code> blur fix (<code>omarchy-pkgs#6340</code>):</strong> Fixed missing <code>hasValue()</code> on layer <code>xray</code> rules, cutting compositor passes <strong>9 → 1/frame</strong> (22× less GPU time, <code>host_gpu 103‰ → 30‰</code>, <strong>-1.0 W</strong> on scroll).</li>
           </ul>
         </div>
 

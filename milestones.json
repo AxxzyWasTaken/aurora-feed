@@ -11,7 +11,7 @@
       "Static idle: 3.49 W -> 2.54-2.57 W (~39h runtime, -47% vs macOS)",
       "Windowed mpv 1080p60 HW underlay: 8.83 W -> 3.21 W (~31h, 0.9 GPU IRQ/s)",
       "Browser 1080p60 playback: 8.50 W -> 3.81-3.97 W (~25.5h)",
-      "120fps continuous scroll: 15.50 W -> ~7.0 W (fps=120, long=0)"
+      "120fps continuous scroll: 15.50 W -> 6.20 W (min 6.07 W, -60%, 9 -> 1 Hyprland passes/frame, host_gpu 30 permille)"
     ]
   },
   {

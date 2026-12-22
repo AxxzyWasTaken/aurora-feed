@@ -5,8 +5,73 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 20:04:55 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:45:51 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7426: drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7426</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7426</guid>
+      <pubDate>Tue, 22 Dec 2026 21:44:38 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7426 (OPEN)
+
+Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while permitting a three-surface layout ( ) on J616c (t6041-j616c.dts) that advertises surface 2 as a linear-only DRM_PLANE_TYPE_OVERLA…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7637: drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7637</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7637</guid>
+      <pubDate>Tue, 22 Dec 2026 21:41:12 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7637 (OPEN)
+
+Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
+      <pubDate>Tue, 22 Dec 2026 21:40:24 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6340 (OPEN)
+
+100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/fex#45: LookupCache/JIT: 2-way set-associative L1 cache</title>
+      <link>https://github.com/aurora-silicon/fex/pull/45</link>
+      <guid isPermaLink="false">pr:aurora-silicon/fex#45</guid>
+      <pubDate>Tue, 22 Dec 2026 21:12:18 GMT</pubDate>
+      <category>merged</category>
+      <description>aurora-silicon/fex#45 (MERGED)
+
+What Use two ways per 32-byte set in FEXCore’s per-thread L1 block cache. The first probe stays inline. The second probe runs in the cold path before falling back to the dispatcher. Resize, refill and invalida…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7640: sched/fair: avoid keeping zero-util idle wakes pinned to idle big CPUs in EAS</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7640</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7640</guid>
+      <pubDate>Tue, 22 Dec 2026 20:50:59 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7640 (OPEN)
+
+Avoid pinning zero-utilization (!task_util_est(p) &amp;&amp; p_util_min == 0) idle wakes onto idle big CPUs in find_energy_efficient_cpu(): - Previously, find_energy_efficient_cpu() returned prev_cpu immediately when…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7628: drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7628</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7628</guid>
+      <pubDate>Tue, 22 Dec 2026 20:50:55 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7628 (OPEN)
+
+Split the fixed DP2HDMI converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a T6041 exter…</description>
+    </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7651: hwmon: macsmc: add short per-sensor temperature TTL cache</title>
       <link>https://github.com/aurora-silicon/linux/pull/7651</link>
@@ -63,7 +128,7 @@ Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where li
 - Static idle: 3.49 W -&gt; 2.54-2.57 W (~39h runtime, -47% vs macOS)
 - Windowed mpv 1080p60 HW underlay: 8.83 W -&gt; 3.21 W (~31h, 0.9 GPU IRQ/s)
 - Browser 1080p60 playback: 8.50 W -&gt; 3.81-3.97 W (~25.5h)
-- 120fps continuous scroll: 15.50 W -&gt; ~7.0 W (fps=120, long=0)</description>
+- 120fps continuous scroll: 15.50 W -&gt; 6.20 W (min 6.07 W, -60%, 9 -&gt; 1 Hyprland passes/frame, host_gpu 30 permille)</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7636: drm/apple: batch IOMFB RTKit messages via recv_message_early ring</title>
@@ -75,27 +140,6 @@ Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where li
       <description>aurora-silicon/linux#7636 (OPEN)
 
 Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7637: drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7637</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7637</guid>
-      <pubDate>Tue, 22 Dec 2026 19:22:25 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7637 (OPEN)
-
-Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/fex#45: LookupCache/JIT: 2-way set-associative L1 cache</title>
-      <link>https://github.com/aurora-silicon/fex/pull/45</link>
-      <guid isPermaLink="false">pr:aurora-silicon/fex#45</guid>
-      <pubDate>Tue, 22 Dec 2026 19:22:08 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/fex#45 (OPEN)
-
-What Use two ways per 32-byte set in FEXCore’s per-thread L1 block cache. The first probe stays inline. The second probe runs in the cold path before falling back to the dispatcher. Resize, refill and invalida…</description>
     </item>
     <item>
       <title>Global Battery PR Sweep (17 PRs)</title>
@@ -123,17 +167,6 @@ What Use two ways per 32-byte set in FEXCore’s per-thread L1 block cache. The 
       <description>aurora-silicon/linux#7638 (OPEN)
 
 Intersect the requested mask_val with aic_irq_cpus inside aic2_routed_irq_set_affinity() instead of unconditionally overwriting effective_affinity with the full aic_irq_cpus mask: - AICv2+ hardware cannot stee…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7640: sched/fair: avoid keeping zero-util idle wakes pinned to idle big CPUs in EAS</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7640</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7640</guid>
-      <pubDate>Tue, 22 Dec 2026 19:02:16 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7640 (OPEN)
-
-Avoid pinning zero-utilization (!task_util_est(p) &amp;&amp; p_util_min == 0) idle wakes onto idle big CPUs in find_energy_efficient_cpu(): - Previously, find_energy_efficient_cpu() returned prev_cpu immediately when…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7645: soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and min_freq q=0</title>
@@ -202,17 +235,6 @@ Prefer lowest-capacity housekeeping CPUs when spawning psimon RT poll workers on
 Add a census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers at most 8 audited unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains (fpwm1, fpwm2, i2c5, i2c7, d…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7628: drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7628</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7628</guid>
-      <pubDate>Tue, 22 Dec 2026 18:21:12 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7628 (OPEN)
-
-Split the fixed DP2HDMI converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a T6041 exter…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#7631: arm64: dts: apple: t6041-j614c-j616c: enable SN012776 shutdown-dance</title>
       <link>https://github.com/aurora-silicon/linux/pull/7631</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7631</guid>
@@ -224,17 +246,6 @@ Split the fixed DP2HDMI converter rail power-down out of t6041_ext_idle onto a s
 Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping SDZ-supp…</description>
     </item>
     <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
-      <pubDate>Tue, 22 Dec 2026 18:01:29 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6340 (OPEN)
-
-100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</description>
-    </item>
-    <item>
       <title>[OPEN] AxxzyWasTaken/ane-apps#1: ane-spotlightd: stop 5s idle /proc and systemctl polling when Clipstral is inactive</title>
       <link>https://github.com/AxxzyWasTaken/ane-apps/pull/1</link>
       <guid isPermaLink="false">pr:AxxzyWasTaken/ane-apps#1</guid>
@@ -243,17 +254,6 @@ Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {lef
       <description>AxxzyWasTaken/ane-apps#1 (OPEN)
 
 Eliminates idle background polling in ane-spotlightd (cmd/ane-spotlightd/main.go) when Clipstral is inactive: - Replaces the unconditional 5-second background ticker with an on-demand timer armed only while Cl…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7426: drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7426</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7426</guid>
-      <pubDate>Tue, 22 Dec 2026 17:50:51 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7426 (OPEN)
-
-Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while permitting a three-surface layout ( ) on J616c (t6041-j616c.dts) that advertises surface 2 as a linear-only DRM_PLANE_TYPE_OVERLA…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7469: drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</title>
