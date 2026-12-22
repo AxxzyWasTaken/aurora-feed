@@ -5,13 +5,13 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 21:45:51 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:00:41 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>[OPEN] aurora-silicon/linux#7426: drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</title>
       <link>https://github.com/aurora-silicon/linux/pull/7426</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7426</guid>
-      <pubDate>Tue, 22 Dec 2026 21:44:38 GMT</pubDate>
+      <pubDate>Tue, 22 Dec 2026 21:54:02 GMT</pubDate>
       <category>linux</category>
       <category>open</category>
       <description>aurora-silicon/linux#7426 (OPEN)
@@ -22,7 +22,7 @@ Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while 
       <title>[OPEN] aurora-silicon/linux#7637: drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</title>
       <link>https://github.com/aurora-silicon/linux/pull/7637</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7637</guid>
-      <pubDate>Tue, 22 Dec 2026 21:41:12 GMT</pubDate>
+      <pubDate>Tue, 22 Dec 2026 21:50:51 GMT</pubDate>
       <category>linux</category>
       <category>open</category>
       <description>aurora-silicon/linux#7637 (OPEN)
@@ -33,7 +33,7 @@ Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip syntheti
       <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
       <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
       <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
-      <pubDate>Tue, 22 Dec 2026 21:40:24 GMT</pubDate>
+      <pubDate>Tue, 22 Dec 2026 21:46:29 GMT</pubDate>
       <category>omarchy</category>
       <category>open</category>
       <description>omacom/omarchy-pkgs#6340 (OPEN)
