@@ -1,0 +1,44 @@
+name: Update Aurora Feed
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-aurora-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build feed and site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/build_feed.py
+          python3 -c 'import xml.etree.ElementTree as ET; ET.parse("docs/feed.xml"); ET.parse("docs/atom.xml"); print("XML valid")'
+
+      - name: Commit updated docs
+        run: |
+          git config user.name "AxxzyWasTaken"
+          git config user.email "axxzytte@gmail.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No feed changes."
+          else
+            git commit -m "chore(feed): refresh public RSS/Atom feed and changelog"
+            git push
+          fi

@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
+  <meta name="description" content="Live changelog and RSS/Atom feed for AxxzyWasTaken&#x27;s public Aurora Apple Silicon Linux, Mesa, and Omarchy engineering work.">
+  <meta name="theme-color" content="#000000">
+  <link rel="alternate" type="application/rss+xml" title="AxxzyWasTaken // Aurora Apple Silicon Feed (RSS 2.0)" href="https://axxzywastaken.github.io/aurora-feed/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="AxxzyWasTaken // Aurora Apple Silicon Feed (Atom 1.0)" href="https://axxzywastaken.github.io/aurora-feed/atom.xml">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0804;
+      --surface-hi: #120d05;
+      --border: #2a1d06;
+      --border-hi: #ffaa00;
+      --amber: #ffaa00;
+      --amber-dim: #996600;
+      --amber-glow: rgba(255, 170, 0, 0.14);
+      --text: #e8dcc8;
+      --muted: #9a8d78;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--amber);
+      background: transparent;
+      color: var(--amber);
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .btn:hover, .btn-primary {
+      background: var(--amber);
+      color: #000000;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #ffbe3b;
+      color: #000000;
+    }
+    .updated {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .filter-btn.active {
+      border-color: var(--amber);
+      background: var(--amber);
+      color: #000000;
+      font-weight: 700;
+    }
+    .count-note {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.15rem 1.25rem;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .card:hover {
+      border-color: var(--amber);
+      background: var(--surface-hi);
+    }
+    .card-milestone {
+      border-color: var(--amber-dim);
+      box-shadow: inset 3px 0 0 var(--amber);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+    .spacer { flex: 1; }
+    .repo { color: var(--amber); }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.48rem;
+      border: 1px solid var(--amber);
+    }
+    .badge-milestone {
+      background: var(--amber);
+      color: #000000;
+    }
+    .badge-merged {
+      background: var(--amber-glow);
+      color: var(--amber);
+    }
+    .badge-open {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .badge-closed {
+      border-color: var(--muted);
+      color: var(--muted);
+    }
+    .card-title {
+      font-family: var(--mono);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 0.45rem;
+      line-height: 1.35;
+    }
+    .card-title a { color: var(--text); }
+    .card-title a:hover { color: var(--amber); }
+    .card-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .details {
+      margin: 0.65rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+    .details li { margin: 0.25rem 0; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #1a1204;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.4rem;
+      text-transform: lowercase;
+    }
+    .ext-link {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .updated, .count-note { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">AxxzyWasTaken // Apple Silicon Linux</div>
+      <h1>Aurora Engineering Feed</h1>
+      <p class="subtitle">Public pull requests and real-silicon milestones across Aurora Linux, Mesa, and Omarchy. Auto-updated every 30 minutes from public GitHub data.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="copy-rss" type="button" data-url="https://axxzywastaken.github.io/aurora-feed/feed.xml">Copy RSS URL</button>
+        <a class="btn" href="feed.xml">RSS 2.0 (feed.xml)</a>
+        <a class="btn" href="atom.xml">Atom 1.0 (atom.xml)</a>
+        <a class="btn" href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="updated">Updated 2026-12-22 19:41 UTC</span>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Feed statistics">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Milestones</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">47</div>
+        <div class="stat-label">Merged PRs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">53</div>
+        <div class="stat-label">Open PRs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">103</div>
+        <div class="stat-label">Total Entries</div>
+      </div>
+    </section>
+
+    <nav class="toolbar" aria-label="Filter entries">
+      <button class="filter-btn active" data-filter="all" type="button">All</button>
+      <button class="filter-btn" data-filter="milestone" type="button">Milestones</button>
+      <button class="filter-btn" data-filter="merged" type="button">Merged</button>
+      <button class="filter-btn" data-filter="open" type="button">Open</button>
+      <button class="filter-btn" data-filter="linux" type="button">Linux</button>
+      <button class="filter-btn" data-filter="mesa" type="button">Mesa</button>
+      <button class="filter-btn" data-filter="omarchy" type="button">Omarchy</button>
+      <span class="count-note" id="visible-count">Showing 103 of 103</span>
+    </nav>
+
+    <main class="feed" id="feed">
+      <article class="card card-milestone" id="milestone-m4-max-power-efficiency" data-tags="linux milestone power">
+        <div class="card-meta">
+          <span class="badge badge-milestone">MILESTONE</span>
+          <span class="repo">aurora-silicon/linux</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:30:00Z">2026-12-22 19:30 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-power-efficiency">M4 Max (J616C) Power Efficiency Milestone</a></h2>
+        <p class="card-summary">Real-silicon M4 Max (J616C) battery measurements at bl=30/1000, Balanced profile, 99.6 Wh battery, with 0% FPS loss (glmark2 4962).</p>
+        <ul class="details"><li>Static idle: 3.49 W -&gt; 2.54-2.57 W (~39h runtime, -47% vs macOS)</li><li>Windowed mpv 1080p60 HW underlay: 8.83 W -&gt; 3.21 W (~31h, 0.9 GPU IRQ/s)</li><li>Browser 1080p60 playback: 8.50 W -&gt; 3.81-3.97 W (~25.5h)</li><li>120fps continuous scroll: 15.50 W -&gt; ~7.0 W (fps=120, long=0)</li></ul>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span><span class="tag">power</span></div>
+          <a class="ext-link" href="https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-power-efficiency">permalink</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7636" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7636</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:22:27Z">2026-12-22 19:22 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">drm/apple: batch IOMFB RTKit messages via recv_message_early ring</a></h2>
+        <p class="card-summary">What: Implement .recv message early (dcp recv msg early()) on apple-dcp&#x27;s RTKit ops for IOMFB ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP ATOMIC work allocations and WQ HIGHPRI RTKit kworker wakeups: - Push incoming 64-bit IOMFB words (…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7637" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7637</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:22:25Z">2026-12-22 19:22 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7637" target="_blank" rel="noopener noreferrer">drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</a></h2>
+        <p class="card-summary">What: Enable FB DAMAGE CLIPS on primary planes in apple plane init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a compact sub-zone region (such as a blinking text caret or 1 Hz s…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7637" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-45" data-tags="open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/fex#45</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:22:08Z">2026-12-22 19:22 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/45" target="_blank" rel="noopener noreferrer">LookupCache/JIT: 2-way set-associative L1 cache</a></h2>
+        <p class="card-summary">What Use two ways per 32-byte set in FEXCore’s per-thread L1 block cache. The first probe stays inline. The second probe runs in the cold path before falling back to the dispatcher. Resize, refill and invalidation account for both ways, and the ARM64EC fast lookup retains deferr…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/45" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card card-milestone" id="milestone-global-battery-pr-sweep" data-tags="linux milestone omarchy power">
+        <div class="card-meta">
+          <span class="badge badge-milestone">MILESTONE</span>
+          <span class="repo">aurora-silicon/linux</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:15:00Z">2026-12-22 19:15 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://axxzywastaken.github.io/aurora-feed/#milestone-global-battery-pr-sweep">Global Battery PR Sweep (17 PRs)</a></h2>
+        <p class="card-summary">Opened 15 clean single-topic aurora-silicon/linux PRs plus Hyprland omarchy-pkgs#6340 (0.57.2-28, 0 ABI changes) and ane-apps#1.</p>
+        <ul class="details"><li>Display: FB_DAMAGE_CLIPS sub-zone BLM skip, recv_message_early, split t6041_ext_idle_hdmi_rail (#7628, #7631-#7634)</li><li>Idle floor: pcie-apple/nvme-apple AXI2AF, pmgr boot-CLKGATE-&gt;PWRGATE, SN012776 shutdown-dance (#7636-#7641)</li><li>CPU/Sched/CLPC: apple-aic, psimon, EAS zero-util, apple-soc-cpufreq, T6041 CLPC (#7645, #7648)</li><li>BT/Wi-Fi/Sensors: hci_bcm4377, macsmc-hwmon, brcmfmac (#7651, #7652)</li><li>Userspace: Hyprland omarchy-pkgs#6340 (0.57.2-28, 0 ABI changes) and ane-apps#1</li></ul>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span><span class="tag">omarchy</span><span class="tag">power</span></div>
+          <a class="ext-link" href="https://axxzywastaken.github.io/aurora-feed/#milestone-global-battery-pr-sweep">permalink</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7638" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7638</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:02:18Z">2026-12-22 19:02 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7638" target="_blank" rel="noopener noreferrer">irqchip/apple-aic: intersect requested affinity with aic_irq_cpus</a></h2>
+        <p class="card-summary">What: Intersect the requested mask val with aic irq cpus inside aic2 routed irq set affinity() instead of unconditionally overwriting effective affinity with the full aic irq cpus mask: - AICv2+ hardware cannot steer hard IRQs, but genirq derives threaded IRQ handler CPU affinit…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7638" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7640" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7640</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:02:16Z">2026-12-22 19:02 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7640" target="_blank" rel="noopener noreferrer">sched/fair: avoid keeping zero-util idle wakes pinned to idle big CPUs in EAS</a></h2>
+        <p class="card-summary">What: Avoid pinning zero-utilization (!task util est(p) &amp;&amp; p util min == 0) idle wakes onto idle big CPUs in find energy efficient cpu(): - Previously, find energy efficient cpu() returned prev cpu immediately when task util est(p) == 0 and uclamp min == 0. When a periodic backg…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7640" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card card-milestone" id="milestone-aurora-endurance-mode" data-tags="milestone omarchy power">
+        <div class="card-meta">
+          <span class="badge badge-milestone">MILESTONE</span>
+          <span class="repo">omarchy</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T19:00:00Z">2026-12-22 19:00 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://axxzywastaken.github.io/aurora-feed/#milestone-aurora-endurance-mode">Aurora Endurance Mode (amber-monochrome)</a></h2>
+        <p class="card-summary">Built a 1-click stark amber-monochrome Ultra Low Power mode for Omarchy with atomic state-restore CLI and Quickshell bar widget.</p>
+        <ul class="details"><li>99.86% pure-black mini-LED wallpaper for minimal backlight zone draw</li><li>Automatic 60 Hz / 48 Hz display refresh rate switching</li><li>Switches system profile to power-saver with atomic state-restore CLI</li><li>Integrated 1-click Quickshell status bar toggle widget</li></ul>
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span><span class="tag">power</span></div>
+          <a class="ext-link" href="https://axxzywastaken.github.io/aurora-feed/#milestone-aurora-endurance-mode">permalink</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7645" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7645</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:52:08Z">2026-12-22 18:52 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7645" target="_blank" rel="noopener noreferrer">soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and min_freq q=0</a></h2>
+        <p class="card-summary">What: Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and idle min freq quartile mapping while keeping all other SoCs (T8132, T8140, T6040, T8142, T8152, T6050) untouched: - DCS/SOC ladder &amp; stepped hold decay: Update apple clpc hw t6041.map to DCS { 0…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7645" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7651" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7651</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:31Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7651" target="_blank" rel="noopener noreferrer">hwmon: macsmc: add short per-sensor temperature TTL cache</a></h2>
+        <p class="card-summary">What: Add a 300 ms per-sensor temperature TTL cache (MACSMC HWMON CACHE TTL) in macsmc-hwmon to avoid redundant synchronous RTKit SMC mailbox round-trips across OF thermal zones, die hottest, die-group channels, and userspace hwmon readers: - Protect cached temperature samples o…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7651" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7641" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7641</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:23Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a></h2>
+        <p class="card-summary">What: Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify timer wakeups across idle cycles on Apple Silicon SoCs: - Depends on 7427 (the first commit is 7427 rebased onto ma…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7652" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7652</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:21Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7652" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: tune PM2 idle thresholds</a></h2>
+        <p class="card-summary">What: Split brcmfmac PM2 idle thresholds so background desktop keepalive traffic (3–8 fps) can enter the 10 ms pm2 sleep ret deep-nap window without incurring DTIM-skip latency on slow interactive sessions: - Keep BRCMF PS NAP DTIM IDLE FPS at 2 fps (tracked via dtim idle ticks)…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7652" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7648" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7648</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:20Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7648" target="_blank" rel="noopener noreferrer">Bluetooth: hci_bcm4377: add runtime PM D3hot on hci_close and trim IRQ MMIO</a></h2>
+        <p class="card-summary">What: Add PCI runtime PM (D3hot) for BCM4388 Bluetooth when closed and trim hot-path IRQ BAR2 MMIO across all hci bcm4377 variants: - Gate PCI runtime PM on hw- pci d3 sleep (BCM4388) and !dma window base (keeping high-window radios out of runtime PM until D3hot retention is ver…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7648" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7639" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7639</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:17Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7639" target="_blank" rel="noopener noreferrer">sched/psi: prefer lowest-capacity CPUs for psimon RT poll worker</a></h2>
+        <p class="card-summary">What: Prefer lowest-capacity housekeeping CPUs when spawning psimon RT poll workers on asymmetric-capacity SoCs: - Even with uclamp min=0 on psimon, select task rq rt() keeps an RT task sticky on its previous CPU whenever that CPU is idle or running lower-priority work. When psi…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7639" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7634" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7634</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:08Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7634" target="_blank" rel="noopener noreferrer">nvme-apple: arm cold-boot axi2af-ans gating on T6041</a></h2>
+        <p class="card-summary">What: Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window (&quot;axi2af&quot;) on apple,t6041-nvme-ans2 while capping the other three-region compatibles (T6050…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7634" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7632" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7632</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:51:05Z">2026-12-22 18:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</a></h2>
+        <p class="card-summary">What: Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple pcie probe() right after mapping the host&#x27;s axi2af window and before apple pcie host init() enumerates any endpoint. On T6041, iBoot leaves both bits clear on cold boot, keeping ps…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7633" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7633</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:41:55Z">2026-12-22 18:41 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7633" target="_blank" rel="noopener noreferrer">pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</a></h2>
+        <p class="card-summary">What: Add a census-gated late initcall sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers at most 8 audited unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains (fpwm1, fpwm2, i2c5, i2c7, dpa0, dpa4, nub spi0, nub ocla; pmgr soc ocla is vetoed and rom i…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7633" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7628" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7628</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:21:12Z">2026-12-22 18:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7628" target="_blank" rel="noopener noreferrer">drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</a></h2>
+        <p class="card-summary">What: Split the fixed DP2HDMI converter rail power-down out of t6041 ext idle onto a separate opt-in module parameter (t6041 ext idle hdmi rail, default 0), allow system suspend to proceed cleanly when a T6041 external display pipe reached DCP EXT IDLE FAILED, guard the RTKit id…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7628" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7631" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7631</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:19:37Z">2026-12-22 18:19 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7631" target="_blank" rel="noopener noreferrer">arm64: dts: apple: t6041-j614c-j616c: enable SN012776 shutdown-dance</a></h2>
+        <p class="card-summary">What: Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping SDZ-supply and apple,sdz-group-fail-closed from t604x-j614-j616.dtsi int…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7631" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-6340" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#6340</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T18:01:29Z">2026-12-22 18:01 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/6340" target="_blank" rel="noopener noreferrer">hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</a></h2>
+        <p class="card-summary">What: 100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2-28 (builds on 6196 + 6216, supersedes 4473, and requires 6339 fo…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/6340" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-axxzywastaken-ane-apps-1" data-tags="open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">AxxzyWasTaken/ane-apps#1</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T17:54:04Z">2026-12-22 17:54 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/AxxzyWasTaken/ane-apps/pull/1" target="_blank" rel="noopener noreferrer">ane-spotlightd: stop 5s idle /proc and systemctl polling when Clipstral is inactive</a></h2>
+        <p class="card-summary">What: Eliminates idle background polling in ane-spotlightd (cmd/ane-spotlightd/main.go) when Clipstral is inactive: - Replaces the unconditional 5-second background ticker with an on-demand timer armed only while Clipstral is ready, starting, recently used (lastUsed set), or ind…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/AxxzyWasTaken/ane-apps/pull/1" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7426" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7426</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T17:50:51Z">2026-12-22 17:50 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7426" target="_blank" rel="noopener noreferrer">drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</a></h2>
+        <p class="card-summary">What: Keep firmware-27 cursor assignment fixed on APPLE CURSOR SURF (surface 1) while permitting a three-surface layout ( ) on J616c (t6041-j616c.dts) that advertises surface 2 as a linear-only DRM PLANE TYPE OVERLAY hardware-scaled underlay (zpos=0, NV12/P010/ARGB) below PRIMAR…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7426" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7469" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7469</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T17:47:10Z">2026-12-22 17:47 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7469" target="_blank" rel="noopener noreferrer">drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</a></h2>
+        <p class="card-summary">What: Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleReset), and add the T6041 ultra-light opp01 (0x36d5, 338 MHz / 60…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7469" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7427" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7427</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T17:46:42Z">2026-12-22 17:46 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7427" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: verify settled DVFS transitions inline before parking</a></h2>
+        <p class="card-summary">What: Allow apple soc cpufreq park now() to cancel a still-queued verify timer and park the idle cluster immediately when hardware APPLE DVFS CMD has already settled (!BUSY and PS1 == expected pstate), avoiding waiting 1.0-1.5 ms at elevated voltage and eliminating the extra non…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7427" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7464" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7464</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T15:40:53Z">2026-12-22 15:40 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7464" target="_blank" rel="noopener noreferrer">soc: apple: clpc: skip no-op cold GPU wakes when level 0 is zero</a></h2>
+        <p class="card-summary">What: Skip redundant CLPC sampler wakes in apple clpc gpu set active(true) when the GPU busy share is zero and the board&#x27;s level-0 GPU memory/SoC ladder floors are zero (and reorder drm/aurora&#x27;s shim.c teardown/idle/quiesce paths to call apple clpc gpu set active(false) before a…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7464" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7409" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7409</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T14:22:18Z">2026-12-22 14:22 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7409" target="_blank" rel="noopener noreferrer">drm/apple: enable firmware-27 static-frame idle cache on T6041 panels</a></h2>
+        <p class="card-summary">What: Enable .v27 idle cache = true on apple dcp hw t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fix in 9c9455489067), once the existing mini-LED local dimming (BL…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7409" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-178" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#178</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T14:18:03Z">2026-12-22 14:18 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/178" target="_blank" rel="noopener noreferrer">Windows: harden ImageTracker, OvercommitTracker, Threads, WinAPI, and CRT</a></h2>
+        <p class="card-summary">Hardens Windows ARM64EC/WOW64 runtime, memory-tracking, and CRT/WinAPI paths against malformed PE metadata, out-of-bounds table walks, and null/overflow edge cases: - ImageTracker.{h,cpp} : guard LoadConfig directory size (Size = sizeof(uint32 t)) before reading LoadConfig- Size…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/178" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7470" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7470</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:52:57Z">2026-12-22 13:52 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7470" target="_blank" rel="noopener noreferrer">drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</a></h2>
+        <p class="card-summary">What: Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve conservative QID-order out-of-order measured execution accounting in FeedDetector and raise CLPC BUSY EXEC WALL GUARD PERMILLE from 500 to 750. 2. Add run-scoped execution-duty hysteresis (120/40…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7470" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7435" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7435</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:52:50Z">2026-12-22 13:52 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7435" target="_blank" rel="noopener noreferrer">drm/aurora: use hardware execution time for light CLPC busy share</a></h2>
+        <p class="card-summary">What: Compute light-workload CLPC busy share from measured GPU hardware execution time (ClpcBusyShare measured exec windows) rather than wall-clock in-flight span alone (which inflates busy share during short paced compositor/video frames waiting on fence/firmware turnaround), k…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7435" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3525" data-tags="mesa open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/mesa#3525</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:38:09Z">2026-12-22 13:38 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3525" target="_blank" rel="noopener noreferrer">aurora/gallium: skip or decompress Gen9 compression for small upload-heavy textures</a></h2>
+        <p class="card-summary">What: Keep small/dynamic upload-heavy Gen9 (AGX DESCRIPTOR GENERATION 9: M3 G15, M4 G16/G17P, A18 Pro) textures uncompressed (GPU TILED) at creation or convert small single-context upload-heavy textures once after sustained repeat partial writes, avoiding repeated per-subdata GP…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3525" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7141" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7141</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:25:51Z">2026-12-22 13:25 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7141" target="_blank" rel="noopener noreferrer">drm/aurora: reuse per-queue KICK scratch and avoid duplicate ring decode</a></h2>
+        <p class="card-summary">Eliminates per-KICK heap allocations and duplicate shared-ring decoding in drivers/gpu/drm/aurora/queue.rs by extending KickState (already serialized by Queue::pending kick alongside pkt buf) with a bounded, RAII-cleared KickScratch. Changes - Single-pass ring decode (DecodedRin…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7141" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7434" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7434</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:24:09Z">2026-12-22 13:24 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7434" target="_blank" rel="noopener noreferrer">arm64: dts: apple: t604x: drop always-on from ps_atc3_common</a></h2>
+        <p class="card-summary">What: Remove apple,always-on from ps atc3 common in t604x-pmgr.dtsi so the unused ATC3 USB4/DisplayPort common power domain can gate to off-0 like ps atc0 common–ps atc2 common when no device is attached, while remaining powered whenever any ATC3 consumer is active. Tested: - ma…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7434" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3590" data-tags="mesa open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/mesa#3590</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:23:51Z">2026-12-22 13:23 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3590" target="_blank" rel="noopener noreferrer">util/cpu_detect: set big_cpu_capacity to max_small_cap + 1</a></h2>
+        <p class="card-summary">What: Set util cpu caps.big cpu capacity to MIN2(max small cap + 1, UINT16 MAX) instead of big cap / 2 (512 on Linux&#x27;s 1024 capacity scale) so UTIL QUEUE INIT PREFER BIG CPUS uses the minimum uclamp min floor needed to make non-big CPUs a misfit without unnecessarily pinning big…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3590" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7213" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7213</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:23:36Z">2026-12-22 13:23 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7213" target="_blank" rel="noopener noreferrer">phy: apple: t6040-usb2: fix NULL xlate return and DP power error paths</a></h2>
+        <p class="card-summary">Fix three error-handling and teardown bugs in drivers/phy/apple/t6040-usb2.c: 1. NULL pointer dereference in t6040 usb2 xlate(): Returned tphy- dp (NULL on USB2-only nodes where t6040 dp probe() returns 0 without &quot;core&quot;/&quot;cfg&quot;) directly to of phy get(), which only checks IS ERR(p…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7213" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7196" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7196</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:23:33Z">2026-12-22 13:23 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7196" target="_blank" rel="noopener noreferrer">HID: appletb-kbd: defer Fn mode switches out of atomic input event context</a></h2>
+        <p class="card-summary">appletb kbd inp event() runs inside input.c&#x27;s dev- event lock spinlock (IRQs disabled) and rcu read lock(), yet previously invoked appletb kbd set mode() synchronously, which calls hid hw power() - usbhid power() - sleeping usb autopm get interface()/put interface(). Defer KEY F…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7196" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3524" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3524</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T13:21:40Z">2026-12-22 13:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3524" target="_blank" rel="noopener noreferrer">aurora/gallium: enable Gen9 shared GPU_TILED_COMPRESSED with in-place decompression</a></h2>
+        <p class="card-summary">What: Enable Gen9 (AGX DESCRIPTOR GENERATION 9: M3 G15, M4 G16/G17P, A18 Pro) DRM FORMAT MOD APPLE GPU TILED COMPRESSED for shared/exportable resources ( = 65,536 texels, or compressed-only explicit modifier lists down to 16x16) with in-place decompression when incompatible view…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3524" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7177" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7177</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T12:59:25Z">2026-12-22 12:59 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7177" target="_blank" rel="noopener noreferrer">drm/aurora: handle SKSM render ChannelError events in hardirq</a></h2>
+        <p class="card-summary">On SKSM 27.2 / CHIP F SKSM V26B123 GPUs (T6040, T6041, and M5), firmware event 7 (EVENT TAG FAULT) decodes SksmEvent7::ChannelError { class, engine, qid, stamp } for both compute (engine == 2) and render (engine == 0 TA, engine == 1 FS). Previously sksm event7 hardirq() only mat…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7177" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-6841" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#6841</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T12:59:24Z">2026-12-22 12:59 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/6841" target="_blank" rel="noopener noreferrer">drm/aurora: run two render pairs per queue on the 32-core M4 Max</a></h2>
+        <p class="card-summary">Depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. Review only the top seven. Problem. On the 32-core M4 Max (T6041, 26B123 firmware), drm/asahi gives each render queue two render pairs, so independent renders run on two firmware rings. drm/au…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/6841" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7197" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7197</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T12:57:27Z">2026-12-22 12:57 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7197" target="_blank" rel="noopener noreferrer">drm/tiny: appletbdrm: avoid vmalloc USB DMA buffers and short-read header checks</a></h2>
+        <p class="card-summary">Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm plane begin fb access() accumulated frames size without overflow checks and allocated appletbdrm state- request via kvzalloc(), which falls back to vmalloc() under fragmentation or oversized…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7197" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7539" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7539</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T12:21:11Z">2026-12-22 12:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7539" target="_blank" rel="noopener noreferrer">drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</a></h2>
+        <p class="card-summary">What: Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27 blm deadline while keeping v27 idle cache (applyProperty(138, 2) and replay registration) on the full 1000 ms v27 idle deadline. Previously, BLM settling waited a full 1000 ms before starting the…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7539" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7537" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7537</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T12:21:08Z">2026-12-22 12:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a></h2>
+        <p class="card-summary">What: Lower top cpu util min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util fits cpu() and RT rt task fits capacity() compare uclamp min directly against CPU capacity with no margin, so max non top + 1 makes every non-top CPU a…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-4472" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#4472</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:58:45Z">2026-12-22 11:58 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/4472" target="_blank" rel="noopener noreferrer">aquamarine (0.16.0-1.8): support scaled direct scanout and YUV color properties</a></h2>
+        <p class="card-summary">Add aq-yuv-scaled-scanout.patch to aquamarine (0.16.0-1.5 → 0.16.0-1.6) so compositors can commit scaled and/or YUV (NV12, P010) primary-plane buffers directly to KMS without falling back to GPU composition. What this changes - Exposes COutputState::setScanoutGeometry() (SRC X/Y…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/4472" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-4473" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#4473</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:57:14Z">2026-12-22 11:57 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/4473" target="_blank" rel="noopener noreferrer">hyprland (0.57.2-19): enable YUV scaled direct scanout and VRR idle commit suppression</a></h2>
+        <p class="card-summary">Add two patches to hyprland (0.57.2-17 → 0.57.2-18, requiring aquamarine =0.16.0-1.6 from https://github.com/omacom/omarchy-pkgs/pull/4472): 1. hypr-yuv-direct-scanout.patch — enables direct KMS scanout of hardware-decoded multi-planar YUV (NV12, P010) video buffers (including l…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/4473" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-6216" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#6216</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:53:19Z">2026-12-22 11:53 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/6216" target="_blank" rel="noopener noreferrer">hyprland 0.57.2-25: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</a></h2>
+        <p class="card-summary">Follow-up to alpha-scanout-format-fallback.patch (0.57.2-24): on HiDPI displays whose primary scanout plane only exposes alpha formats (ARGB8888/ARGB2101010, such as Apple Silicon M4/M5 firmware 27), fullscreen Wayland clients still fail solitary/direct-scanout classification du…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/6216" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7538" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7538</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:51:40Z">2026-12-22 11:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7538" target="_blank" rel="noopener noreferrer">soc: apple: clpc: require two busy samples for third-quartile CPU lift</a></h2>
+        <p class="card-summary">What: Require two consecutive busy samples (nominally 8 ms) before apple clpc cluster step() lifts DCS/fabric floors for a cluster not covered by @e cluster max capacity in the third frequency quartile (q == 2, 50–74% of max frequency) outside the low-power profile. Top-quartile…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7538" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-6196" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#6196</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:50:38Z">2026-12-22 11:50 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/6196" target="_blank" rel="noopener noreferrer">hyprland 0.57.2-24: preserve initial _NET_WM_STATE_FULLSCREEN on XWayland windows</a></h2>
+        <p class="card-summary">Adds hypr-xwayland-initial-fullscreen.patch to hyprland (0.57.2-23 - 0.57.2-24) so XWayland applications (such as Wine/Proton/Unity games) that request fullscreen before mapping actually map fullscreen. Root Cause In src/xwayland/XWM.cpp: 1. CXWM::readProp() - handleWMState() on…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/6196" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-22033" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy#22033</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:43:33Z">2026-12-22 11:43 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy/pull/22033" target="_blank" rel="noopener noreferrer">Use perceptual brightness curve on high-range internal backlights</a></h2>
+        <p class="card-summary">Summary Use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max brightness = 1000 in both bin/omarchy-brightness-display and Quickshell&#x27;s BrightnessKeys.qml / BrightnessModel.js, keeping standard low-max panels, DDC monitors, Apple external displays, and…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy/pull/22033" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-pkgs-6339" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-pkgs#6339</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:37:04Z">2026-12-22 11:37 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-pkgs/pull/6339" target="_blank" rel="noopener noreferrer">aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, overlay-only flips, and plane modifier validation</a></h2>
+        <p class="card-summary">Add three patches for Aquamarine 0.16.0-2.5 (required by Hyprland 0.57.2-27 in 6340): - aq-yuv-scaled-scanout.patch: Enable hardware-scaled YUV (NV12/P010) direct scanout with COLOR ENCODING / COLOR RANGE atomic properties. - aq-overlay-underlay-plane.patch: - Discover DRM PLANE…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-pkgs/pull/6339" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7536" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7536</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:21:45Z">2026-12-22 11:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7536" target="_blank" rel="noopener noreferrer">drm/apple: re-upload v27 PRC calibration inside iomfb_s2r_power()</a></h2>
+        <p class="card-summary">What: Move the pre-power-on dcp v27 upload prc cal locked(dcp, true) call into iomfb s2r power() for firmware 27 so DPMS off- on and S2R/s2idle warm restarts reliably re-upload parsed ADCL/PRC calibration LUTs before dcp v27 prc poweron update() and A473(1). Previously, dcp t604…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7536" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7535" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7535</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:08:45Z">2026-12-22 11:08 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7535" target="_blank" rel="noopener noreferrer">drm/aurora: use frequency-invariant continuous CLPC effort controller on T6041</a></h2>
+        <p class="card-summary">What: Replace T6041&#x27;s Balanced 2-tier effort state machine (opp01/opp02/FULL) with a frequency-invariant schedutil-style continuous GPU effort controller snapped to T6041&#x27;s 10 active OPPs (opp01 338 MHz through opp15 1578 MHz). Stacks directly on 7469 (bat8/aurora-clpc-opp01-ult…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7535" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-omacom-omarchy-mac-pkgs-360" data-tags="omarchy open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">omacom/omarchy-mac-pkgs#360</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T11:07:30Z">2026-12-22 11:07 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/omacom/omarchy-mac-pkgs/pull/360" target="_blank" rel="noopener noreferrer">omarchy-mac: keep light scroll/typing on E-cores and tune RT uclamp_min</a></h2>
+        <p class="card-summary">Follow-up to 97 and 349 for omarchy-mac-focus-boost that keeps light scrolling, typing, and Stage-1 desktop activity on E-cores, prevents inherited uclamp/Tier-3 leaks on forked threads, and derives the Hyprland RT main-thread active uclamp min from discovered E-core capacity…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">omarchy</span></div>
+          <a class="ext-link" href="https://github.com/omacom/omarchy-mac-pkgs/pull/360" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7363" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7363</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:56Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7363" target="_blank" rel="noopener noreferrer">drm/aurora: gate turnaround feed boost on GPU busy share and skip E-clusters</a></h2>
+        <p class="card-summary">What: - Gate FeedDetector::turnaround exposed in drivers/gpu/drm/aurora/fw.rs on overall GPU busy share over a 200 ms two-bucket sliding window with enter/hold hysteresis (TURNAROUND ENTER BUSY PERMILLE = 600 to enter, TURNAROUND HOLD BUSY PERMILLE = 450 while active and within…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7363" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7362" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7362</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:54Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</a></h2>
+        <p class="card-summary">What: - Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, fw.rs, and queue.rs. - Previously, AURORA CLPC IDLE MS = 50 pinned GPU effort at 100% permanently on any 20 Hz video, browser, or compositor stream even at 1% GPU…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7354" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7354</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:50Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7354" target="_blank" rel="noopener noreferrer">thermal: apple-pmp: pause setup retry delayed work across system suspend</a></h2>
+        <p class="card-summary">What - Call disable delayed work sync(&amp;pmp thermal.setup work) before taking lifecycle lock in apple pmp thermal prepare(), recording setup paused if a 1 Hz setup retry was pending or rejected while disabled. - Pair 1:1 with enable delayed work(&amp;pmp thermal.setup work) in apple…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7354" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7352" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7352</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:47Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7352" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: stop idle ps_nap retry storm when pm2_bcn_sleep_ret is unsupported</a></h2>
+        <p class="card-summary">What - When firmware permanently rejects pm2 bcn sleep ret ((err == -EBADE &amp;&amp; fwerr == -BRCMF FW UNSUPPORTED) || err == -EOPNOTSUPP), latch bcn ret unsupported on ps nap (matching the existing bcn li dtim handling) instead of leaving applied bcn ret ms mismatched and re-issuing…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7352" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7347" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7347</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:45Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7347" target="_blank" rel="noopener noreferrer">Bluetooth: hci_bcm4377: quiesce to D3hot in s2idle without wake sources</a></h2>
+        <p class="card-summary">Allows Broadcom hci bcm4377 Bluetooth controllers to quiesce and enter PCI D3hot during s2idle when Bluetooth is powered off or has no wake-allowed peers configured: - bcm4377 probe() enables wakeup by default on non-managed-radio hosts, causing bcm4377 may wakeup() to return tr…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7347" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7242" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7242</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T09:21:29Z">2026-12-22 09:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7242" target="_blank" rel="noopener noreferrer">drm/apple: t8152_atc: rollback partial atc_dp_start failures and crossbar reset timeouts</a></h2>
+        <p class="card-summary">Fixes hardware resource leaks on partial atc dp start() failures and crossbar reset timeouts in drivers/gpu/drm/apple/t8152 atc.c: 1. Rollback partial atc dp start() failures : after powering on PMA0/PMA1 and enabling DP core lanes, failures in atc clock write(), the ATC CLKSW S…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7242" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-222" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#222</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T08:24:27Z">2026-12-22 08:24 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/222" target="_blank" rel="noopener noreferrer">JIT/IR,X87: fold AdvSIMD zero-cmp/not/andn/orn/bsl idioms and tighten FXAM</a></h2>
+        <p class="card-summary">What - FXAM works out C3, C2 and C0 directly from the class conditions, in 80-bit and 64-bit mode. This removes repeated compares and constants and all three stack spills. - FoldVectorBitwise learns more AdvSIMD forms: compares with zero (cmeq, cmgt, cmlt 0), XOR with all ones t…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/222" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-194" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#194</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T07:39:59Z">2026-12-22 07:39 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/194" target="_blank" rel="noopener noreferrer">FEXInterpreter/ELFCodeLoader: fix /proc/self/stat, pure-BSS, and ELF bounds</a></h2>
+        <p class="card-summary">Fixes /proc/self/stat parsing, pure-BSS segment mapping underflow, MainElfBase assumptions, and stack/arg bounds checks in Source/Tools/FEXInterpreter/ELFCodeLoader.h: Summary of changes - /proc/self/stat parser (GetCurrentMap) : Slice after rfind(&#x27;)&#x27;) instead of sscanf(&quot;% d % s…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/194" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-184" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#184</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T07:39:54Z">2026-12-22 07:39 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/184" target="_blank" rel="noopener noreferrer">LinuxEmulation/x32: fix Thread, Signals, Time, Sched, and Memory ABI bugs</a></h2>
+        <p class="card-summary">Fixes bounds-check, optional-pointer, error-path writeback, and syscall ABI bugs across Source/Tools/LinuxEmulation/LinuxSyscalls/x32/{Thread,Signals,Time,Sched,Memory}.cpp: Summary of changes - x32/Thread.cpp : - SetThreadArea: guard nullptr (-EFAULT), validate explicit entry n…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/184" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-220" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#220</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T07:06:30Z">2026-12-22 07:06 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/220" target="_blank" rel="noopener noreferrer">FEXInterpreter/AOT: check shebang, RootFS and section bounds, and tidy the AOT work queue</a></h2>
+        <p class="card-summary">What - Shebang lines: an empty or blank ! line no longer crashes FEX, and an interrupted read is retried. - RootFS prefix: /rootfs-alt/app is no longer treated as a path inside /rootfs, and starting the RootFS path itself no longer crashes. - AOT generator: checks that addresses…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/220" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3570" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3570</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T06:59:39Z">2026-12-22 06:59 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3570" target="_blank" rel="noopener noreferrer">aurora/gallium: pool flushed query syncobjs, batch waits, and skip no-op query dirtying</a></h2>
+        <p class="card-summary">What: - Pool snapshot syncobjs in agx get query result flushed() via agx acquire submit syncobj() / agx recycle submit syncobj() (up to the 16-handle submit syncobj pool, falling back to create/destroy only if 16 simultaneous writers are active) instead of calling drmSyncobjCrea…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3570" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3523" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3523</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T05:18:55Z">2026-12-22 05:18 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3523" target="_blank" rel="noopener noreferrer">aurora/gallium: coalesce batches with already-signaled shared BOs</a></h2>
+        <p class="card-summary">What: Coalesce Gallium batches referencing already-signaled AGX BO SHARED BOs into the same kernel submit instead of breaking the pending coalesced batch group before every shared-BO swapchain/compositor render pass, while immediately flushing the coalesced group after queueing…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3523" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7392" data-tags="linux open">
+        <div class="card-meta">
+          <span class="badge badge-open">OPEN</span>
+          <span class="repo">aurora-silicon/linux#7392</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T03:50:43Z">2026-12-22 03:50 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7392" target="_blank" rel="noopener noreferrer">media: apple: avd: omit redundant VP-done IRQ on single-frame queued decodes</a></h2>
+        <p class="card-summary">What: In open-firmware queue mode, avd qfw submit() unconditionally sets AVDQ FLAG VP DONE for codecs with a vp done callback (VP9 and AV1), causing two separate mailbox interrupts and avd queue worker wakeups per decoded frame even when only a single frame is in flight and no n…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7392" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3526" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3526</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T02:45:23Z">2026-12-22 02:45 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3526" target="_blank" rel="noopener noreferrer">aurora/gallium: elide tile-aligned scissored reloads and suppress discarded EOT stores</a></h2>
+        <p class="card-summary">What: Reduce unnecessary TBDR tile-memory DRAM traffic on partial-damage compositor and browser frames by: 1. Eliding background tile reloads when a full-tile-aligned scissored clear/opaque draw overwrites every pixel of the batch&#x27;s 32x32 tile bounds (with safe handling for MSAA…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3526" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7353" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7353</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T02:43:49Z">2026-12-22 02:43 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7353" target="_blank" rel="noopener noreferrer">EDAC/apple: pause backoff rearm timers across system suspend</a></h2>
+        <p class="card-summary">What - Pause pending apple soc edac backoff rearm delayed work across system suspend using disable delayed work sync() outside irq lock, tracking suspended and rearm deferred under irq lock so IRQ threads cannot re-arm backoff timers during sleep. - On resume noirq / resume, re…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7353" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7324" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7324</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T01:08:11Z">2026-12-22 01:08 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7324" target="_blank" rel="noopener noreferrer">media: apple: isp: fix IOVA reservation overflow, double-map leak, and alignment</a></h2>
+        <p class="card-summary">Fixes IOVA reservation overflow/underflow, double-map leaks, and fixed-IOVA alignment checks in drivers/media/platform/apple/isp/isp-iommu.c: Summary of changes - isp surf reserve iova() : Validate surf- size and isp- shift size + (page size - 1), guard !last end || first64 = la…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7324" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7338" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7338</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-22T00:33:38Z">2026-12-22 00:33 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7338" target="_blank" rel="noopener noreferrer">accel/ane: fix T6021 BO page-aligned DMA size and remove active/restart cleanup</a></h2>
+        <p class="card-summary">Fixes DMA allocation/free size mismatch on unaligned BO sizes and dangling-pointer/memory-leak bugs on ane rtclient remove() in drivers/accel/ane/ane t6021 rtclient main.c: Summary of changes - Consistent page-aligned BO sizing : Use PAGE ALIGN(args- size) (args- size already bo…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7338" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7206" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7206</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T23:43:33Z">2026-12-21 23:43 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7206" target="_blank" rel="noopener noreferrer">drm/apple: panelavep: quiesce endpoints and clear pointers before destroying panelav_wq</a></h2>
+        <p class="card-summary">panelavep init() previously registered panelav destroy wq() via devm add action or reset() after afk init() for endpoints 0x24–0x31. On teardown, devres LIFO destroyed dcp- panelav wq before afk release context() quiesced those endpoints and left dangling pointers in dcp- panela…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7206" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7254" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7254</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T23:41:46Z">2026-12-21 23:41 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7254" target="_blank" rel="noopener noreferrer">drm/aurora: mask hardware state bits on KSM_SLOT_DESCRIPTOR readback and wait for KSM_RUN_CLEAR</a></h2>
+        <p class="card-summary">Problem On M4 Max (J616C / G17P, firmware 26B123), triggering a GPU recovery (recovery gen=2) caused a permanent device wedge (fail stop(EIO) / [drm] device wedged, needs recovery) when the compositor re-registered its collateral render TA queue (qid=6, which had finished 81 ms…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7254" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7361" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7361</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T23:05:46Z">2026-12-21 23:05 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7361" target="_blank" rel="noopener noreferrer">soc: apple: clpc: use gentler DCS/fabric map for opt-in E-clusters</a></h2>
+        <p class="card-summary">What: - Add an opt-in e cluster max capacity field on struct apple clpc hw (enabled only on true-E SoCs: t8132=760, t8140=720, t6040=700, t6041=700, t8142=700; t6050 M-cores and t8152 stay 0 on the full P/M table and continue honoring apple,cpu-busy-floor). - True E-clusters use…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7361" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7360" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7360</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T23:05:41Z">2026-12-21 23:05 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7360" target="_blank" rel="noopener noreferrer">media: apple: avd: gate perf fabric floor on aggregate pixel rate, not stream count</a></h2>
+        <p class="card-summary">What: - Stop unconditionally holding the AVD perf fabric floor on concurrent streams 1 || perf window multi in avd pm perf frame start(). - perf window pixels already aggregates pixels across all concurrent streams against the 450 Mpx/s threshold, so two light 1080p30 streams (~…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7360" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7170" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7170</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T22:37:36Z">2026-12-21 22:37 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7170" target="_blank" rel="noopener noreferrer">drm/aurora: validate and admit GEM_USERPTR before reclaim and fix OOM list-lock drops</a></h2>
+        <p class="card-summary">Hardens three IOCTL boundary and OOM lock-ordering paths in drivers/gpu/drm/aurora/{gem.rs,file.rs}: 1. Validate and admit DRM IOCTL AURORA GEM USERPTR before idle reclaim (gem.rs, file.rs): - gem::validate userptr range() checks non-zero, device-page alignment, non-wrapping use…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7170" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-221" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#221</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:54:08Z">2026-12-21 21:54 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/221" target="_blank" rel="noopener noreferrer">FEXCore/Utils,GDBJIT: fix FileLoading FIFO/sysfs, stack grow, Profiler scaling, and GDBJIT lock</a></h2>
+        <p class="card-summary">What: - FileLoading: add O CLOEXEC, use sequential read() (fixing FIFO ESPIPE), handle short sysfs payloads when FixedSize == 0, and loop on partial reads in LoadFileToBuffer. - Allocator: fix TryGrowMainThreadStack zero-window infinite loop and near-zero unsigned underflow (Com…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/221" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3497" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3497</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:52:49Z">2026-12-21 21:52 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3497" target="_blank" rel="noopener noreferrer">aurora/gallium: skip redundant dirtying on identical state binds</a></h2>
+        <p class="card-summary">What: - Add bit-exact no-op early returns across 9 hot Gallium state setters in src/gallium/drivers/aurora/agx state.c (blend color, scissor, stencil ref, viewport via memcmp; blend, zsa, rasterizer, sampler states, shader state via CSO identity). - In agx delete sampler state()…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3497" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3501" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3501</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:52:37Z">2026-12-21 21:52 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3501" target="_blank" rel="noopener noreferrer">aurora/gallium: retire coalesced batch siblings together and honor signaled fences</a></h2>
+        <p class="card-summary">What: - Add agx retire batch group() so coalesced batches sharing a non-zero submit seq and completion fence check fence status once and retire all non-quarantined siblings together, eliminating 3 (N - 1) redundant drmSyncobjWait / sync file export + close syscalls per coalesced…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3501" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3499" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3499</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:47:02Z">2026-12-21 21:47 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3499" target="_blank" rel="noopener noreferrer">aurora/lib: avoid 1 Hz idle-trim wakeups and uncontended bo_map_lock</a></h2>
+        <p class="card-summary">What: - Leave agx bo cache start idle trim() asleep (idle pending = false) when the BO cache LRU is empty instead of firing an immediate wakeup on every idle process. - Sleep directly until the oldest cached BO expires ((oldest- last used + 3) 1e9) rather than waking every 1 sec…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3499" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-213" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#213</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:46:13Z">2026-12-21 21:46 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/213" target="_blank" rel="noopener noreferrer">GdbServer: fix disconnect crash, accept spin, and packet/maps bounds</a></h2>
+        <p class="card-summary">What Fixes CPU spin loops, disconnect aborts, and packet/memory bounds bugs in GdbServer: - Clean reactor shutdown &amp; accept-error handling (GdbServer.{h,cpp}): Enable/call Reactor.stop async() before joining gdbServerThread (eliminating close-while-polling races and POLLNVAL spi…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/213" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7348" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7348</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:16:45Z">2026-12-21 21:16 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7348" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: pause fast die-temperature polling during suspend</a></h2>
+        <p class="card-summary">Cancels apple fast die&#x27;s periodic hrtimer and worker during system suspend in drivers/cpufreq/apple-soc-cpufreq.c: - apple fast die uses a non-deferrable HRTIMER MODE REL SOFT timer (fd- poll, 5 ms / 200 Hz while thermally capped or without per-CPU timers; 100 ms–1 s while await…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7348" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3500" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3500</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:13:06Z">2026-12-21 21:13 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3500" target="_blank" rel="noopener noreferrer">aurora/gallium: retire completed submitted readers before shadowing in agx_prepare_for_map</a></h2>
+        <p class="card-summary">What - In agx prepare for map(), poll and retire already-completed submitted reader batches (timeout = 0) before falling back to agx shadow() on CPU write maps (glTexSubImage2D, compositor SHM uploads, browser/UI dirty rects, and video texture uploads). - Prevents cross-frame up…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3500" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-218" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#218</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:07:35Z">2026-12-21 21:07 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/218" target="_blank" rel="noopener noreferrer">JIT/AVX128: tighten 256-bit VPMOVSX/ZX, VPMULL, VCVTPD2PS, and VCVT(T)PD2DQ codegen</a></h2>
+        <p class="card-summary">What - Tighten 17 256-bit AVX128 operations in AVX 128.cpp from 103 to 74 host ARM64 instructions (-29 insns / -28.2%, 0 regressions): - AVX128 ExtendVectorElements (!SupportsSVE128()): widen in one 128-bit register to penultimate width and split via V{S,U}XTL/V{S,U}XTL2 across…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/218" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-217" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#217</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:07:28Z">2026-12-21 21:07 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/217" target="_blank" rel="noopener noreferrer">Common/Async,Steam: eliminate EAGAIN busy-spins, fix SCM_RIGHTS leaks and WaitForFDEnd</a></h2>
+        <p class="card-summary">What - Replace 3 100%-CPU EAGAIN busy-spin loops in fasio::tcp socket::{write some,read some from fd} and tcp acceptor::async accept with sleeping poll() waits / post callback::repeat. - Add MSG NOSIGNAL to sendmsg() to prevent SIGPIPE termination on closed peers. - Always close…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/217" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-216" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#216</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T21:07:21Z">2026-12-21 21:07 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/216" target="_blank" rel="noopener noreferrer">EmulatedFiles: fix GenTmpFD error/write leaks, post-fork /proc auxv/maps, and CPUID 0x15</a></h2>
+        <p class="card-summary">What - Check FD /auxv dynamically against ::getpid() so forked children don&#x27;t leak host auxv or falsely match the parent PID. - Track IsSelfPath on ProcMapsState so inherited /proc/self/maps and /proc/thread-self/maps remain self post-fork while explicit /proc/ /maps becomes non…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/216" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-210" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#210</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:54:15Z">2026-12-21 20:54 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/210" target="_blank" rel="noopener noreferrer">FEXCore/Utils: fix CV timeout spin, SpinMutex move, and File lock/FD bugs</a></h2>
+        <p class="card-summary">Fixes busy-spin CPU/battery drains, timeout bugs, move-semantics lock leaks, and invalid-FD hazards in FEXCore/Utils synchronization and file primitives: - InterruptableConditionVariable (FEXCore/include/FEXCore/Utils/InterruptableConditionVariable.h): - Reject negative/zero/inv…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/210" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3496" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3496</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:53:27Z">2026-12-21 20:53 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3496" target="_blank" rel="noopener noreferrer">aurora/gallium: merge disjoint render blits into active destination batch</a></h2>
+        <p class="card-summary">What Avoids unconditionally flushing dst&#x27;s active batch in agx blit render() (src/gallium/drivers/aurora/agx blit.c) when src and dst are disjoint: - Previously, agx blit render() always called agx flush writer(ctx, dst, &quot;Blit&quot;), splitting clears + partial blits (letterboxed vid…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3496" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-212" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#212</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:51:29Z">2026-12-21 20:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/212" target="_blank" rel="noopener noreferrer">JIT/IR: elide zero-upper scalar inserts, fold x+x shifts, tighten FPCR</a></h2>
+        <p class="card-summary">What Reduces emitted ARM64 instruction count across scalar-zero vector merges, shifted ADD(x, x) patterns, and SetRoundingMode (-46 host ARM64 instructions across 6 InstructionCountCI suites, 0 regressions; rebased onto main at BinaryCacheVersion: 64): - FoldScalarZeroInsert (!S…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/212" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-215" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#215</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:51:18Z">2026-12-21 20:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/215" target="_blank" rel="noopener noreferrer">JIT/OpcodeDispatcher: tighten REP DF branch, 16-bit SHLD/SHRD, and RCR</a></h2>
+        <p class="card-summary">What Reduces emitted ARM64 instruction count across REP string direction checks, 16-bit SHLD/SHRD, and 8/16-bit RCR (-130 host instructions across 62 InstructionCountCI entries, 0 regressions; DiskCache.h / BinaryCacheVersion untouched at 64): - ForeachDirection (OpcodeDispatche…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/215" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-214" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#214</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:51:07Z">2026-12-21 20:51 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/214" target="_blank" rel="noopener noreferrer">VDSO: fix generated-page check, ELF bounds, and x32 NULL clock_gettime</a></h2>
+        <p class="card-summary">What Fixes an inverted 64-bit VDSO fallback-page guard, ELF parsing bounds, and x32 clock gettime NULL handling in VDSO Emulation.cpp: - Inverted Is64Bit guard in LoadFEXGeneratedCode() (VDSOLayout.h, VDSO Emulation.cpp): Only allocate the fallback generated-code page when fex c…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/214" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3498" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3498</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:50:37Z">2026-12-21 20:50 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3498" target="_blank" rel="noopener noreferrer">aurora/gallium: pool private fence syncobjs and avoid redundant no-work sync_file export</a></h2>
+        <p class="card-summary">What Pools private DRM syncobj handles for Wayland explicit-sync acquire fences and snapshot transfers, and avoids exporting/merging already-signaled handoffs in src/gallium/drivers/aurora/agx fence.c: - agx fence from fd(PIPE FD TYPE NATIVE SYNC) and agx fence snapshot syncobj(…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3498" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3490" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3490</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:48:35Z">2026-12-21 20:48 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3490" target="_blank" rel="noopener noreferrer">aurora/lib: retain roomier active slab on agx_pool fallback allocations</a></h2>
+        <p class="card-summary">What Prevents agx pool alloc backing() in src/aurora/lib/pool.c from stranding active slab space on oversized or high-alignment fallback allocations: - Previously, agx pool alloc backing() unconditionally overwrote pool- transient bo and pool- transient offset, stranding up to ~…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3490" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-linux-7337" data-tags="linux merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/linux#7337</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:44:42Z">2026-12-21 20:44 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/linux/pull/7337" target="_blank" rel="noopener noreferrer">drm/asahi: g17: fix MMIO map u32 overflow and G16 SRAM save/restore lifecycle</a></h2>
+        <p class="card-summary">Fixes MMIO mapping offset/size overflow and global G16 SRAM save/restore lifecycle leaks in drivers/gpu/drm/asahi/g17/sleep.c: Summary of changes - asahi g17 map() : Widen offset/size to u64/size t, reject size == 0, and check check add overflow(offset, (u64)size, &amp;end) against…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">linux</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/linux/pull/7337" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3494" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3494</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:18:43Z">2026-12-21 20:18 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3494" target="_blank" rel="noopener noreferrer">borealis: elide redundant D3D NaN texcoord sanitizers on clamped coordinates</a></h2>
+        <p class="card-summary">Replaces the 1-bit maybe nonfinite bitset in hk nir lower d3d nan texcoord() with an exact monotone 3-bit (NaN, +Inf, -Inf) lattice so IEEE minNum/maxNum clamps eliminate redundant fisnan+bcsel ALU on clamped D3D/3D-LUT texture coordinates: - Tracks NF NAN, NF POS INF, and NF NE…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3494" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3493" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3493</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:18:38Z">2026-12-21 20:18 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3493" target="_blank" rel="noopener noreferrer">aurora/lib: hold bo_map_lock while freeing BOs in agx_bo_cache_evict_all</a></h2>
+        <p class="card-summary">Fixes missing dev- bo map lock synchronization in agx bo cache evict all() (src/aurora/lib/agx bo.c) and removes the redundant outer lock in hk wsi.c: - Previously, agx bo cache evict all() freed evicted BOs without holding dev- bo map lock, leaving 6 unlocked callers racing on…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3493" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3492" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3492</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:18:34Z">2026-12-21 20:18 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3492" target="_blank" rel="noopener noreferrer">aurora/compiler: elide redundant fp16 FTZ flushes</a></h2>
+        <p class="card-summary">Elides provably redundant FP16 flush-to-zero sequences in agx nir lower fp16 ftz(): - Once inputs are flushed, skip redundant output flushes on fsat, fclamp pos, fsqrt, frsq, flog2, and fmul by constants with c == ±0.0 or |c| = 1.0 (including ±Inf/NaN), while preserving output f…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3492" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-208" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#208</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T20:08:42Z">2026-12-21 20:08 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/208" target="_blank" rel="noopener noreferrer">LinuxEmulation/ThreadManager: fix inherited LDT, fork leaks, and idle wait</a></h2>
+        <p class="card-summary">Fixes four thread lifecycle, fork-locking, idle-wait synchronization, and StatAlloc bugs in LinuxEmulation/LinuxSyscalls: - CreateThread() LDT inheritance (ThreadManager.cpp): Update Frame- State.segment arrays[SEGMENT ARRAY INDEX LDT] after cloning InheritThread- ldt entries (p…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/208" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-211" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#211</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:59:50Z">2026-12-21 19:59 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/211" target="_blank" rel="noopener noreferrer">ELFContainer: fix UAF, symlink loop, bounds checks, and 32-bit init_array</a></h2>
+        <p class="card-summary">Fixes UAF, cyclic-symlink hangs, stripped/malformed ELF bounds crashes, and 32-bit ABI bugs in ELFLoader::ELFContainer: - Copy PT INTERP before LoadELF(RootFSLink): Copy DynamicLinker out of RawFile before LoadELF(RootFSLink) overwrites RawFile, eliminating UAF on fallback loads…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/211" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3488" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3488</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:58:49Z">2026-12-21 19:58 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3488" target="_blank" rel="noopener noreferrer">aurora/compiler: elide redundant fp32 FTZ flushes on AGX3D</a></h2>
+        <p class="card-summary">Elides provably redundant FP32 flush-to-zero sequences in agx nir lower agx3d ftz() on G18G (AGX3D): - Lower 32-bit nir op fcanonicalize directly to a single flush fp32 (or identity when the input is already known flushed) rather than flushing input, keeping fcanonicalize, and f…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3488" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-mesa-3489" data-tags="merged mesa">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/mesa#3489</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:56:17Z">2026-12-21 19:56 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/mesa/pull/3489" target="_blank" rel="noopener noreferrer">aurora/lib: use nir_udiv_imm for AGX3 instanced vertex divisors</a></h2>
+        <p class="card-summary">Replaces the obsolete bring-up g17p udiv imm() 31-step binary long-division unroll in src/aurora/lib/agx nir lower vbo.c with vbo udiv imm(): - Emits identity for divisor 1, nir ushr imm for power-of-two divisors, and nir udiv imm for non-power-of-two divisors so nir opt idiv co…</p>
+        
+        <div class="card-footer">
+          <div class="tags"><span class="tag">mesa</span></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/mesa/pull/3489" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-207" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#207</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:22:04Z">2026-12-21 19:22 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/207" target="_blank" rel="noopener noreferrer">JIT/X87: optimize F64 FCMOV, FLDZ/FTST, FTW rotation, and narrow Ashr</a></h2>
+        <p class="card-summary">Reduces emitted ARM64 instruction count across x87 and narrow shift sequences (230 InstructionCountCI entries improved, -467 host ARM64 instructions total, 0 regressions; DiskCache.h / BinaryCacheVersion untouched): - F64 FCMOV (x87StackOptimizationPass.cpp, X87.cpp): Lower F80V…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/207" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-206" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#206</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:21:57Z">2026-12-21 19:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/206" target="_blank" rel="noopener noreferrer">Common/Utils: fix VolatileMetadata, WildcardMatcher, CPUInfo, and client FDs</a></h2>
+        <p class="card-summary">Fixes four bounds, parsing, algorithmic complexity, and FD-lifecycle bugs in Common and FEXCore/Utils: - VolatileMetadata (Source/Common/VolatileMetadata.{h,cpp}): Replace NUL-dependent std::strtoull + unchecked ++str end on non-NUL-terminated std::string view slices with std::f…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/206" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-205" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#205</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:21:50Z">2026-12-21 19:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/205" target="_blank" rel="noopener noreferrer">OpcodeDispatcher: optimize BEXTR, SAHF/POPF, mem BT*, and AVX128 VPTEST</a></h2>
+        <p class="card-summary">Reduces emitted ARM64 instruction count across four x86 OpcodeDispatcher sequences (48 InstructionCountCI entries improved, -65 host instructions total, 0 regressions; DiskCache.h / BinaryCacheVersion untouched): - SAHFOp / SetPackedRFLAG (OpcodeDispatcher.cpp, OpcodeDispatcher/…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/205" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-204" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#204</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:21:42Z">2026-12-21 19:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/204" target="_blank" rel="noopener noreferrer">FEXServer: fix socket double-close, fork/pipe, log bounds, and signals</a></h2>
+        <p class="card-summary">Fixes four FD lifecycle, signal safety, and bounds bugs in FEXServer: - ProcessPipe.cpp: Stop closing Socket.FD and returning post callback::repeat on invalid/unknown client packets (which caused fasio to re-arm/double-close a closed or recycled FD and leak NumClients); close cl…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/204" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+      <article class="card" id="pr-aurora-silicon-fex-203" data-tags="merged">
+        <div class="card-meta">
+          <span class="badge badge-merged">MERGED</span>
+          <span class="repo">aurora-silicon/fex#203</span>
+          <span class="spacer"></span>
+          <time datetime="2026-12-21T19:21:35Z">2026-12-21 19:21 UTC</time>
+        </div>
+        <h2 class="card-title"><a href="https://github.com/aurora-silicon/fex/pull/203" target="_blank" rel="noopener noreferrer">LinuxEmulation/x32: fix sigprocmask, io_pgetevents, iovec, and sendfile ABI</a></h2>
+        <p class="card-summary">Fixes four 32-bit x86 Linux syscall ABI and bounds-handling bugs in LinuxEmulation/x32: - sigprocmask (x32/FS.cpp): Copy 4-byte old sigset t via FaultSafeUserMemAccess::TryCopyFromUser/TryCopyToUser instead of dereferencing as uint64 t (fixes 4-byte OOB read/write and aliasing)…</p>
+        
+        <div class="card-footer">
+          <div class="tags"></div>
+          <a class="ext-link" href="https://github.com/aurora-silicon/fex/pull/203" target="_blank" rel="noopener noreferrer">view pr →</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Public GitHub activity only · <a href="feed.xml">feed.xml</a> · <a href="atom.xml">atom.xml</a></span>
+      <span>amber-monochrome // zero external assets</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById("copy-rss");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async function () {
+          const url = copyBtn.getAttribute("data-url");
+          try {
+            await navigator.clipboard.writeText(url);
+            copyBtn.textContent = "Copied RSS URL!";
+          } catch (_) {
+            prompt("Copy RSS feed URL:", url);
+          }
+          setTimeout(function () { copyBtn.textContent = "Copy RSS URL"; }, 1800);
+        });
+      }
+
+      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
+      const cards = Array.from(document.querySelectorAll("#feed .card"));
+      const countEl = document.getElementById("visible-count");
+      const total = cards.length;
+
+      function applyFilter(filter) {
+        let shown = 0;
+        cards.forEach(function (card) {
+          const tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+          const match = filter === "all" || tags.includes(filter);
+          card.classList.toggle("hidden", !match);
+          if (match) shown += 1;
+        });
+        if (countEl) {
+          countEl.textContent = "Showing " + shown + " of " + total;
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          applyFilter(btn.getAttribute("data-filter"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
