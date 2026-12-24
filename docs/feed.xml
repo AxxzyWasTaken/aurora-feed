@@ -5,8 +5,271 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:42:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:15:38 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] aurora-silicon/linux#6841: drm/aurora: run two render pairs per queue on the 32-core M4 Max</title>
+      <link>https://github.com/aurora-silicon/linux/pull/6841</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#6841</guid>
+      <pubDate>Thu, 24 Dec 2026 05:50:52 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#6841 (OPEN)
+
+Depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. Review only the top seven. Problem. On the 32-core M4 Max (T6041, 26B123 firmware), drm/asahi gives each render queue two…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#7638: irqchip/apple-aic: intersect requested affinity with aic_irq_cpus</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7638</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7638</guid>
+      <pubDate>Thu, 24 Dec 2026 05:14:46 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#7638 (MERGED)
+
+Intersect the requested mask_val with aic_irq_cpus inside aic2_routed_irq_set_affinity() instead of unconditionally overwriting effective_affinity with the full aic_irq_cpus mask: - AICv2+ hardware cannot stee…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#7639: sched/psi: prefer lowest-capacity CPUs for psimon RT poll worker</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7639</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7639</guid>
+      <pubDate>Thu, 24 Dec 2026 05:14:41 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#7639 (MERGED)
+
+Prefer lowest-capacity housekeeping CPUs when spawning psimon RT poll workers on asymmetric-capacity SoCs: - Even with uclamp_min=0 on psimon, select_task_rq_rt() keeps an RT task sticky on its previous CPU wh…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7535: drm/aurora: use frequency-invariant continuous CLPC effort controller on T6041</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7535</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7535</guid>
+      <pubDate>Thu, 24 Dec 2026 04:57:58 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7535 (OPEN)
+
+Replace T6041's Balanced 2-tier effort state machine (opp01/opp02/FULL) with a frequency-invariant schedutil-style continuous GPU effort controller snapped to T6041's 10 active OPPs (opp01 338 MHz through opp1…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/speakerguardd#497: session: lock and reset all speaker carrier nodes to unity</title>
+      <link>https://github.com/aurora-silicon/speakerguardd/pull/497</link>
+      <guid isPermaLink="false">pr:aurora-silicon/speakerguardd#497</guid>
+      <pubDate>Thu, 24 Dec 2026 04:23:50 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/speakerguardd#497 (OPEN)
+
+Prevent any speaker carrier node (RawSpeakers protect input, sgv2.sense. sense source, sgv2.protect. .out protect output, and sgv2.speaker. amps sink) from getting stuck muted or off-unity and locking the spea…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7362: drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7362</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7362</guid>
+      <pubDate>Thu, 24 Dec 2026 04:20:49 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7362 (OPEN)
+
+- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7637: drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7637</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7637</guid>
+      <pubDate>Thu, 24 Dec 2026 03:54:27 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7637 (OPEN)
+
+Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7470: drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7470</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7470</guid>
+      <pubDate>Thu, 24 Dec 2026 03:53:57 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7470 (OPEN)
+
+Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve conservative QID-order out-of-order measured execution accounting in FeedDetector and raise CLPC_BUSY_EXEC_WALL_GUARD_PERMILLE from…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7469: drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7469</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7469</guid>
+      <pubDate>Thu, 24 Dec 2026 03:53:55 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7469 (OPEN)
+
+Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleR…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7632</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7632</guid>
+      <pubDate>Thu, 24 Dec 2026 03:45:05 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7632 (OPEN)
+
+Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7177: drm/aurora: handle SKSM render ChannelError events in hardirq</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7177</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7177</guid>
+      <pubDate>Thu, 24 Dec 2026 03:43:29 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7177 (OPEN)
+
+Handle SKSM render ChannelError (EVENT_TAG_FAULT, firmware event 7) events in sksm_event7_hardirq() on SKSM 27.2 / CHIP_F_SKSM_V26B123 GPUs (T6040, T6041, and M5): - Previously, sksm_event7_hardirq() only matc…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7435: drm/aurora: use hardware execution time for light CLPC busy share</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7435</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7435</guid>
+      <pubDate>Thu, 24 Dec 2026 02:22:13 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7435 (OPEN)
+
+Compute light-workload CLPC busy share from measured GPU hardware execution time (ClpcBusyShare measured exec windows) rather than wall-clock in-flight span alone (which inflates busy share during short paced…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7392: media: apple: avd: omit redundant VP-done IRQ on single-frame queued decodes</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7392</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7392</guid>
+      <pubDate>Thu, 24 Dec 2026 02:22:02 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7392 (OPEN)
+
+In open-firmware queue mode, avd_qfw_submit() unconditionally sets AVDQ_FLAG_VP_DONE for codecs with a vp_done callback (VP9 and AV1), causing two separate mailbox interrupts and avd_queue_worker wakeups per d…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7363: drm/aurora: gate turnaround feed boost on GPU busy share and skip E-clusters</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7363</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7363</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:50 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7363 (OPEN)
+
+- Gate FeedDetector::turnaround_exposed in drivers/gpu/drm/aurora/fw.rs on overall GPU busy share over a 200 ms two-bucket sliding window with enter/hold hysteresis (TURNAROUND_ENTER_BUSY_PERMILLE = 600 to ent…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7354: thermal: apple-pmp: pause setup retry delayed work across system suspend</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7354</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7354</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:44 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7354 (OPEN)
+
+What - Call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 Hz setup retry was pending or rejected while disabled.…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7352: wifi: brcmfmac: stop idle ps_nap retry storm when pm2_bcn_sleep_ret is unsupported</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7352</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7352</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:42 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7352 (OPEN)
+
+What - When firmware permanently rejects pm2_bcn_sleep_ret ((err == -EBADE &amp;&amp; fwerr == -BRCMF_FW_UNSUPPORTED) || err == -EOPNOTSUPP), latch bcn_ret_unsupported on ps_nap (matching the existing bcn_li_dtim hand…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7347: Bluetooth: hci_bcm4377: quiesce to D3hot in s2idle without wake sources</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7347</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7347</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:40 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7347 (OPEN)
+
+Allows Broadcom hci_bcm4377 Bluetooth controllers to quiesce and enter PCI D3hot during s2idle when Bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7242: drm/apple: t8152_atc: rollback partial atc_dp_start failures and crossbar reset timeouts</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7242</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7242</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:25 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7242 (OPEN)
+
+Fixes hardware resource leaks on partial atc_dp_start() failures and crossbar reset timeouts in drivers/gpu/drm/apple/t8152_atc.c: 1. Rollback partial atc_dp_start() failures : after powering on PMA0/PMA1 and…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7213: phy: apple: t6040-usb2: fix NULL xlate return and DP power error paths</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7213</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7213</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:23 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7213 (OPEN)
+
+Fix three error-handling and teardown bugs in drivers/phy/apple/t6040-usb2.c: 1. NULL pointer dereference in t6040_usb2_xlate(): Returned tphy- dp (NULL on USB2-only nodes where t6040_dp_probe() returns 0 with…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7197: drm/tiny: appletbdrm: avoid vmalloc USB DMA buffers and short-read header checks</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7197</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7197</guid>
+      <pubDate>Thu, 24 Dec 2026 02:21:21 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7197 (OPEN)
+
+Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7427: cpufreq: apple-soc: verify settled DVFS transitions inline before parking</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7427</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7427</guid>
+      <pubDate>Thu, 24 Dec 2026 01:23:38 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7427 (OPEN)
+
+Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware APPLE_DVFS_CMD has already settled (!BUSY and PS1 == expected_pstate), avoiding wait…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-mac-pkgs#360: omarchy-mac: keep light scroll/typing on E-cores and tune RT uclamp_min</title>
+      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/360</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#360</guid>
+      <pubDate>Thu, 24 Dec 2026 01:18:48 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-mac-pkgs#360 (OPEN)
+
+Follow-up to 97 and 349 for omarchy-mac-focus-boost that keeps light scrolling, typing, and Stage-1 desktop activity on E-cores, prevents inherited uclamp/Tier-3 leaks on forked threads, and derives the Hyprla…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
+      <pubDate>Thu, 24 Dec 2026 01:04:22 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6340 (OPEN)
+
+100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, overlay-only flips, and plane modifier validation</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
+      <pubDate>Thu, 24 Dec 2026 01:02:41 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6339 (OPEN)
+
+Add three patches for Aquamarine 0.16.0-2.5 (required by Hyprland 0.57.2-27 in 6340): - aq-yuv-scaled-scanout.patch: Enable hardware-scaled YUV (NV12/P010) direct scanout with COLOR_ENCODING / COLOR_RANGE atom…</description>
+    </item>
     <item>
       <title>[MERGED] aurora-silicon/mesa#3525: aurora/gallium: skip or decompress Gen9 compression for small upload-heavy textures</title>
       <link>https://github.com/aurora-silicon/mesa/pull/3525</link>
@@ -17,17 +280,6 @@
       <description>aurora-silicon/mesa#3525 (MERGED)
 
 Keep small/dynamic upload-heavy Gen9 (AGX_DESCRIPTOR_GENERATION_9: M3 G15, M4 G16/G17P, A18 Pro) textures uncompressed (GPU_TILED) at creation or convert small single-context upload-heavy textures once after s…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7469: drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7469</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7469</guid>
-      <pubDate>Thu, 24 Dec 2026 00:25:07 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7469 (OPEN)
-
-Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleR…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7648: Bluetooth: hci_bcm4377: add runtime PM D3hot on hci_close and trim IRQ MMIO</title>
@@ -61,28 +313,6 @@ Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while 
       <description>aurora-silicon/linux#7409 (OPEN)
 
 Enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fi…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7427: cpufreq: apple-soc: verify settled DVFS transitions inline before parking</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7427</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7427</guid>
-      <pubDate>Thu, 24 Dec 2026 00:17:10 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7427 (OPEN)
-
-Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware APPLE_DVFS_CMD has already settled (!BUSY and PS1 == expected_pstate), avoiding wait…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7535: drm/aurora: use frequency-invariant continuous CLPC effort controller on T6041</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7535</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7535</guid>
-      <pubDate>Thu, 24 Dec 2026 00:16:05 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7535 (OPEN)
-
-Replace T6041's Balanced 2-tier effort state machine (opp01/opp02/FULL) with a frequency-invariant schedutil-style continuous GPU effort controller snapped to T6041's 10 active OPPs (opp01 338 MHz through opp1…</description>
     </item>
     <item>
       <title>[OPEN] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
@@ -151,28 +381,6 @@ Summary Use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights 
 Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window ("axi2af") on apple,t6041-nvm…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7347: Bluetooth: hci_bcm4377: quiesce to D3hot in s2idle without wake sources</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7347</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7347</guid>
-      <pubDate>Wed, 23 Dec 2026 21:53:46 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7347 (OPEN)
-
-Allows Broadcom hci_bcm4377 Bluetooth controllers to quiesce and enter PCI D3hot during s2idle when Bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7177: drm/aurora: handle SKSM render ChannelError events in hardirq</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7177</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7177</guid>
-      <pubDate>Wed, 23 Dec 2026 21:53:42 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7177 (OPEN)
-
-On SKSM 27.2 / CHIP_F_SKSM_V26B123 GPUs (T6040, T6041, and M5), firmware event 7 (EVENT_TAG_FAULT) decodes SksmEvent7::ChannelError { class, engine, qid, stamp } for both compute (engine == 2) and render (engi…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#7636: drm/apple: batch IOMFB RTKit messages via recv_message_early ring</title>
       <link>https://github.com/aurora-silicon/linux/pull/7636</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7636</guid>
@@ -195,17 +403,6 @@ Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops fo
 Extend interleaved VBO load coalescing in src/aurora/lib/agx_nir_lower_vbo.c from single basic blocks to straight-line regions of sibling blocks separated only by loop-free, exit-free fallthrough if statements…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7632</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7632</guid>
-      <pubDate>Wed, 23 Dec 2026 18:43:57 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7632 (OPEN)
-
-Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</description>
-    </item>
-    <item>
       <title>[MERGED] aurora-silicon/mesa#4088: agx3: narrow float16-consumed texture returns to AGX3_TEX_W16</title>
       <link>https://github.com/aurora-silicon/mesa/pull/4088</link>
       <guid isPermaLink="false">pr:aurora-silicon/mesa#4088</guid>
@@ -215,17 +412,6 @@ Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) i
       <description>aurora-silicon/mesa#4088 (MERGED)
 
 Add agx_nir_opt_16bit_tex_returns() in src/aurora/compiler/agx_nir_opt_16bit_tex.c (invoked in agx_optimize_nir() right after nir_opt_algebraic_late, followed by nir_opt_copy_prop + nir_opt_dce when progress i…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7392: media: apple: avd: omit redundant VP-done IRQ on single-frame queued decodes</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7392</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7392</guid>
-      <pubDate>Wed, 23 Dec 2026 18:26:18 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7392 (OPEN)
-
-In open-firmware queue mode, avd_qfw_submit() unconditionally sets AVDQ_FLAG_VP_DONE for codecs with a vp_done callback (VP9 and AV1), causing two separate mailbox interrupts and avd_queue_worker wakeups per d…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7652: wifi: brcmfmac: tune PM2 idle thresholds</title>
@@ -261,17 +447,6 @@ Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before
 Avoid pinning zero-utilization (!task_util_est(p) &amp;&amp; p_util_min == 0) idle wakes onto idle big CPUs in find_energy_efficient_cpu(): - Previously, find_energy_efficient_cpu() returned prev_cpu immediately when…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7638: irqchip/apple-aic: intersect requested affinity with aic_irq_cpus</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7638</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7638</guid>
-      <pubDate>Wed, 23 Dec 2026 18:21:43 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7638 (OPEN)
-
-Intersect the requested mask_val with aic_irq_cpus inside aic2_routed_irq_set_affinity() instead of unconditionally overwriting effective_affinity with the full aic_irq_cpus mask: - AICv2+ hardware cannot stee…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#7633: pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</title>
       <link>https://github.com/aurora-silicon/linux/pull/7633</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7633</guid>
@@ -292,28 +467,6 @@ Add a census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple
       <description>aurora-silicon/linux#7631 (OPEN)
 
 Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping SDZ-supp…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7352: wifi: brcmfmac: stop idle ps_nap retry storm when pm2_bcn_sleep_ret is unsupported</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7352</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7352</guid>
-      <pubDate>Wed, 23 Dec 2026 18:20:56 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7352 (OPEN)
-
-What - When firmware permanently rejects pm2_bcn_sleep_ret ((err == -EBADE &amp;&amp; fwerr == -BRCMF_FW_UNSUPPORTED) || err == -EOPNOTSUPP), latch bcn_ret_unsupported on ps_nap (matching the existing bcn_li_dtim hand…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7639: sched/psi: prefer lowest-capacity CPUs for psimon RT poll worker</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7639</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7639</guid>
-      <pubDate>Wed, 23 Dec 2026 18:05:10 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7639 (OPEN)
-
-Prefer lowest-capacity housekeeping CPUs when spawning psimon RT poll workers on asymmetric-capacity SoCs: - Even with uclamp_min=0 on psimon, select_task_rq_rt() keeps an RT task sticky on its previous CPU wh…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7539: drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</title>
@@ -371,39 +524,6 @@ Add a topological texture-slice priority mode (tex_slice) to agx_pressure_schedu
 Closes 3940. What: Fix three gaps introduced by 3928 where a compressed AGX3B (G15/G16G/G17P) colour+storage image transitioned to VK_IMAGE_LAYOUT_GENERAL could stay marked layout_hidden and skip decompression…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#6841: drm/aurora: run two render pairs per queue on the 32-core M4 Max</title>
-      <link>https://github.com/aurora-silicon/linux/pull/6841</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#6841</guid>
-      <pubDate>Wed, 23 Dec 2026 14:51:01 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#6841 (OPEN)
-
-Depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. Review only the top seven. Problem. On the 32-core M4 Max (T6041, 26B123 firmware), drm/asahi gives each render queue two…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7470: drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7470</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7470</guid>
-      <pubDate>Wed, 23 Dec 2026 14:22:05 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7470 (OPEN)
-
-Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve conservative QID-order out-of-order measured execution accounting in FeedDetector and raise CLPC_BUSY_EXEC_WALL_GUARD_PERMILLE from…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7435: drm/aurora: use hardware execution time for light CLPC busy share</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7435</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7435</guid>
-      <pubDate>Wed, 23 Dec 2026 14:22:04 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7435 (OPEN)
-
-Compute light-workload CLPC busy share from measured GPU hardware execution time (ClpcBusyShare measured exec windows) rather than wall-clock in-flight span alone (which inflates busy share during short paced…</description>
-    </item>
-    <item>
       <title>[MERGED] aurora-silicon/mesa#3799: aurora/lib,borealis: preserve forced-early API sample mask when unrolling</title>
       <link>https://github.com/aurora-silicon/mesa/pull/3799</link>
       <guid isPermaLink="false">pr:aurora-silicon/mesa#3799</guid>
@@ -446,17 +566,6 @@ Add a 300 ms per-sensor temperature TTL cache (MACSMC_HWMON_CACHE_TTL) in macsmc
       <description>aurora-silicon/linux#7645 (OPEN)
 
 Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and idle min_freq quartile mapping while keeping all other SoCs (T8132, T8140, T6040, T8142, T8152, T6050) untouched: - DCS/SOC ladder…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7637: drm/apple: v27: enable primary FB_DAMAGE_CLIPS sub-zone BLM skip</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7637</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7637</guid>
-      <pubDate>Wed, 23 Dec 2026 08:42:48 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7637 (OPEN)
-
-Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/wine#3: ntdll: Add ARM64 WFxT alert waits, spinner cap, per-thread alert cache, and direct sched_yield</title>
@@ -520,72 +629,6 @@ Replace QStringLiteral("@desktop@") with QString::fromUtf8("@desktop@") (plus in
       <description>aurora-silicon/linux#7536 (OPEN)
 
 Move the pre-power-on dcp_v27_upload_prc_cal_locked(dcp, true) call into iomfb_s2r_power() for firmware 27 so DPMS off- on and S2R/s2idle warm restarts reliably re-upload parsed ADCL/PRC calibration LUTs befor…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7363: drm/aurora: gate turnaround feed boost on GPU busy share and skip E-clusters</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7363</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7363</guid>
-      <pubDate>Wed, 23 Dec 2026 02:54:28 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7363 (OPEN)
-
-- Gate FeedDetector::turnaround_exposed in drivers/gpu/drm/aurora/fw.rs on overall GPU busy share over a 200 ms two-bucket sliding window with enter/hold hysteresis (TURNAROUND_ENTER_BUSY_PERMILLE = 600 to ent…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7362: drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7362</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7362</guid>
-      <pubDate>Wed, 23 Dec 2026 02:54:26 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7362 (OPEN)
-
-- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, fw.rs, and queue.rs. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU effort at 100% permanently o…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7354: thermal: apple-pmp: pause setup retry delayed work across system suspend</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7354</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7354</guid>
-      <pubDate>Wed, 23 Dec 2026 02:54:21 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7354 (OPEN)
-
-What - Call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 Hz setup retry was pending or rejected while disabled.…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7242: drm/apple: t8152_atc: rollback partial atc_dp_start failures and crossbar reset timeouts</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7242</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7242</guid>
-      <pubDate>Wed, 23 Dec 2026 02:54:02 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7242 (OPEN)
-
-Fixes hardware resource leaks on partial atc_dp_start() failures and crossbar reset timeouts in drivers/gpu/drm/apple/t8152_atc.c: 1. Rollback partial atc_dp_start() failures : after powering on PMA0/PMA1 and…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7213: phy: apple: t6040-usb2: fix NULL xlate return and DP power error paths</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7213</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7213</guid>
-      <pubDate>Wed, 23 Dec 2026 02:54:00 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7213 (OPEN)
-
-Fix three error-handling and teardown bugs in drivers/phy/apple/t6040-usb2.c: 1. NULL pointer dereference in t6040_usb2_xlate(): Returned tphy- dp (NULL on USB2-only nodes where t6040_dp_probe() returns 0 with…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7197: drm/tiny: appletbdrm: avoid vmalloc USB DMA buffers and short-read header checks</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7197</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7197</guid>
-      <pubDate>Wed, 23 Dec 2026 02:53:58 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7197 (OPEN)
-
-Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7196: HID: appletb-kbd: defer Fn mode switches out of atomic input event context</title>
@@ -652,17 +695,6 @@ Eliminates per-KICK heap allocations and duplicate shared-ring decoding in drive
       <description>aurora-silicon/mesa#3590 (MERGED)
 
 Lower the default UTIL_QUEUE_INIT_PREFER_BIG_CPUS minimum utilisation clamp from big_cap / 2 (512 on Linux's 1024 capacity scale) to max_small_cap + 1 while keeping the 512 (big_cap / 2) floor for both driver…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
-      <pubDate>Tue, 22 Dec 2026 22:39:45 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6340 (OPEN)
-
-100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</description>
     </item>
     <item>
       <title>[MERGED] aurora-silicon/fex#45: LookupCache/JIT: 2-way set-associative L1 cache</title>
@@ -767,28 +799,6 @@ Add aq-yuv-scaled-scanout.patch to aquamarine (0.16.0-1.5 → 0.16.0-1.6) so com
       <description>omacom/omarchy-pkgs#4473 (OPEN)
 
 Add two patches to hyprland (0.57.2-17 → 0.57.2-18, requiring aquamarine =0.16.0-1.6 from https://github.com/omacom/omarchy-pkgs/pull/4472): 1. hypr-yuv-direct-scanout.patch — enables direct KMS scanout of har…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, overlay-only flips, and plane modifier validation</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
-      <pubDate>Tue, 22 Dec 2026 11:37:04 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6339 (OPEN)
-
-Add three patches for Aquamarine 0.16.0-2.5 (required by Hyprland 0.57.2-27 in 6340): - aq-yuv-scaled-scanout.patch: Enable hardware-scaled YUV (NV12/P010) direct scanout with COLOR_ENCODING / COLOR_RANGE atom…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-mac-pkgs#360: omarchy-mac: keep light scroll/typing on E-cores and tune RT uclamp_min</title>
-      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/360</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#360</guid>
-      <pubDate>Tue, 22 Dec 2026 11:07:30 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-mac-pkgs#360 (OPEN)
-
-Follow-up to 97 and 349 for omarchy-mac-focus-boost that keeps light scrolling, typing, and Stage-1 desktop activity on E-cores, prevents inherited uclamp/Tier-3 leaks on forked threads, and derives the Hyprla…</description>
     </item>
     <item>
       <title>[MERGED] aurora-silicon/fex#222: JIT/IR,X87: fold AdvSIMD zero-cmp/not/andn/orn/bsl idioms and tighten FXAM</title>
@@ -1086,16 +1096,6 @@ What Avoids unconditionally flushing dst's active batch in agx_blit_render() (sr
       <description>aurora-silicon/fex#212 (MERGED)
 
 What Reduces emitted ARM64 instruction count across scalar-zero vector merges, shifted ADD(x, x) patterns, and SetRoundingMode (-46 host ARM64 instructions across 6 InstructionCountCI suites, 0 regressions; re…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/fex#215: JIT/OpcodeDispatcher: tighten REP DF branch, 16-bit SHLD/SHRD, and RCR</title>
-      <link>https://github.com/aurora-silicon/fex/pull/215</link>
-      <guid isPermaLink="false">pr:aurora-silicon/fex#215</guid>
-      <pubDate>Mon, 21 Dec 2026 20:51:18 GMT</pubDate>
-      <category>merged</category>
-      <description>aurora-silicon/fex#215 (MERGED)
-
-What Reduces emitted ARM64 instruction count across REP string direction checks, 16-bit SHLD/SHRD, and 8/16-bit RCR (-130 host instructions across 62 InstructionCountCI entries, 0 regressions; DiskCache.h / Bi…</description>
     </item>
     <item>
       <title>[MERGED] aurora-silicon/linux#7337: drm/asahi: g17: fix MMIO map u32 overflow and G16 SRAM save/restore lifecycle</title>
