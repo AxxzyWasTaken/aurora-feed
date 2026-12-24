@@ -3,12 +3,72 @@
   <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
   <subtitle>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</subtitle>
   <id>https://axxzywastaken.github.io/aurora-feed/</id>
-  <updated>2026-12-24T07:15:38Z</updated>
+  <updated>2026-12-24T15:01:41Z</updated>
   <link href="https://axxzywastaken.github.io/aurora-feed/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://axxzywastaken.github.io/aurora-feed/" rel="alternate" type="text/html" />
   <author>
     <name>AxxzyWasTaken</name>
   </author>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7632</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/7632" rel="alternate" type="text/html" />
+    <updated>2026-12-24T14:51:02Z</updated>
+    <published>2026-12-24T14:51:02Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#7632 (OPEN)
+
+Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6340</id>
+    <link href="https://github.com/omacom/omarchy-pkgs/pull/6340" rel="alternate" type="text/html" />
+    <updated>2026-12-24T12:07:35Z</updated>
+    <published>2026-12-24T12:07:35Z</published>
+    <category term="omarchy" />
+    <category term="open" />
+    <summary type="text">omacom/omarchy-pkgs#6340 (OPEN)
+
+100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6216</id>
+    <link href="https://github.com/omacom/omarchy-pkgs/pull/6216" rel="alternate" type="text/html" />
+    <updated>2026-12-24T11:54:10Z</updated>
+    <published>2026-12-24T11:54:10Z</published>
+    <category term="omarchy" />
+    <category term="open" />
+    <summary type="text">omacom/omarchy-pkgs#6216 (OPEN)
+
+Follow-up to alpha-scanout-format-fallback.patch (0.57.2-24): on HiDPI displays whose primary scanout plane only exposes alpha formats (ARGB8888/ARGB2101010, such as Apple Silicon M4/M5 firmware 27), fullscree…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, overlay-only flips, and plane modifier validation</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6339</id>
+    <link href="https://github.com/omacom/omarchy-pkgs/pull/6339" rel="alternate" type="text/html" />
+    <updated>2026-12-24T11:15:17Z</updated>
+    <published>2026-12-24T11:15:17Z</published>
+    <category term="omarchy" />
+    <category term="open" />
+    <summary type="text">omacom/omarchy-pkgs#6339 (OPEN)
+
+Add three patches for Aquamarine 0.16.0-2.5 (required by Hyprland 0.57.2-27 in 6340): - aq-yuv-scaled-scanout.patch: Enable hardware-scaled YUV (NV12/P010) direct scanout with COLOR_ENCODING / COLOR_RANGE atom…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7641</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/7641" rel="alternate" type="text/html" />
+    <updated>2026-12-24T09:53:27Z</updated>
+    <published>2026-12-24T09:53:27Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#7641 (OPEN)
+
+Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon S…</summary>
+  </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#6841: drm/aurora: run two render pairs per queue on the 32-core M4 Max</title>
     <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#6841</id>
@@ -115,18 +175,6 @@ Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve co
     <summary type="text">aurora-silicon/linux#7469 (OPEN)
 
 Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleR…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7632</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/7632" rel="alternate" type="text/html" />
-    <updated>2026-12-24T03:45:05Z</updated>
-    <published>2026-12-24T03:45:05Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#7632 (OPEN)
-
-Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7177: drm/aurora: handle SKSM render ChannelError events in hardirq</title>
@@ -273,30 +321,6 @@ Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and par
 Follow-up to 97 and 349 for omarchy-mac-focus-boost that keeps light scrolling, typing, and Stage-1 desktop activity on E-cores, prevents inherited uclamp/Tier-3 leaks on forked threads, and derives the Hyprla…</summary>
   </entry>
   <entry>
-    <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-28: ABI-safe power wave, YUV/underlay video, 0 Hz idle timers, and rounded interior fast path</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6340</id>
-    <link href="https://github.com/omacom/omarchy-pkgs/pull/6340" rel="alternate" type="text/html" />
-    <updated>2026-12-24T01:04:22Z</updated>
-    <published>2026-12-24T01:04:22Z</published>
-    <category term="omarchy" />
-    <category term="open" />
-    <summary type="text">omacom/omarchy-pkgs#6340 (OPEN)
-
-100% plugin-ABI-compatible (0 public .hpp/.h header changes; omarchy-hyprland-titlebars / hyprbars load without rebuild) power efficiency, hardware video offload, and direct-scanout update for Hyprland 0.57.2…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, overlay-only flips, and plane modifier validation</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6339</id>
-    <link href="https://github.com/omacom/omarchy-pkgs/pull/6339" rel="alternate" type="text/html" />
-    <updated>2026-12-24T01:02:41Z</updated>
-    <published>2026-12-24T01:02:41Z</published>
-    <category term="omarchy" />
-    <category term="open" />
-    <summary type="text">omacom/omarchy-pkgs#6339 (OPEN)
-
-Add three patches for Aquamarine 0.16.0-2.5 (required by Hyprland 0.57.2-27 in 6340): - aq-yuv-scaled-scanout.patch: Enable hardware-scaled YUV (NV12/P010) direct scanout with COLOR_ENCODING / COLOR_RANGE atom…</summary>
-  </entry>
-  <entry>
     <title>[MERGED] aurora-silicon/mesa#3525: aurora/gallium: skip or decompress Gen9 compression for small upload-heavy textures</title>
     <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/mesa#3525</id>
     <link href="https://github.com/aurora-silicon/mesa/pull/3525" rel="alternate" type="text/html" />
@@ -343,18 +367,6 @@ Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while 
     <summary type="text">aurora-silicon/linux#7409 (OPEN)
 
 Enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fi…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-pkgs#6216</id>
-    <link href="https://github.com/omacom/omarchy-pkgs/pull/6216" rel="alternate" type="text/html" />
-    <updated>2026-12-24T00:15:40Z</updated>
-    <published>2026-12-24T00:15:40Z</published>
-    <category term="omarchy" />
-    <category term="open" />
-    <summary type="text">omacom/omarchy-pkgs#6216 (OPEN)
-
-Follow-up to alpha-scanout-format-fallback.patch (0.57.2-24): on HiDPI displays whose primary scanout plane only exposes alpha formats (ARGB8888/ARGB2101010, such as Apple Silicon M4/M5 firmware 27), fullscree…</summary>
   </entry>
   <entry>
     <title>[OPEN] omacom/omarchy-mac-pkgs#349: omarchy-mac: add safe RT scheduling for Hyprland main thread</title>
@@ -463,18 +475,6 @@ Add agx_nir_opt_16bit_tex_returns() in src/aurora/compiler/agx_nir_opt_16bit_tex
     <summary type="text">aurora-silicon/linux#7652 (OPEN)
 
 Split brcmfmac PM2 idle thresholds so background desktop keepalive traffic (3–8 fps) can enter the 10 ms pm2_sleep_ret deep-nap window without incurring DTIM-skip latency on slow interactive sessions: - Keep B…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7641</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/7641" rel="alternate" type="text/html" />
-    <updated>2026-12-23T18:21:48Z</updated>
-    <published>2026-12-23T18:21:48Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#7641 (OPEN)
-
-Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon S…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7640: sched/fair: avoid keeping zero-util idle wakes pinned to idle big CPUs in EAS</title>
