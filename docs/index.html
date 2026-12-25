@@ -683,19 +683,20 @@
     <main>
 
     <section class="mast" aria-label="Report summary">
-      <h1>M4 Max on Linux now uses up to 64% less power</h1>
+      <h1>M4 Max on Linux now uses up to 63% less power</h1>
       <p class="deck">
-        Battery draw before and after a round of work across <strong>Linux 7.3</strong>, <code>drm/apple</code>,
-        <code>drm/aurora</code>, <strong>Mesa</strong> and <strong>Hyprland</strong> on a 16-inch Apple M4 Max.
-        Static idle lands within <strong>~100 mW</strong> of the lit mini-LED hardware floor, and peak 3D throughput
-        is unchanged.
+        Battery draw before and after a round of work across <strong>Linux 7.4</strong>, <code>drm/apple</code>,
+        <code>drm/aurora</code>, <strong>Mesa</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
+        <strong>WKDM zswap</strong> on a 16-inch Apple M4 Max.
+        Static idle lands at <strong>2.53 W</strong> (min <strong>2.46 W</strong>), right at the lit mini-LED hardware
+        floor, with peak 3D throughput unchanged.
       </p>
       <div class="dateline" aria-label="Hardware test parameters">
         <span>J616C · T6041</span>
         <span>Balanced profile</span>
         <span>Brightness bl=30/1000</span>
         <span>99.6 Wh battery</span>
-        <span>Updated 2026-12-25 07:59 UTC</span>
+        <span>Updated 2026-12-25 12:47 UTC</span>
       </div>
     </section>
 
@@ -705,41 +706,41 @@
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>3.49</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>2.56 W</span>
+          <span class="glance-a"><small>After</small>2.53 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-27%</span><span>28.5 → 39.0 h</span></div>
+        <div class="glance-foot"><span class="delta">-28%</span><span>28.5 → 39.4 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">Windowed mpv 1080p60</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>8.83</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>3.21 W</span>
+          <span class="glance-a"><small>After</small>3.30 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-64%</span><span>11.3 → 31.1 h</span></div>
+        <div class="glance-foot"><span class="delta">-63%</span><span>11.3 → 30.2 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">Browser video 1080p60</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>8.50</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>3.89 W</span>
+          <span class="glance-a"><small>After</small>3.81 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-54%</span><span>11.7 → 25.6 h</span></div>
+        <div class="glance-foot"><span class="delta">-55%</span><span>11.7 → 26.1 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">120fps nonstop scroll</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>15.50</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>6.20 W</span>
+          <span class="glance-a"><small>After</small>6.05 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-60%</span><span>6.4 → 16.1 h</span></div>
+        <div class="glance-foot"><span class="delta">-61%</span><span>6.4 → 16.5 h</span></div>
       </div>
     </div>
     <ul class="facts" aria-label="Other headline measurements">
-      <li><b>2.54 W</b> lowest static idle, <b>-47%</b> vs macOS 4.78 W</li>
-      <li><b>39.0 h</b> idle runtime, macOS 20.8 h</li>
+      <li><b>2.46 W</b> lowest static idle, <b>-49%</b> vs macOS 4.78 W</li>
+      <li><b>39.4 h</b> idle runtime, macOS 20.8 h</li>
       <li><b>4962</b> glmark2-wayland, <b>0% FPS loss</b></li>
       <li><b>0</b> GPU faults</li>
     </ul>
@@ -776,47 +777,47 @@
           <span class="spacer"></span>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Static idle</strong><small>bl=30, min 2.54 W</small></div>
+          <div class="cmp-name"><strong>Static idle</strong><small>bl=30, min 2.46 W (Linux 7.4)</small></div>
           <div class="cmp-plot">
             <div class="bar before" style="--w:21.81%;--h:71.25%"><span class="sr-only">Before </span><span class="u-w">3.49 W</span><span class="u-h">28.5 h</span></div>
-            <div class="bar after" style="--w:16.00%;--h:97.50%"><span class="sr-only">After </span><span class="u-w">2.56 W</span><span class="u-h">39.0 h</span></div>
+            <div class="bar after" style="--w:15.81%;--h:98.50%"><span class="sr-only">After </span><span class="u-w">2.53 W</span><span class="u-h">39.4 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-27%</span><span class="sub">-0.93 W</span></span>
-            <span class="u-h"><span class="delta">+10.5 h</span><span class="sub">1.4× runtime</span></span>
+            <span class="u-w"><span class="delta">-28%</span><span class="sub">-0.96 W</span></span>
+            <span class="u-h"><span class="delta">+10.9 h</span><span class="sub">1.4× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>HW underlay, 0.9 GPU IRQ/s</small></div>
+          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>HW underlay, 0.3 GPU IRQ/s</small></div>
           <div class="cmp-plot">
             <div class="bar before" style="--w:55.19%;--h:28.25%"><span class="sr-only">Before </span><span class="u-w">8.83 W</span><span class="u-h">11.3 h</span></div>
-            <div class="bar after" style="--w:20.06%;--h:77.75%"><span class="sr-only">After </span><span class="u-w">3.21 W</span><span class="u-h">31.1 h</span></div>
+            <div class="bar after" style="--w:20.62%;--h:75.50%"><span class="sr-only">After </span><span class="u-w">3.30 W</span><span class="u-h">30.2 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-64%</span><span class="sub">-5.62 W</span></span>
-            <span class="u-h"><span class="delta">+19.8 h</span><span class="sub">2.8× runtime</span></span>
+            <span class="u-w"><span class="delta">-63%</span><span class="sub">-5.53 W</span></span>
+            <span class="u-h"><span class="delta">+18.9 h</span><span class="sub">2.7× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>VA-API HW decode, min 3.76 W</small></div>
+          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>VA-API HW decode, min 3.69 W</small></div>
           <div class="cmp-plot">
             <div class="bar before" style="--w:53.12%;--h:29.25%"><span class="sr-only">Before </span><span class="u-w">8.50 W</span><span class="u-h">11.7 h</span></div>
-            <div class="bar after" style="--w:24.31%;--h:64.00%"><span class="sr-only">After </span><span class="u-w">3.89 W</span><span class="u-h">25.6 h</span></div>
+            <div class="bar after" style="--w:23.81%;--h:65.25%"><span class="sr-only">After </span><span class="u-w">3.81 W</span><span class="u-h">26.1 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-54%</span><span class="sub">-4.61 W</span></span>
-            <span class="u-h"><span class="delta">+13.9 h</span><span class="sub">2.2× runtime</span></span>
+            <span class="u-w"><span class="delta">-55%</span><span class="sub">-4.69 W</span></span>
+            <span class="u-h"><span class="delta">+14.4 h</span><span class="sub">2.2× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>min 6.07 W, host_gpu 30‰, DCS 0 / SOC 0</small></div>
+          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>min 6.00 W, host_gpu 34‰, DCS 0 / SOC 0</small></div>
           <div class="cmp-plot">
             <div class="bar before" style="--w:96.88%;--h:16.00%"><span class="sr-only">Before </span><span class="u-w">15.50 W</span><span class="u-h">6.4 h</span></div>
-            <div class="bar after" style="--w:38.75%;--h:40.25%"><span class="sr-only">After </span><span class="u-w">6.20 W</span><span class="u-h">16.1 h</span></div>
+            <div class="bar after" style="--w:37.81%;--h:41.25%"><span class="sr-only">After </span><span class="u-w">6.05 W</span><span class="u-h">16.5 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-60%</span><span class="sub">-9.30 W</span></span>
-            <span class="u-h"><span class="delta">+9.7 h</span><span class="sub">2.5× runtime</span></span>
+            <span class="u-w"><span class="delta">-61%</span><span class="sub">-9.45 W</span></span>
+            <span class="u-h"><span class="delta">+10.1 h</span><span class="sub">2.6× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line" aria-hidden="true">
@@ -845,22 +846,22 @@
         <div class="rail-line rail-row">
           <div class="cmp-name"><strong>Static idle</strong><small>PSTR 2.62 W, 0.0 GPU IRQ/s</small></div>
           <div class="rail-plot"><div class="rail-track"><div class="rail-seg is-zero" data-rail="psvr" title="PSVR GPU/fabric: 0.73 W (0.00 W vs idle)" style="--c:var(--rail-psvr);--a:9.73%;--d:0.00%"><b><span class="r-a">0.73</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="soc" title="PHPC other SoC: 0.40 W (0.00 W vs idle)" style="--c:var(--rail-soc);--a:5.33%;--d:0.00%"><b><span class="r-a">0.40</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="dram" title="PPMC+PPSC DRAM: 0.54 W (0.00 W vs idle)" style="--c:var(--rail-dram);--a:7.20%;--d:0.00%"><b><span class="r-a">0.54</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="panel" title="PMVC panel/3.8 V: 0.73 W (0.00 W vs idle)" style="--c:var(--rail-panel);--a:9.73%;--d:0.00%"><b><span class="r-a">0.73</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="pdbr" title="PDBR backlight: 0.36 W (0.00 W vs idle)" style="--c:var(--rail-pdbr);--a:4.80%;--d:0.00%"><b><span class="r-a">0.36</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div><span class="rail-base r-d">Baseline for the rows below</span></div></div>
-          <div class="rail-total"><span class="r-a">2.56 W</span><span class="r-d">base</span><small>battery</small></div>
+          <div class="rail-total"><span class="r-a">2.53 W</span><span class="r-d">base</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
           <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>PSTR 3.43 W, 0.9 GPU IRQ/s</small></div>
           <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 0.77 W (+0.04 W vs idle)" style="--c:var(--rail-psvr);--a:10.27%;--d:0.89%"><b><span class="r-a">0.77</span><span class="r-d">0.04</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.49 W (+0.09 W vs idle)" style="--c:var(--rail-soc);--a:6.53%;--d:2.00%"><b><span class="r-a">0.49</span><span class="r-d">0.09</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.67 W (+0.13 W vs idle)" style="--c:var(--rail-dram);--a:8.93%;--d:2.89%"><b><span class="r-a">0.67</span><span class="r-d">0.13</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 0.91 W (+0.18 W vs idle)" style="--c:var(--rail-panel);--a:12.13%;--d:4.00%"><b><span class="r-a">0.91</span><span class="r-d">0.18</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.57 W (+0.21 W vs idle)" style="--c:var(--rail-pdbr);--a:7.60%;--d:4.67%"><b><span class="r-a">0.57</span><span class="r-d">0.21</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">3.21 W</span><span class="r-d">+0.65 W</span><small>battery</small></div>
+          <div class="rail-total"><span class="r-a">3.30 W</span><span class="r-d">+0.77 W</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
           <div class="cmp-name"><strong>Browser video 1080p60</strong><small>PSTR 3.81 W, 178.8 GPU IRQ/s</small></div>
           <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.31 W (+0.58 W vs idle)" style="--c:var(--rail-psvr);--a:17.47%;--d:12.89%"><b><span class="r-a">1.31</span><span class="r-d">0.58</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.47 W (+0.07 W vs idle)" style="--c:var(--rail-soc);--a:6.27%;--d:1.56%"><b><span class="r-a">0.47</span><span class="r-d">0.07</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.71 W (+0.17 W vs idle)" style="--c:var(--rail-dram);--a:9.47%;--d:3.78%"><b><span class="r-a">0.71</span><span class="r-d">0.17</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 0.89 W (+0.16 W vs idle)" style="--c:var(--rail-panel);--a:11.87%;--d:3.56%"><b><span class="r-a">0.89</span><span class="r-d">0.16</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.57 W (+0.21 W vs idle)" style="--c:var(--rail-pdbr);--a:7.60%;--d:4.67%"><b><span class="r-a">0.57</span><span class="r-d">0.21</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">3.89 W</span><span class="r-d">+1.33 W</span><small>battery</small></div>
+          <div class="rail-total"><span class="r-a">3.81 W</span><span class="r-d">+1.28 W</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
           <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>PSTR 6.20 W, 484.0 GPU IRQ/s</small></div>
           <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.86 W (+1.13 W vs idle)" style="--c:var(--rail-psvr);--a:24.80%;--d:25.11%"><b><span class="r-a">1.86</span><span class="r-d">1.13</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.85 W (+0.45 W vs idle)" style="--c:var(--rail-soc);--a:11.33%;--d:10.00%"><b><span class="r-a">0.85</span><span class="r-d">0.45</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 1.21 W (+0.67 W vs idle)" style="--c:var(--rail-dram);--a:16.13%;--d:14.89%"><b><span class="r-a">1.21</span><span class="r-d">0.67</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 2.12 W (+1.39 W vs idle)" style="--c:var(--rail-panel);--a:28.27%;--d:30.89%"><b><span class="r-a">2.12</span><span class="r-d">1.39</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.64 W (+0.28 W vs idle)" style="--c:var(--rail-pdbr);--a:8.53%;--d:6.22%"><b><span class="r-a">0.64</span><span class="r-d">0.28</span></b></div><div class="rail-seg" data-rail="aux" title="P5SR 5 V aux: 0.34 W (+0.25 W vs idle)" style="--c:var(--rail-aux);--a:4.53%;--d:5.56%"><b><span class="r-a">0.34</span><span class="r-d">0.25</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">6.20 W</span><span class="r-d">+3.64 W</span><small>battery</small></div>
+          <div class="rail-total"><span class="r-a">6.05 W</span><span class="r-d">+3.52 W</span><small>battery</small></div>
         </div>
         <div class="rail-line" aria-hidden="true">
           <span class="spacer"></span>
@@ -917,8 +918,8 @@
           </thead>
           <tbody>
             <tr class="is-before"><th scope="row">Battery, before<small>Pack discharge before this work</small></th><td class="col-base"><span class="r-a">3.49 W</span><span class="r-d">base</span></td><td><span class="r-a">8.83 W</span><span class="r-d">+5.34 W</span></td><td><span class="r-a">8.50 W</span><span class="r-d">+5.01 W</span></td><td><span class="r-a">15.50 W</span><span class="r-d">+12.01 W</span></td></tr>
-            <tr class="is-after"><th scope="row">Battery, after<small><code>power_now</code>, 99.6 Wh pack</small></th><td class="col-base"><span class="r-a">2.56 W</span><span class="r-d">base</span></td><td><span class="r-a">3.21 W</span><span class="r-d">+0.65 W</span></td><td><span class="r-a">3.89 W</span><span class="r-d">+1.33 W</span></td><td><span class="r-a">6.20 W</span><span class="r-d">+3.64 W</span></td></tr>
-            <tr><th scope="row">Change<small>After relative to before</small></th><td class="col-base"><span class="delta">-27%</span></td><td><span class="delta">-64%</span></td><td><span class="delta">-54%</span></td><td><span class="delta">-60%</span></td></tr>
+            <tr class="is-after"><th scope="row">Battery, after<small><code>power_now</code>, 99.6 Wh pack</small></th><td class="col-base"><span class="r-a">2.53 W</span><span class="r-d">base</span></td><td><span class="r-a">3.30 W</span><span class="r-d">+0.77 W</span></td><td><span class="r-a">3.81 W</span><span class="r-d">+1.28 W</span></td><td><span class="r-a">6.05 W</span><span class="r-d">+3.52 W</span></td></tr>
+            <tr><th scope="row">Change<small>After relative to before</small></th><td class="col-base"><span class="delta">-28%</span></td><td><span class="delta">-63%</span></td><td><span class="delta">-55%</span></td><td><span class="delta">-61%</span></td></tr>
           </tbody>
           <tbody>
             <tr><th scope="row">PSTR<small>Total system power, SMC board sensor</small></th><td class="col-base"><span class="r-a">2.62 W</span><span class="r-d">base</span></td><td><span class="r-a">3.43 W</span><span class="r-d">+0.81 W</span></td><td><span class="r-a">3.81 W</span><span class="r-d">+1.19 W</span></td><td><span class="r-a">6.20 W</span><span class="r-d">+3.58 W</span></td></tr>
@@ -968,7 +969,7 @@
           <h3>Display &amp; Mini-LED</h3>
           <p class="panel-scope">drm/apple</p>
           <ul class="mini" aria-label="Display improvements, before and after">
-            <li><span class="mini-name">GPU wakes during mpv</span><span class="mini-flow"><i>242 →</i> 0.9 /s</span><span class="delta">-99.6%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.37%"></i></span></li>
+            <li><span class="mini-name">GPU wakes during mpv</span><span class="mini-flow"><i>242 →</i> 0.3 /s</span><span class="delta">-99.9%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.12%"></i></span></li>
             <li><span class="mini-name">mpv PSVR power over idle</span><span class="mini-flow"><i>+1.93 →</i> +0.04 W</span><span class="delta">-1.89 W</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:2.07%"></i></span></li>
             <li><span class="mini-name">Unplugged HDMI rail</span><span class="mini-flow"><i>150.5 →</i> 0 mW</span><span class="delta">-150.5 mW</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.00%"></i></span></li>
           </ul>
@@ -984,7 +985,7 @@
           <h3>Idle Floor &amp; Silicon Fabric</h3>
           <p class="panel-scope">pcie · pmgr · nvme · sdhci</p>
           <ul class="mini" aria-label="Idle floor improvements, before and after">
-            <li><span class="mini-name">Static idle, battery</span><span class="mini-flow"><i>3.49 →</i> 2.56 W</span><span class="delta">-27%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:73.35%"></i></span></li>
+            <li><span class="mini-name">Static idle, battery</span><span class="mini-flow"><i>3.49 →</i> 2.53 W</span><span class="delta">-28%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:72.49%"></i></span></li>
             <li><span class="mini-name">GL9755 SDXC reader state</span><span class="mini-flow"><i>D0 →</i> D3hot</span><span class="delta">-0.19 W</span></li>
           </ul>
           <ul class="points">
@@ -999,9 +1000,9 @@
           <h3>GPU &amp; Compositor</h3>
           <p class="panel-scope">drm/aurora · Mesa · Hyprland</p>
           <ul class="mini" aria-label="GPU and compositor improvements, before and after">
-            <li><span class="mini-name">120fps scroll, battery</span><span class="mini-flow"><i>15.50 →</i> 6.20 W</span><span class="delta">-60%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:40.00%"></i></span></li>
+            <li><span class="mini-name">120fps scroll, battery</span><span class="mini-flow"><i>15.50 →</i> 6.05 W</span><span class="delta">-61%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:39.03%"></i></span></li>
             <li><span class="mini-name">Hyprland passes per frame</span><span class="mini-flow"><i>9 →</i> 1</span><span class="delta">-8</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:11.11%"></i></span></li>
-            <li><span class="mini-name">host_gpu load on scroll</span><span class="mini-flow"><i>103 →</i> 30‰</span><span class="delta">-71%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:29.13%"></i></span></li>
+            <li><span class="mini-name">host_gpu load on scroll</span><span class="mini-flow"><i>103 →</i> 34‰</span><span class="delta">-67%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:33.01%"></i></span></li>
             <li><span class="mini-name">Peak 3D, glmark2-wayland</span><span class="mini-flow">4962</span><span class="delta">0% loss</span></li>
           </ul>
           <ul class="points">
@@ -1094,7 +1095,7 @@
       <div class="flexhead">
         <h2 id="h-ledger">Public PR ledger</h2>
         <div class="ledger-tally">
-          <b>2</b> milestones · <b>43</b> merged · <b>46</b> open · 94 entries
+          <b>3</b> milestones · <b>41</b> merged · <b>44</b> open · 91 entries
         </div>
       </div>
       <p class="section-lead">
@@ -1113,21 +1114,129 @@
           <button class="filter-btn" data-filter="merged" type="button" aria-pressed="false">Merged</button>
         </div>
         <input class="ledger-search" id="feed-search" type="search" placeholder="Search PR #, repo, keyword…" aria-label="Search engineering ledger">
-        <span class="count-note" id="visible-count" role="status">Showing 94 of 94</span>
+        <span class="count-note" id="visible-count" role="status">Showing 91 of 91</span>
       </div>
 
       <div class="ledger" id="feed">
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7196" data-tags="linux open" data-search="aurora-silicon/linux#7196 hid: appletb-kbd: defer fn mode switches out of atomic input event context appletb_kbd_inp_event() runs inside input.c&#x27;s dev- event_lock spinlock (irqs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…  linux open">
+      <article class="ledger-row is-milestone" id="milestone-m4-max-linux-74-power" data-tags="linux mesa milestone power" data-search="aurora-silicon/linux linux 7.4 (k298-bat-full) + clearstem + wkdm power verification ported all 21 j616c battery fixes onto linux 7.4 alongside mesa w71, hyprland 23.11 (hdr ab4h), clearstem subpixel rendering, and hardware wkdm zswap with zero battery regressions and 3 new records. static idle: 3.49 w -&gt; 2.53 w median (min 2.46 w, ~39.4-40.5h runtime, -47% vs macos) windowed mpv hw underlay (plane[45] nv12): 8.83 w -&gt; 3.30 w (min 3.24 w, 0.3 gpu irq/s, ~30.2h) browser vp9 playback (helium va-api): 8.50 w -&gt; 3.81 w (min 3.69 w, ~26.1h) 120fps nonstop scroll: 15.50 w -&gt; 6.05 w (min 6.00 w, -61%, host_gpu 34 permille, dcs 0 / soc 0, ~16.5h) linux mesa milestone power">
+        <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux</span>
+            <a class="ledger-title" href="https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-linux-74-power">Linux 7.4 (k298-bat-full) + ClearStem + WKDM Power Verification</a>
+          </div>
+          <p class="ledger-summary">Ported all 21 J616C battery fixes onto Linux 7.4 alongside Mesa w71, Hyprland 23.11 (HDR AB4H), ClearStem subpixel rendering, and hardware WKDM zswap with zero battery regressions and 3 new records.</p>
+          <ul class="ledger-details"><li>Static idle: 3.49 W -&gt; 2.53 W median (min 2.46 W, ~39.4-40.5h runtime, -47% vs macOS)</li><li>Windowed mpv HW underlay (plane[45] NV12): 8.83 W -&gt; 3.30 W (min 3.24 W, 0.3 GPU IRQ/s, ~30.2h)</li><li>Browser VP9 playback (Helium VA-API): 8.50 W -&gt; 3.81 W (min 3.69 W, ~26.1h)</li><li>120fps nonstop scroll: 15.50 W -&gt; 6.05 W (min 6.00 W, -61%, host_gpu 34 permille, DCS 0 / SOC 0, ~16.5h)</li></ul>
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T12:40:00Z" title="2026-12-25 12:40 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer stack on 7427 (cpufreq: apple-soc: verify settled dvfs transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon s…  linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7196</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7196" target="_blank" rel="noopener noreferrer">HID: appletb-kbd: defer Fn mode switches out of atomic input event context</a>
+            <span class="ledger-repo">aurora-silicon/linux#7641</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
           </div>
-          <p class="ledger-summary">appletb_kbd_inp_event() runs inside input.c&#x27;s dev- event_lock spinlock (IRQs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…</p>
+          <p class="ledger-summary">Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon S…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-25T07:54:17Z" title="2026-12-25 07:54 UTC">2026-12-25</time>
+        <time class="ledger-date" datetime="2026-12-25T11:50:55Z" title="2026-12-25 11:50 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7535" data-tags="linux open" data-search="aurora-silicon/linux#7535 drm/aurora: use frequency-invariant continuous clpc effort controller on t6041 replace t6041&#x27;s balanced 2-tier effort state machine (opp01/opp02/full) with a frequency-invariant schedutil-style continuous gpu effort controller snapped to t6041&#x27;s 10 active opps (opp01 338 mhz through opp1…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7535</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7535" target="_blank" rel="noopener noreferrer">drm/aurora: use frequency-invariant continuous CLPC effort controller on T6041</a>
+          </div>
+          <p class="ledger-summary">Replace T6041&#x27;s Balanced 2-tier effort state machine (opp01/opp02/FULL) with a frequency-invariant schedutil-style continuous GPU effort controller snapped to T6041&#x27;s 10 active OPPs (opp01 338 MHz through opp1…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T11:50:51Z" title="2026-12-25 11:50 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7469" data-tags="linux open" data-search="aurora-silicon/linux#7469 drm/aurora: add t6041 graded light and ultra-light opp01 clpc effort tiers stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add t6041 balanced graded light effort (0x6443, 618 mhz), keep idle clpc busy share at zero without cold effort drops (idler…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7469</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7469" target="_blank" rel="noopener noreferrer">drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</a>
+          </div>
+          <p class="ledger-summary">Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleR…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T11:50:49Z" title="2026-12-25 11:50 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-wine-2" data-tags="open" data-search="aurora-silicon/wine#2 ntdll: track shared waiters in 64-bit srwlock to skip uncontended wakeups use the upper 32 bits of 64-bit rtl_srwlock (struct srw_lock.shared_waiters) in dlls/ntdll/sync.c to track threads waiting in rtlacquiresrwlockshared(), and wait on the low 32 bits (exclusive_waiters + owners)…  open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#2</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/2" target="_blank" rel="noopener noreferrer">ntdll: Track shared waiters in 64-bit SRWLock to skip uncontended wakeups</a>
+          </div>
+          <p class="ledger-summary">Use the upper 32 bits of 64-bit RTL_SRWLOCK (struct srw_lock.shared_waiters) in dlls/ntdll/sync.c to track threads waiting in RtlAcquireSRWLockShared(), and wait on the low 32 bits (exclusive_waiters + owners)…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T11:24:47Z" title="2026-12-25 11:24 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7427" data-tags="linux merged" data-search="aurora-silicon/linux#7427 cpufreq: apple-soc: verify settled dvfs transitions inline before parking allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware apple_dvfs_cmd has already settled (!busy and ps1 == expected_pstate), avoiding wait…  linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7427</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7427" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: verify settled DVFS transitions inline before parking</a>
+          </div>
+          <p class="ledger-summary">Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware APPLE_DVFS_CMD has already settled (!BUSY and PS1 == expected_pstate), avoiding wait…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T11:21:52Z" title="2026-12-25 11:21 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-omacom-omarchy-22033" data-tags="omarchy open" data-search="omacom/omarchy#22033 use perceptual brightness curve on high-range internal backlights summary use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and quickshell&#x27;s brightnesskeys.qml / brightnessmodel.js, keepi…  omarchy open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">omacom/omarchy#22033</span>
+            <a class="ledger-title" href="https://github.com/omacom/omarchy/pull/22033" target="_blank" rel="noopener noreferrer">Use perceptual brightness curve on high-range internal backlights</a>
+          </div>
+          <p class="ledger-summary">Summary Use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and Quickshell&#x27;s BrightnessKeys.qml / BrightnessModel.js, keepi…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T11:10:06Z" title="2026-12-25 11:10 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7354" data-tags="linux merged" data-search="aurora-silicon/linux#7354 thermal: apple-pmp: pause setup retry delayed work across system suspend what - call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 hz setup retry was pending or rejected while disabled.…  linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7354</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7354" target="_blank" rel="noopener noreferrer">thermal: apple-pmp: pause setup retry delayed work across system suspend</a>
+          </div>
+          <p class="ledger-summary">What - Call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 Hz setup retry was pending or rejected while disabled.…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T10:51:45Z" title="2026-12-25 10:51 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7470" data-tags="linux open" data-search="aurora-silicon/linux#7470 drm/aurora: preserve multi-client exec accounting and add feeddetector duty hysteresis stack on top of 7362, 7435, and the t6041 light effort series to: 1. preserve conservative qid-order out-of-order measured execution accounting in feeddetector and raise clpc_busy_exec_wall_guard_permille from…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7470</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7470" target="_blank" rel="noopener noreferrer">drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</a>
+          </div>
+          <p class="ledger-summary">Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve conservative QID-order out-of-order measured execution accounting in FeedDetector and raise CLPC_BUSY_EXEC_WALL_GUARD_PERMILLE from…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T09:51:03Z" title="2026-12-25 09:51 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7362" data-tags="linux open" data-search="aurora-silicon/linux#7362 drm/aurora: clear clpc gpu effort 2 ms after drain on light paced workloads - decouple clpc gpu effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - previously, aurora_clpc_idle_ms = 50 pinned gpu e…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7362</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</a>
+          </div>
+          <p class="ledger-summary">- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T09:50:55Z" title="2026-12-25 09:50 UTC">2026-12-25</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-6841" data-tags="linux open" data-search="aurora-silicon/linux#6841 drm/aurora: run two render pairs per queue on the 32-core m4 max depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. review only the top seven. problem. on the 32-core m4 max (t6041, 26b123 firmware), drm/asahi gives each render queue two…  linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1139,19 +1248,7 @@
           <p class="ledger-summary">Depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. Review only the top seven. Problem. On the 32-core M4 Max (T6041, 26B123 firmware), drm/asahi gives each render queue two…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-25T07:54:15Z" title="2026-12-25 07:54 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7628" data-tags="linux open" data-search="aurora-silicon/linux#7628 drm/apple: t6041: split dp2hdmi rail gate, allow failed-idle s2r, and expose power status split the fixed dp2hdmi converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a t6041 exter…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7628</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7628" target="_blank" rel="noopener noreferrer">drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</a>
-          </div>
-          <p class="ledger-summary">Split the fixed DP2HDMI converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a T6041 exter…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T07:54:13Z" title="2026-12-25 07:54 UTC">2026-12-25</time>
+        <time class="ledger-date" datetime="2026-12-25T09:50:52Z" title="2026-12-25 09:50 UTC">2026-12-25</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7645" data-tags="linux open" data-search="aurora-silicon/linux#7645 soc: apple: clpc: refine t6041 dcs/soc ladder, stepped hold decay, and min_freq q=0 refine t6041 (m4 max) cpu memory/fabric floor mapping, stepped hold decay, and idle min_freq quartile mapping while keeping all other socs (t8132, t8140, t6040, t8142, t8152, t6050) untouched: - dcs/soc ladder…  linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1163,7 +1260,43 @@
           <p class="ledger-summary">Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and idle min_freq quartile mapping while keeping all other SoCs (T8132, T8140, T6040, T8142, T8152, T6050) untouched: - DCS/SOC ladder…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-25T07:20:55Z" title="2026-12-25 07:20 UTC">2026-12-25</time>
+        <time class="ledger-date" datetime="2026-12-25T08:51:23Z" title="2026-12-25 08:51 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7628" data-tags="linux open" data-search="aurora-silicon/linux#7628 drm/apple: t6041: split dp2hdmi rail gate, allow failed-idle s2r, and expose power status split the fixed dp2hdmi converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a t6041 exter…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7628</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7628" target="_blank" rel="noopener noreferrer">drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</a>
+          </div>
+          <p class="ledger-summary">Split the fixed DP2HDMI converter rail power-down out of t6041_ext_idle onto a separate opt-in module parameter (t6041_ext_idle_hdmi_rail, default 0), allow system suspend to proceed cleanly when a T6041 exter…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T08:51:21Z" title="2026-12-25 08:51 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7409" data-tags="linux open" data-search="aurora-silicon/linux#7409 drm/apple: enable firmware-27 static-frame idle cache on t6041 panels enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the t6050 mini-led panel and t8122/t8132 firmware-27 profiles. on firmware 27.2 t6040/t6041 internal panels (after the property-114 prc clearing fi…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7409</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7409" target="_blank" rel="noopener noreferrer">drm/apple: enable firmware-27 static-frame idle cache on T6041 panels</a>
+          </div>
+          <p class="ledger-summary">Enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fi…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T08:51:13Z" title="2026-12-25 08:51 UTC">2026-12-25</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7196" data-tags="linux open" data-search="aurora-silicon/linux#7196 hid: appletb-kbd: defer fn mode switches out of atomic input event context appletb_kbd_inp_event() runs inside input.c&#x27;s dev- event_lock spinlock (irqs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…  linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7196</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7196" target="_blank" rel="noopener noreferrer">HID: appletb-kbd: defer Fn mode switches out of atomic input event context</a>
+          </div>
+          <p class="ledger-summary">appletb_kbd_inp_event() runs inside input.c&#x27;s dev- event_lock spinlock (IRQs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-25T08:51:01Z" title="2026-12-25 08:51 UTC">2026-12-25</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8263" data-tags="linux merged" data-search="aurora-silicon/linux#8263 soc: apple: clpc: pace slow limiters with dedicated slow_work on idle pmc path pace slow clpc profile limiters (board_limited, power_limited, adapter_limited) on a dedicated clpc- slow_work delayed work item when a pmc-backed clpc provider has no fast 4 ms demand: - currently, forcing id…  linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1201,54 +1334,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-25T06:51:06Z" title="2026-12-25 06:51 UTC">2026-12-25</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7535" data-tags="linux open" data-search="aurora-silicon/linux#7535 drm/aurora: use frequency-invariant continuous clpc effort controller on t6041 replace t6041&#x27;s balanced 2-tier effort state machine (opp01/opp02/full) with a frequency-invariant schedutil-style continuous gpu effort controller snapped to t6041&#x27;s 10 active opps (opp01 338 mhz through opp1…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7535</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7535" target="_blank" rel="noopener noreferrer">drm/aurora: use frequency-invariant continuous CLPC effort controller on T6041</a>
-          </div>
-          <p class="ledger-summary">Replace T6041&#x27;s Balanced 2-tier effort state machine (opp01/opp02/FULL) with a frequency-invariant schedutil-style continuous GPU effort controller snapped to T6041&#x27;s 10 active OPPs (opp01 338 MHz through opp1…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T06:51:04Z" title="2026-12-25 06:51 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7470" data-tags="linux open" data-search="aurora-silicon/linux#7470 drm/aurora: preserve multi-client exec accounting and add feeddetector duty hysteresis stack on top of 7362, 7435, and the t6041 light effort series to: 1. preserve conservative qid-order out-of-order measured execution accounting in feeddetector and raise clpc_busy_exec_wall_guard_permille from…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7470</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7470" target="_blank" rel="noopener noreferrer">drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</a>
-          </div>
-          <p class="ledger-summary">Stack on top of 7362, 7435, and the T6041 light effort series to: 1. Preserve conservative QID-order out-of-order measured execution accounting in FeedDetector and raise CLPC_BUSY_EXEC_WALL_GUARD_PERMILLE from…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T06:51:01Z" title="2026-12-25 06:51 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7362" data-tags="linux open" data-search="aurora-silicon/linux#7362 drm/aurora: clear clpc gpu effort 2 ms after drain on light paced workloads - decouple clpc gpu effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - previously, aurora_clpc_idle_ms = 50 pinned gpu e…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7362</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</a>
-          </div>
-          <p class="ledger-summary">- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T06:50:53Z" title="2026-12-25 06:50 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7469" data-tags="linux open" data-search="aurora-silicon/linux#7469 drm/aurora: add t6041 graded light and ultra-light opp01 clpc effort tiers stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add t6041 balanced graded light effort (0x6443, 618 mhz), keep idle clpc busy share at zero without cold effort drops (idler…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7469</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7469" target="_blank" rel="noopener noreferrer">drm/aurora: add T6041 graded light and ultra-light opp01 CLPC effort tiers</a>
-          </div>
-          <p class="ledger-summary">Stack on top of 7362 and 7435 (included as base commits for clean review/testing) to add T6041 Balanced graded light effort (0x6443, 618 MHz), keep idle CLPC busy share at zero without cold effort drops (IdleR…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T06:42:57Z" title="2026-12-25 06:42 UTC">2026-12-25</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8253" data-tags="linux merged" data-search="aurora-silicon/linux#8253 drm/aurora: eliminate clpcbusyshare 1 ms wakeup storm and stale sksm lift deadlines fix two timer-scheduling bugs in drivers/gpu/drm/aurora/{power.rs,fw.rs} affecting clpc gpu busy-share tracking on both classic (m3/m4) and sksm (m4 max/m5): 1. 1 ms (1000 hz) wakeup storm during [50 ms, 200 m…  linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
@@ -1284,18 +1369,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-25T05:07:53Z" title="2026-12-25 05:07 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-2" data-tags="open" data-search="aurora-silicon/wine#2 ntdll: track shared waiters in 64-bit srwlock to skip uncontended wakeups use the upper 32 bits of 64-bit rtl_srwlock (struct srw_lock.shared_waiters) in dlls/ntdll/sync.c to track threads waiting in rtlacquiresrwlockshared(), and wait on the low 32 bits (exclusive_waiters + owners)…  open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#2</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/2" target="_blank" rel="noopener noreferrer">ntdll: Track shared waiters in 64-bit SRWLock to skip uncontended wakeups</a>
-          </div>
-          <p class="ledger-summary">Use the upper 32 bits of 64-bit RTL_SRWLOCK (struct srw_lock.shared_waiters) in dlls/ntdll/sync.c to track threads waiting in RtlAcquireSRWLockShared(), and wait on the low 32 bits (exclusive_waiters + owners)…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T05:07:52Z" title="2026-12-25 05:07 UTC">2026-12-25</time>
       </article>
       <article class="ledger-row" id="pr-omacom-omarchy-mac-pkgs-276" data-tags="closed omarchy" data-search="omacom/omarchy-mac-pkgs#276 omarchy-mac: set gst_va_all_drivers=1 for gstreamer va-api on apple silicon summary ship /usr/lib/environment.d/90-omarchy-mac-vaapi.conf setting gst_va_all_drivers=1 on apple silicon so gstreamer&#x27;s va plugin (gst-plugin-va) registers libva-v4l2_request-avd (v4l2_request) automaticall…  closed omarchy">
         <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
@@ -1369,18 +1442,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-25T03:01:08Z" title="2026-12-25 03:01 UTC">2026-12-25</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer stack on 7427 (cpufreq: apple-soc: verify settled dvfs transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon s…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7641</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
-          </div>
-          <p class="ledger-summary">Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon S…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T02:25:54Z" title="2026-12-25 02:25 UTC">2026-12-25</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7640" data-tags="linux open" data-search="aurora-silicon/linux#7640 sched/fair: avoid keeping zero-util idle wakes pinned to idle big cpus in eas avoid pinning zero-utilization (!task_util_est(p) &amp;&amp; p_util_min == 0) idle wakes onto idle big cpus in find_energy_efficient_cpu(): - previously, find_energy_efficient_cpu() returned prev_cpu immediately when…  linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1404,42 +1465,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-25T02:25:43Z" title="2026-12-25 02:25 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7427" data-tags="linux open" data-search="aurora-silicon/linux#7427 cpufreq: apple-soc: verify settled dvfs transitions inline before parking allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware apple_dvfs_cmd has already settled (!busy and ps1 == expected_pstate), avoiding wait…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7427</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7427" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: verify settled DVFS transitions inline before parking</a>
-          </div>
-          <p class="ledger-summary">Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware APPLE_DVFS_CMD has already settled (!BUSY and PS1 == expected_pstate), avoiding wait…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T02:25:03Z" title="2026-12-25 02:25 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7409" data-tags="linux open" data-search="aurora-silicon/linux#7409 drm/apple: enable firmware-27 static-frame idle cache on t6041 panels enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the t6050 mini-led panel and t8122/t8132 firmware-27 profiles. on firmware 27.2 t6040/t6041 internal panels (after the property-114 prc clearing fi…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7409</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7409" target="_blank" rel="noopener noreferrer">drm/apple: enable firmware-27 static-frame idle cache on T6041 panels</a>
-          </div>
-          <p class="ledger-summary">Enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fi…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T02:24:55Z" title="2026-12-25 02:24 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7354" data-tags="linux open" data-search="aurora-silicon/linux#7354 thermal: apple-pmp: pause setup retry delayed work across system suspend what - call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 hz setup retry was pending or rejected while disabled.…  linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7354</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7354" target="_blank" rel="noopener noreferrer">thermal: apple-pmp: pause setup retry delayed work across system suspend</a>
-          </div>
-          <p class="ledger-summary">What - Call disable_delayed_work_sync(&amp;pmp_thermal.setup_work) before taking lifecycle_lock in apple_pmp_thermal_prepare(), recording setup_paused if a 1 Hz setup retry was pending or rejected while disabled.…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T02:24:32Z" title="2026-12-25 02:24 UTC">2026-12-25</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7347" data-tags="linux open" data-search="aurora-silicon/linux#7347 bluetooth: hci_bcm4377: quiesce to d3hot in s2idle without wake sources allows broadcom hci_bcm4377 bluetooth controllers to quiesce and enter pci d3hot during s2idle when bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…  linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1885,18 +1910,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-23T23:13:04Z" title="2026-12-23 23:13 UTC">2026-12-23</time>
       </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-22033" data-tags="omarchy open" data-search="omacom/omarchy#22033 use perceptual brightness curve on high-range internal backlights summary use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and quickshell&#x27;s brightnesskeys.qml / brightnessmodel.js, keepi…  omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy#22033</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy/pull/22033" target="_blank" rel="noopener noreferrer">Use perceptual brightness curve on high-range internal backlights</a>
-          </div>
-          <p class="ledger-summary">Summary Use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and Quickshell&#x27;s BrightnessKeys.qml / BrightnessModel.js, keepi…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-23T22:16:36Z" title="2026-12-23 22:16 UTC">2026-12-23</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-4067" data-tags="merged mesa" data-search="aurora-silicon/mesa#4067 aurora/lib: coalesce interleaved vbo loads across fallthrough ifs extend interleaved vbo load coalescing in src/aurora/lib/agx_nir_lower_vbo.c from single basic blocks to straight-line regions of sibling blocks separated only by loop-free, exit-free fallthrough if statements…  merged mesa">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
@@ -2184,54 +2197,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-22T05:18:55Z" title="2026-12-22 05:18 UTC">2026-12-22</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-mesa-3526" data-tags="merged mesa" data-search="aurora-silicon/mesa#3526 aurora/gallium: elide tile-aligned scissored reloads and suppress discarded eot stores reduce unnecessary tbdr tile-memory dram traffic on partial-damage compositor and browser frames by: 1. eliding background tile reloads when a full-tile-aligned scissored clear/opaque draw overwrites every pix…  merged mesa">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/mesa#3526</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/3526" target="_blank" rel="noopener noreferrer">aurora/gallium: elide tile-aligned scissored reloads and suppress discarded EOT stores</a>
-          </div>
-          <p class="ledger-summary">Reduce unnecessary TBDR tile-memory DRAM traffic on partial-damage compositor and browser frames by: 1. Eliding background tile reloads when a full-tile-aligned scissored clear/opaque draw overwrites every pix…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-22T02:45:23Z" title="2026-12-22 02:45 UTC">2026-12-22</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7353" data-tags="linux merged" data-search="aurora-silicon/linux#7353 edac/apple: pause backoff rearm timers across system suspend what - pause pending apple_soc_edac backoff rearm delayed work across system suspend using disable_delayed_work_sync() outside irq_lock, tracking suspended and rearm_deferred under irq_lock so irq threads cann…  linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7353</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7353" target="_blank" rel="noopener noreferrer">EDAC/apple: pause backoff rearm timers across system suspend</a>
-          </div>
-          <p class="ledger-summary">What - Pause pending apple_soc_edac backoff rearm delayed work across system suspend using disable_delayed_work_sync() outside irq_lock, tracking suspended and rearm_deferred under irq_lock so IRQ threads cann…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-22T02:43:49Z" title="2026-12-22 02:43 UTC">2026-12-22</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7361" data-tags="linux merged" data-search="aurora-silicon/linux#7361 soc: apple: clpc: use gentler dcs/fabric map for opt-in e-clusters - add an opt-in e_cluster_max_capacity field on struct apple_clpc_hw (enabled only on true-e socs: t8132=760, t8140=720, t6040=700, t6041=700, t8142=700; t6050 m-cores and t8152 stay 0 on the full p/m table an…  linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7361</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7361" target="_blank" rel="noopener noreferrer">soc: apple: clpc: use gentler DCS/fabric map for opt-in E-clusters</a>
-          </div>
-          <p class="ledger-summary">- Add an opt-in e_cluster_max_capacity field on struct apple_clpc_hw (enabled only on true-E SoCs: t8132=760, t8140=720, t6040=700, t6041=700, t8142=700; t6050 M-cores and t8152 stay 0 on the full P/M table an…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-21T23:05:46Z" title="2026-12-21 23:05 UTC">2026-12-21</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7360" data-tags="linux merged" data-search="aurora-silicon/linux#7360 media: apple: avd: gate perf fabric floor on aggregate pixel rate, not stream count - stop unconditionally holding the avd perf fabric floor on concurrent_streams 1 || perf_window_multi in avd_pm_perf_frame_start(). - perf_window_pixels already aggregates pixels across all concurrent streams…  linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7360</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7360" target="_blank" rel="noopener noreferrer">media: apple: avd: gate perf fabric floor on aggregate pixel rate, not stream count</a>
-          </div>
-          <p class="ledger-summary">- Stop unconditionally holding the AVD perf fabric floor on concurrent_streams 1 || perf_window_multi in avd_pm_perf_frame_start(). - perf_window_pixels already aggregates pixels across all concurrent streams…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-21T23:05:41Z" title="2026-12-21 23:05 UTC">2026-12-21</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-aura-481" data-tags="merged" data-search="aurora-silicon/aura#481 kboot: gpu: publish t6041 v2 calibration handoff publish t6041 v2 gpu calibration handoff properties from kboot. tested: updated at f54a97a673ec atop main (99b6dd13) to keep the t6041 gpu calibration handoff out of stage 1 (defined(chainloading) &amp;&amp; !defined(…  merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>

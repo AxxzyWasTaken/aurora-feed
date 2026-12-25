@@ -1197,10 +1197,10 @@ HOUR_AXIS = 40
 
 # name, short name, before W, after W, before h, after h, note
 WORKLOADS = [
-    ("Static idle", 3.49, 2.56, 28.5, 39.0, "bl=30, min 2.54 W"),
-    ("Windowed mpv 1080p60", 8.83, 3.21, 11.3, 31.1, "HW underlay, 0.9 GPU IRQ/s"),
-    ("Browser video 1080p60", 8.50, 3.89, 11.7, 25.6, "VA-API HW decode, min 3.76 W"),
-    ("120fps nonstop scroll", 15.50, 6.20, 6.4, 16.1, "min 6.07 W, host_gpu 30‰, DCS 0 / SOC 0"),
+    ("Static idle", 3.49, 2.53, 28.5, 39.4, "bl=30, min 2.46\u00a0W (Linux 7.4)"),
+    ("Windowed mpv 1080p60", 8.83, 3.30, 11.3, 30.2, "HW underlay, 0.3 GPU IRQ/s"),
+    ("Browser video 1080p60", 8.50, 3.81, 11.7, 26.1, "VA-API HW decode, min 3.69\u00a0W"),
+    ("120fps nonstop scroll", 15.50, 6.05, 6.4, 16.5, "min 6.00 W, host_gpu 34‰, DCS 0 / SOC 0"),
 ]
 
 # SMC sensors per workload, in WORKLOADS order.
@@ -1393,18 +1393,18 @@ def _mini(name: str, before: str, after: str, delta: str, ratio: float | None = 
 
 MINIS = {
     "__MINI_DISPLAY__": [
-        _mini("GPU wakes during mpv", "242", "0.9 /s", "-99.6%", 0.9 / 242),
+        _mini("GPU wakes during mpv", "242", "0.3 /s", "-99.9%", 0.3 / 242),
         _mini("mpv PSVR power over idle", "+1.93", "+0.04 W", "-1.89 W", 0.04 / 1.93),
         _mini("Unplugged HDMI rail", "150.5", "0 mW", "-150.5 mW", 0.0),
     ],
     "__MINI_IDLE__": [
-        _mini("Static idle, battery", "3.49", "2.56 W", "-27%", 2.56 / 3.49),
+        _mini("Static idle, battery", "3.49", "2.53 W", "-28%", 2.53 / 3.49),
         _mini("GL9755 SDXC reader state", "D0", "D3hot", "-0.19 W"),
     ],
     "__MINI_GPU__": [
-        _mini("120fps scroll, battery", "15.50", "6.20 W", "-60%", 6.20 / 15.50),
+        _mini("120fps scroll, battery", "15.50", "6.05 W", "-61%", 6.05 / 15.50),
         _mini("Hyprland passes per frame", "9", "1", "-8", 1 / 9),
-        _mini("host_gpu load on scroll", "103", "30‰", "-71%", 30 / 103),
+        _mini("host_gpu load on scroll", "103", "34‰", "-67%", 34 / 103),
         _mini("Peak 3D, glmark2-wayland", "", "4962", "0% loss"),
     ],
     "__MINI_CPU__": [
@@ -1416,12 +1416,13 @@ MINIS = {
 
 REPORT_BODY = """
     <section class="mast" aria-label="Report summary">
-      <h1>M4 Max on Linux now uses up to 64% less power</h1>
+      <h1>M4 Max on Linux now uses up to 63% less power</h1>
       <p class="deck">
-        Battery draw before and after a round of work across <strong>Linux 7.3</strong>, <code>drm/apple</code>,
-        <code>drm/aurora</code>, <strong>Mesa</strong> and <strong>Hyprland</strong> on a 16-inch Apple M4 Max.
-        Static idle lands within <strong>~100 mW</strong> of the lit mini-LED hardware floor, and peak 3D throughput
-        is unchanged.
+        Battery draw before and after a round of work across <strong>Linux 7.4</strong>, <code>drm/apple</code>,
+        <code>drm/aurora</code>, <strong>Mesa</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
+        <strong>WKDM zswap</strong> on a 16-inch Apple M4 Max.
+        Static idle lands at <strong>2.53 W</strong> (min <strong>2.46 W</strong>), right at the lit mini-LED hardware
+        floor, with peak 3D throughput unchanged.
       </p>
       <div class="dateline" aria-label="Hardware test parameters">
         <span>J616C · T6041</span>
@@ -1436,8 +1437,8 @@ REPORT_BODY = """
 __GLANCE__
     </div>
     <ul class="facts" aria-label="Other headline measurements">
-      <li><b>2.54 W</b> lowest static idle, <b>-47%</b> vs macOS 4.78 W</li>
-      <li><b>39.0 h</b> idle runtime, macOS 20.8 h</li>
+      <li><b>2.46 W</b> lowest static idle, <b>-49%</b> vs macOS 4.78 W</li>
+      <li><b>39.4 h</b> idle runtime, macOS 20.8 h</li>
       <li><b>4962</b> glmark2-wayland, <b>0% FPS loss</b></li>
       <li><b>0</b> GPU faults</li>
     </ul>

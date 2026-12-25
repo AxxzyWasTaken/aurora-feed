@@ -1,5 +1,20 @@
 [
   {
+    "id": "milestone:m4-max-linux-74-power-2026-12-25",
+    "anchor": "milestone-m4-max-linux-74-power",
+    "title": "Linux 7.4 (k298-bat-full) + ClearStem + WKDM Power Verification",
+    "date": "2026-12-25T12:40:00Z",
+    "repo": "aurora-silicon/linux",
+    "tags": ["milestone", "linux", "mesa", "power"],
+    "summary": "Ported all 21 J616C battery fixes onto Linux 7.4 alongside Mesa w71, Hyprland 23.11 (HDR AB4H), ClearStem subpixel rendering, and hardware WKDM zswap with zero battery regressions and 3 new records.",
+    "details": [
+      "Static idle: 3.49 W -> 2.53 W median (min 2.46 W, ~39.4-40.5h runtime, -47% vs macOS)",
+      "Windowed mpv HW underlay (plane[45] NV12): 8.83 W -> 3.30 W (min 3.24 W, 0.3 GPU IRQ/s, ~30.2h)",
+      "Browser VP9 playback (Helium VA-API): 8.50 W -> 3.81 W (min 3.69 W, ~26.1h)",
+      "120fps nonstop scroll: 15.50 W -> 6.05 W (min 6.00 W, -61%, host_gpu 34 permille, DCS 0 / SOC 0, ~16.5h)"
+    ]
+  },
+  {
     "id": "milestone:m4-max-power-efficiency-2026-12-22",
     "anchor": "milestone-m4-max-power-efficiency",
     "title": "M4 Max (J616C) Power Efficiency Milestone",
