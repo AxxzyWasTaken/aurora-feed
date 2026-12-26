@@ -683,20 +683,20 @@
     <main>
 
     <section class="mast" aria-label="Report summary">
-      <h1>M4 Max on Linux now uses up to 63% less power</h1>
+      <h1>M4 Max on Linux now uses up to 64% less power</h1>
       <p class="deck">
-        Battery draw before and after a round of work across <strong>Linux 7.4</strong>, <code>drm/apple</code>,
-        <code>drm/aurora</code>, <strong>Mesa</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
+        Battery draw before and after a round of work across <strong>Linux 7.4 (k304)</strong>, <code>drm/apple</code>,
+        <code>drm/aurora</code>, <strong>Mesa w77</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
         <strong>WKDM zswap</strong> on a 16-inch Apple M4 Max.
-        Static idle lands at <strong>2.53 W</strong> (min <strong>2.46 W</strong>), right at the lit mini-LED hardware
-        floor, with peak 3D throughput unchanged.
+        Static idle lands at <strong>2.38 W</strong> (min <strong>2.34 W</strong>), breaking the 2.4 W barrier,
+        with EL2 deep sleep working and peak 3D throughput unchanged.
       </p>
       <div class="dateline" aria-label="Hardware test parameters">
         <span>J616C · T6041</span>
         <span>Balanced profile</span>
         <span>Brightness bl=30/1000</span>
         <span>99.6 Wh battery</span>
-        <span>Updated 2026-12-26 15:13 UTC</span>
+        <span>Updated 2026-12-26 15:26 UTC</span>
       </div>
     </section>
 
@@ -706,41 +706,41 @@
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>3.49</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>2.53 W</span>
+          <span class="glance-a"><small>After</small>2.38 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-28%</span><span>28.5 → 39.4 h</span></div>
+        <div class="glance-foot"><span class="delta">-32%</span><span>28.5 → 41.9 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">Windowed mpv 1080p60</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>8.83</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>3.30 W</span>
+          <span class="glance-a"><small>After</small>3.16 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-63%</span><span>11.3 → 30.2 h</span></div>
+        <div class="glance-foot"><span class="delta">-64%</span><span>11.3 → 31.6 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">Browser video 1080p60</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>8.50</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>3.81 W</span>
+          <span class="glance-a"><small>After</small>3.56 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-55%</span><span>11.7 → 26.1 h</span></div>
+        <div class="glance-foot"><span class="delta">-58%</span><span>11.7 → 28.0 h</span></div>
       </div>
       <div class="glance-item" role="listitem">
         <p class="glance-name">120fps nonstop scroll</p>
         <div class="glance-flow">
           <span class="glance-b"><small>Before</small>15.50</span>
           <span class="glance-arrow" aria-hidden="true">→</span>
-          <span class="glance-a"><small>After</small>6.05 W</span>
+          <span class="glance-a"><small>After</small>5.71 W</span>
         </div>
-        <div class="glance-foot"><span class="delta">-61%</span><span>6.4 → 16.5 h</span></div>
+        <div class="glance-foot"><span class="delta">-63%</span><span>6.4 → 17.5 h</span></div>
       </div>
     </div>
     <ul class="facts" aria-label="Other headline measurements">
-      <li><b>2.46 W</b> lowest static idle, <b>-49%</b> vs macOS 4.78 W</li>
-      <li><b>39.4 h</b> idle runtime, macOS 20.8 h</li>
+      <li><b>2.34 W</b> lowest static idle, <b>-51%</b> vs macOS 4.78 W</li>
+      <li><b>41.9 h</b> idle runtime, macOS 20.8 h</li>
       <li><b>4962</b> glmark2-wayland, <b>0% FPS loss</b></li>
       <li><b>0</b> GPU faults</li>
     </ul>
@@ -770,59 +770,59 @@
             <span><i class="swatch ref"></i>macOS idle</span>
           </div>
         </div>
-        <div class="cmp-body" style="--ref-w:29.88%;--ref-h:52.00%">
+        <div class="cmp-body" style="--ref-w:29.88%;--ref-h:47.27%">
         <div class="cmp-line">
           <span class="spacer"></span>
           <div class="cmp-plot is-cap"><span class="ref-tag"><span class="u-w">macOS idle 4.78 W (20.8 h)</span><span class="u-h">macOS idle 20.8 h (4.78 W)</span></span></div>
           <span class="spacer"></span>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Static idle</strong><small>bl=30, min 2.46 W (Linux 7.4)</small></div>
+          <div class="cmp-name"><strong>Static idle</strong><small>bl=30, min 2.34 W (Linux 7.4 k304)</small></div>
           <div class="cmp-plot">
-            <div class="bar before" style="--w:21.81%;--h:71.25%"><span class="sr-only">Before </span><span class="u-w">3.49 W</span><span class="u-h">28.5 h</span></div>
-            <div class="bar after" style="--w:15.81%;--h:98.50%"><span class="sr-only">After </span><span class="u-w">2.53 W</span><span class="u-h">39.4 h</span></div>
+            <div class="bar before" style="--w:21.81%;--h:64.77%"><span class="sr-only">Before </span><span class="u-w">3.49 W</span><span class="u-h">28.5 h</span></div>
+            <div class="bar after" style="--w:14.88%;--h:95.23%"><span class="sr-only">After </span><span class="u-w">2.38 W</span><span class="u-h">41.9 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-28%</span><span class="sub">-0.96 W</span></span>
-            <span class="u-h"><span class="delta">+10.9 h</span><span class="sub">1.4× runtime</span></span>
+            <span class="u-w"><span class="delta">-32%</span><span class="sub">-1.11 W</span></span>
+            <span class="u-h"><span class="delta">+13.4 h</span><span class="sub">1.5× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>HW underlay, 0.3 GPU IRQ/s</small></div>
+          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>HW underlay, 0.6 GPU IRQ/s</small></div>
           <div class="cmp-plot">
-            <div class="bar before" style="--w:55.19%;--h:28.25%"><span class="sr-only">Before </span><span class="u-w">8.83 W</span><span class="u-h">11.3 h</span></div>
-            <div class="bar after" style="--w:20.62%;--h:75.50%"><span class="sr-only">After </span><span class="u-w">3.30 W</span><span class="u-h">30.2 h</span></div>
+            <div class="bar before" style="--w:55.19%;--h:25.68%"><span class="sr-only">Before </span><span class="u-w">8.83 W</span><span class="u-h">11.3 h</span></div>
+            <div class="bar after" style="--w:19.75%;--h:71.82%"><span class="sr-only">After </span><span class="u-w">3.16 W</span><span class="u-h">31.6 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-63%</span><span class="sub">-5.53 W</span></span>
-            <span class="u-h"><span class="delta">+18.9 h</span><span class="sub">2.7× runtime</span></span>
+            <span class="u-w"><span class="delta">-64%</span><span class="sub">-5.67 W</span></span>
+            <span class="u-h"><span class="delta">+20.3 h</span><span class="sub">2.8× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>VA-API HW decode, min 3.69 W</small></div>
+          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>VA-API HW decode, min 3.31 W</small></div>
           <div class="cmp-plot">
-            <div class="bar before" style="--w:53.12%;--h:29.25%"><span class="sr-only">Before </span><span class="u-w">8.50 W</span><span class="u-h">11.7 h</span></div>
-            <div class="bar after" style="--w:23.81%;--h:65.25%"><span class="sr-only">After </span><span class="u-w">3.81 W</span><span class="u-h">26.1 h</span></div>
+            <div class="bar before" style="--w:53.12%;--h:26.59%"><span class="sr-only">Before </span><span class="u-w">8.50 W</span><span class="u-h">11.7 h</span></div>
+            <div class="bar after" style="--w:22.25%;--h:63.64%"><span class="sr-only">After </span><span class="u-w">3.56 W</span><span class="u-h">28.0 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-55%</span><span class="sub">-4.69 W</span></span>
-            <span class="u-h"><span class="delta">+14.4 h</span><span class="sub">2.2× runtime</span></span>
+            <span class="u-w"><span class="delta">-58%</span><span class="sub">-4.94 W</span></span>
+            <span class="u-h"><span class="delta">+16.3 h</span><span class="sub">2.4× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line cmp-row">
-          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>min 6.00 W, host_gpu 34‰, DCS 0 / SOC 0</small></div>
+          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>min 5.64 W, host_gpu 31‰, DCS 0 / SOC 0</small></div>
           <div class="cmp-plot">
-            <div class="bar before" style="--w:96.88%;--h:16.00%"><span class="sr-only">Before </span><span class="u-w">15.50 W</span><span class="u-h">6.4 h</span></div>
-            <div class="bar after" style="--w:37.81%;--h:41.25%"><span class="sr-only">After </span><span class="u-w">6.05 W</span><span class="u-h">16.5 h</span></div>
+            <div class="bar before" style="--w:96.88%;--h:14.55%"><span class="sr-only">Before </span><span class="u-w">15.50 W</span><span class="u-h">6.4 h</span></div>
+            <div class="bar after" style="--w:35.69%;--h:39.77%"><span class="sr-only">After </span><span class="u-w">5.71 W</span><span class="u-h">17.5 h</span></div>
           </div>
           <div class="cmp-delta">
-            <span class="u-w"><span class="delta">-61%</span><span class="sub">-9.45 W</span></span>
-            <span class="u-h"><span class="delta">+10.1 h</span><span class="sub">2.6× runtime</span></span>
+            <span class="u-w"><span class="delta">-63%</span><span class="sub">-9.79 W</span></span>
+            <span class="u-h"><span class="delta">+11.1 h</span><span class="sub">2.7× runtime</span></span>
           </div>
         </div>
         <div class="cmp-line" aria-hidden="true">
           <span class="spacer"></span>
-          <div class="ticks"><span class="u-w first" style="--x:0.00%">0 W</span><span class="u-w" style="--x:25.00%">4 W</span><span class="u-w" style="--x:50.00%">8 W</span><span class="u-w" style="--x:75.00%">12 W</span><span class="u-w last" style="--x:100.00%">16 W</span><span class="u-h first" style="--x:0.00%">0 h</span><span class="u-h" style="--x:25.00%">10 h</span><span class="u-h" style="--x:50.00%">20 h</span><span class="u-h" style="--x:75.00%">30 h</span><span class="u-h last" style="--x:100.00%">40 h</span></div>
+          <div class="ticks"><span class="u-w first" style="--x:0.00%">0 W</span><span class="u-w" style="--x:25.00%">4 W</span><span class="u-w" style="--x:50.00%">8 W</span><span class="u-w" style="--x:75.00%">12 W</span><span class="u-w last" style="--x:100.00%">16 W</span><span class="u-h first" style="--x:0.00%">0 h</span><span class="u-h" style="--x:25.00%">11 h</span><span class="u-h" style="--x:50.00%">22 h</span><span class="u-h" style="--x:75.00%">33 h</span><span class="u-h last" style="--x:100.00%">44 h</span></div>
           <span class="spacer"></span>
         </div>
         </div>
@@ -845,23 +845,23 @@
       <div class="chart" id="rail-box">
         <div class="rail-line rail-row">
           <div class="cmp-name"><strong>Static idle</strong><small>PSTR 2.62 W, 0.0 GPU IRQ/s</small></div>
-          <div class="rail-plot"><div class="rail-track"><div class="rail-seg is-zero" data-rail="psvr" title="PSVR GPU/fabric: 0.73 W (0.00 W vs idle)" style="--c:var(--rail-psvr);--a:9.73%;--d:0.00%"><b><span class="r-a">0.73</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="soc" title="PHPC other SoC: 0.40 W (0.00 W vs idle)" style="--c:var(--rail-soc);--a:5.33%;--d:0.00%"><b><span class="r-a">0.40</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="dram" title="PPMC+PPSC DRAM: 0.54 W (0.00 W vs idle)" style="--c:var(--rail-dram);--a:7.20%;--d:0.00%"><b><span class="r-a">0.54</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="panel" title="PMVC panel/3.8 V: 0.73 W (0.00 W vs idle)" style="--c:var(--rail-panel);--a:9.73%;--d:0.00%"><b><span class="r-a">0.73</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="pdbr" title="PDBR backlight: 0.36 W (0.00 W vs idle)" style="--c:var(--rail-pdbr);--a:4.80%;--d:0.00%"><b><span class="r-a">0.36</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div><span class="rail-base r-d">Baseline for the rows below</span></div></div>
-          <div class="rail-total"><span class="r-a">2.53 W</span><span class="r-d">base</span><small>battery</small></div>
+          <div class="rail-plot"><div class="rail-track"><div class="rail-seg is-zero" data-rail="psvr" title="PSVR GPU/fabric: 0.63 W (0.00 W vs idle)" style="--c:var(--rail-psvr);--a:8.40%;--d:0.00%"><b><span class="r-a">0.63</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="soc" title="PHPC other SoC: 0.37 W (0.00 W vs idle)" style="--c:var(--rail-soc);--a:4.93%;--d:0.00%"><b><span class="r-a">0.37</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="dram" title="PPMC+PPSC DRAM: 0.51 W (0.00 W vs idle)" style="--c:var(--rail-dram);--a:6.80%;--d:0.00%"><b><span class="r-a">0.51</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="panel" title="PMVC panel/3.8 V: 0.72 W (0.00 W vs idle)" style="--c:var(--rail-panel);--a:9.60%;--d:0.00%"><b><span class="r-a">0.72</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="pdbr" title="PDBR backlight: 0.34 W (0.00 W vs idle)" style="--c:var(--rail-pdbr);--a:4.53%;--d:0.00%"><b><span class="r-a">0.34</span><span class="r-d">0.00</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div><span class="rail-base r-d">Baseline for the rows below</span></div></div>
+          <div class="rail-total"><span class="r-a">2.38 W</span><span class="r-d">base</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
-          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>PSTR 3.43 W, 0.9 GPU IRQ/s</small></div>
-          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 0.77 W (+0.04 W vs idle)" style="--c:var(--rail-psvr);--a:10.27%;--d:0.89%"><b><span class="r-a">0.77</span><span class="r-d">0.04</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.49 W (+0.09 W vs idle)" style="--c:var(--rail-soc);--a:6.53%;--d:2.00%"><b><span class="r-a">0.49</span><span class="r-d">0.09</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.67 W (+0.13 W vs idle)" style="--c:var(--rail-dram);--a:8.93%;--d:2.89%"><b><span class="r-a">0.67</span><span class="r-d">0.13</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 0.91 W (+0.18 W vs idle)" style="--c:var(--rail-panel);--a:12.13%;--d:4.00%"><b><span class="r-a">0.91</span><span class="r-d">0.18</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.57 W (+0.21 W vs idle)" style="--c:var(--rail-pdbr);--a:7.60%;--d:4.67%"><b><span class="r-a">0.57</span><span class="r-d">0.21</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">3.30 W</span><span class="r-d">+0.77 W</span><small>battery</small></div>
+          <div class="cmp-name"><strong>Windowed mpv 1080p60</strong><small>PSTR 3.16 W, 0.6 GPU IRQ/s</small></div>
+          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 0.70 W (+0.07 W vs idle)" style="--c:var(--rail-psvr);--a:9.33%;--d:1.56%"><b><span class="r-a">0.70</span><span class="r-d">0.07</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.53 W (+0.16 W vs idle)" style="--c:var(--rail-soc);--a:7.07%;--d:3.56%"><b><span class="r-a">0.53</span><span class="r-d">0.16</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.70 W (+0.19 W vs idle)" style="--c:var(--rail-dram);--a:9.33%;--d:4.22%"><b><span class="r-a">0.70</span><span class="r-d">0.19</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 1.35 W (+0.63 W vs idle)" style="--c:var(--rail-panel);--a:18.00%;--d:14.00%"><b><span class="r-a">1.35</span><span class="r-d">0.63</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.63 W (+0.29 W vs idle)" style="--c:var(--rail-pdbr);--a:8.40%;--d:6.44%"><b><span class="r-a">0.63</span><span class="r-d">0.29</span></b></div><div class="rail-seg" data-rail="aux" title="P5SR 5 V aux: 0.10 W (+0.01 W vs idle)" style="--c:var(--rail-aux);--a:1.33%;--d:0.22%"><b><span class="r-a">0.10</span><span class="r-d">0.01</span></b></div></div></div>
+          <div class="rail-total"><span class="r-a">3.16 W</span><span class="r-d">+0.78 W</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
-          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>PSTR 3.81 W, 178.8 GPU IRQ/s</small></div>
-          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.31 W (+0.58 W vs idle)" style="--c:var(--rail-psvr);--a:17.47%;--d:12.89%"><b><span class="r-a">1.31</span><span class="r-d">0.58</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.47 W (+0.07 W vs idle)" style="--c:var(--rail-soc);--a:6.27%;--d:1.56%"><b><span class="r-a">0.47</span><span class="r-d">0.07</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.71 W (+0.17 W vs idle)" style="--c:var(--rail-dram);--a:9.47%;--d:3.78%"><b><span class="r-a">0.71</span><span class="r-d">0.17</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 0.89 W (+0.16 W vs idle)" style="--c:var(--rail-panel);--a:11.87%;--d:3.56%"><b><span class="r-a">0.89</span><span class="r-d">0.16</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.57 W (+0.21 W vs idle)" style="--c:var(--rail-pdbr);--a:7.60%;--d:4.67%"><b><span class="r-a">0.57</span><span class="r-d">0.21</span></b></div><div class="rail-seg is-zero" data-rail="aux" title="P5SR 5 V aux: 0.09 W (0.00 W vs idle)" style="--c:var(--rail-aux);--a:1.20%;--d:0.00%"><b><span class="r-a">0.09</span><span class="r-d">0.00</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">3.81 W</span><span class="r-d">+1.28 W</span><small>battery</small></div>
+          <div class="cmp-name"><strong>Browser video 1080p60</strong><small>PSTR 3.50 W, 120.7 GPU IRQ/s</small></div>
+          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.09 W (+0.46 W vs idle)" style="--c:var(--rail-psvr);--a:14.53%;--d:10.22%"><b><span class="r-a">1.09</span><span class="r-d">0.46</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.50 W (+0.13 W vs idle)" style="--c:var(--rail-soc);--a:6.67%;--d:2.89%"><b><span class="r-a">0.50</span><span class="r-d">0.13</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 0.66 W (+0.15 W vs idle)" style="--c:var(--rail-dram);--a:8.80%;--d:3.33%"><b><span class="r-a">0.66</span><span class="r-d">0.15</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 0.99 W (+0.27 W vs idle)" style="--c:var(--rail-panel);--a:13.20%;--d:6.00%"><b><span class="r-a">0.99</span><span class="r-d">0.27</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.48 W (+0.14 W vs idle)" style="--c:var(--rail-pdbr);--a:6.40%;--d:3.11%"><b><span class="r-a">0.48</span><span class="r-d">0.14</span></b></div><div class="rail-seg" data-rail="aux" title="P5SR 5 V aux: 0.10 W (+0.01 W vs idle)" style="--c:var(--rail-aux);--a:1.33%;--d:0.22%"><b><span class="r-a">0.10</span><span class="r-d">0.01</span></b></div></div></div>
+          <div class="rail-total"><span class="r-a">3.56 W</span><span class="r-d">+1.18 W</span><small>battery</small></div>
         </div>
         <div class="rail-line rail-row">
-          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>PSTR 6.20 W, 484.0 GPU IRQ/s</small></div>
-          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.86 W (+1.13 W vs idle)" style="--c:var(--rail-psvr);--a:24.80%;--d:25.11%"><b><span class="r-a">1.86</span><span class="r-d">1.13</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.85 W (+0.45 W vs idle)" style="--c:var(--rail-soc);--a:11.33%;--d:10.00%"><b><span class="r-a">0.85</span><span class="r-d">0.45</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 1.21 W (+0.67 W vs idle)" style="--c:var(--rail-dram);--a:16.13%;--d:14.89%"><b><span class="r-a">1.21</span><span class="r-d">0.67</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 2.12 W (+1.39 W vs idle)" style="--c:var(--rail-panel);--a:28.27%;--d:30.89%"><b><span class="r-a">2.12</span><span class="r-d">1.39</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.64 W (+0.28 W vs idle)" style="--c:var(--rail-pdbr);--a:8.53%;--d:6.22%"><b><span class="r-a">0.64</span><span class="r-d">0.28</span></b></div><div class="rail-seg" data-rail="aux" title="P5SR 5 V aux: 0.34 W (+0.25 W vs idle)" style="--c:var(--rail-aux);--a:4.53%;--d:5.56%"><b><span class="r-a">0.34</span><span class="r-d">0.25</span></b></div></div></div>
-          <div class="rail-total"><span class="r-a">6.05 W</span><span class="r-d">+3.52 W</span><small>battery</small></div>
+          <div class="cmp-name"><strong>120fps nonstop scroll</strong><small>PSTR 5.90 W, 483.1 GPU IRQ/s</small></div>
+          <div class="rail-plot"><div class="rail-track"><div class="rail-seg" data-rail="psvr" title="PSVR GPU/fabric: 1.75 W (+1.12 W vs idle)" style="--c:var(--rail-psvr);--a:23.33%;--d:24.89%"><b><span class="r-a">1.75</span><span class="r-d">1.12</span></b></div><div class="rail-seg" data-rail="soc" title="PHPC other SoC: 0.70 W (+0.33 W vs idle)" style="--c:var(--rail-soc);--a:9.33%;--d:7.33%"><b><span class="r-a">0.70</span><span class="r-d">0.33</span></b></div><div class="rail-seg" data-rail="dram" title="PPMC+PPSC DRAM: 1.03 W (+0.52 W vs idle)" style="--c:var(--rail-dram);--a:13.73%;--d:11.56%"><b><span class="r-a">1.03</span><span class="r-d">0.52</span></b></div><div class="rail-seg" data-rail="panel" title="PMVC panel/3.8 V: 1.98 W (+1.26 W vs idle)" style="--c:var(--rail-panel);--a:26.40%;--d:28.00%"><b><span class="r-a">1.98</span><span class="r-d">1.26</span></b></div><div class="rail-seg" data-rail="pdbr" title="PDBR backlight: 0.64 W (+0.30 W vs idle)" style="--c:var(--rail-pdbr);--a:8.53%;--d:6.67%"><b><span class="r-a">0.64</span><span class="r-d">0.30</span></b></div><div class="rail-seg" data-rail="aux" title="P5SR 5 V aux: 0.14 W (+0.05 W vs idle)" style="--c:var(--rail-aux);--a:1.87%;--d:1.11%"><b><span class="r-a">0.14</span><span class="r-d">0.05</span></b></div></div></div>
+          <div class="rail-total"><span class="r-a">5.71 W</span><span class="r-d">+3.33 W</span><small>battery</small></div>
         </div>
         <div class="rail-line" aria-hidden="true">
           <span class="spacer"></span>
@@ -880,27 +880,27 @@
         <script type="application/json" id="rail-notes">{
   "psvr": {
     "label": "PSVR GPU/fabric",
-    "text": "GPU, P-cluster and fabric; nested in PHPC. Static idle 0.73 W · Windowed mpv 1080p60 0.77 W (+0.04 W) · Browser video 1080p60 1.31 W (+0.58 W) · 120fps nonstop scroll 1.86 W (+1.13 W)."
+    "text": "GPU, P-cluster and fabric; nested in PHPC. Static idle 0.63 W · Windowed mpv 1080p60 0.70 W (+0.07 W) · Browser video 1080p60 1.09 W (+0.46 W) · 120fps nonstop scroll 1.75 W (+1.12 W)."
   },
   "soc": {
     "label": "PHPC other SoC",
-    "text": "PHPC minus PSVR: E-cores, DCP, AVD and SLC. Static idle 0.40 W · Windowed mpv 1080p60 0.49 W (+0.09 W) · Browser video 1080p60 0.47 W (+0.07 W) · 120fps nonstop scroll 0.85 W (+0.45 W)."
+    "text": "PHPC minus PSVR: E-cores, DCP, AVD and SLC. Static idle 0.37 W · Windowed mpv 1080p60 0.53 W (+0.16 W) · Browser video 1080p60 0.50 W (+0.13 W) · 120fps nonstop scroll 0.70 W (+0.33 W)."
   },
   "dram": {
     "label": "PPMC+PPSC DRAM",
-    "text": "24-channel LPDDR5X; nested in PMVC. Static idle 0.54 W · Windowed mpv 1080p60 0.67 W (+0.13 W) · Browser video 1080p60 0.71 W (+0.17 W) · 120fps nonstop scroll 1.21 W (+0.67 W)."
+    "text": "24-channel LPDDR5X; nested in PMVC. Static idle 0.51 W · Windowed mpv 1080p60 0.70 W (+0.19 W) · Browser video 1080p60 0.66 W (+0.15 W) · 120fps nonstop scroll 1.03 W (+0.52 W)."
   },
   "panel": {
     "label": "PMVC panel/3.8 V",
-    "text": "PMVC minus DRAM: panel TCON and 3.8 V board. Static idle 0.73 W · Windowed mpv 1080p60 0.91 W (+0.18 W) · Browser video 1080p60 0.89 W (+0.16 W) · 120fps nonstop scroll 2.12 W (+1.39 W)."
+    "text": "PMVC minus DRAM: panel TCON and 3.8 V board. Static idle 0.72 W · Windowed mpv 1080p60 1.35 W (+0.63 W) · Browser video 1080p60 0.99 W (+0.27 W) · 120fps nonstop scroll 1.98 W (+1.26 W)."
   },
   "pdbr": {
     "label": "PDBR backlight",
-    "text": "3456×2234 mini-LED backlight at bl=30/1000. Static idle 0.36 W · Windowed mpv 1080p60 0.57 W (+0.21 W) · Browser video 1080p60 0.57 W (+0.21 W) · 120fps nonstop scroll 0.64 W (+0.28 W)."
+    "text": "3456×2234 mini-LED backlight at bl=30/1000. Static idle 0.34 W · Windowed mpv 1080p60 0.63 W (+0.29 W) · Browser video 1080p60 0.48 W (+0.14 W) · 120fps nonstop scroll 0.64 W (+0.30 W)."
   },
   "aux": {
     "label": "P5SR 5 V aux",
-    "text": "5 V aux, USB and keyboard at kbd=0. Static idle 0.09 W · Windowed mpv 1080p60 0.09 W (0.00 W) · Browser video 1080p60 0.09 W (0.00 W) · 120fps nonstop scroll 0.34 W (+0.25 W)."
+    "text": "5 V aux, USB and keyboard at kbd=0. Static idle 0.09 W · Windowed mpv 1080p60 0.10 W (+0.01 W) · Browser video 1080p60 0.10 W (+0.01 W) · 120fps nonstop scroll 0.14 W (+0.05 W)."
   }
 }</script>
       </div>
@@ -918,18 +918,18 @@
           </thead>
           <tbody>
             <tr class="is-before"><th scope="row">Battery, before<small>Pack discharge before this work</small></th><td class="col-base"><span class="r-a">3.49 W</span><span class="r-d">base</span></td><td><span class="r-a">8.83 W</span><span class="r-d">+5.34 W</span></td><td><span class="r-a">8.50 W</span><span class="r-d">+5.01 W</span></td><td><span class="r-a">15.50 W</span><span class="r-d">+12.01 W</span></td></tr>
-            <tr class="is-after"><th scope="row">Battery, after<small><code>power_now</code>, 99.6 Wh pack</small></th><td class="col-base"><span class="r-a">2.53 W</span><span class="r-d">base</span></td><td><span class="r-a">3.30 W</span><span class="r-d">+0.77 W</span></td><td><span class="r-a">3.81 W</span><span class="r-d">+1.28 W</span></td><td><span class="r-a">6.05 W</span><span class="r-d">+3.52 W</span></td></tr>
-            <tr><th scope="row">Change<small>After relative to before</small></th><td class="col-base"><span class="delta">-28%</span></td><td><span class="delta">-63%</span></td><td><span class="delta">-55%</span></td><td><span class="delta">-61%</span></td></tr>
+            <tr class="is-after"><th scope="row">Battery, after<small><code>power_now</code>, 99.6 Wh pack</small></th><td class="col-base"><span class="r-a">2.38 W</span><span class="r-d">base</span></td><td><span class="r-a">3.16 W</span><span class="r-d">+0.78 W</span></td><td><span class="r-a">3.56 W</span><span class="r-d">+1.18 W</span></td><td><span class="r-a">5.71 W</span><span class="r-d">+3.33 W</span></td></tr>
+            <tr><th scope="row">Change<small>After relative to before</small></th><td class="col-base"><span class="delta">-32%</span></td><td><span class="delta">-64%</span></td><td><span class="delta">-58%</span></td><td><span class="delta">-63%</span></td></tr>
           </tbody>
           <tbody>
-            <tr><th scope="row">PSTR<small>Total system power, SMC board sensor</small></th><td class="col-base"><span class="r-a">2.62 W</span><span class="r-d">base</span></td><td><span class="r-a">3.43 W</span><span class="r-d">+0.81 W</span></td><td><span class="r-a">3.81 W</span><span class="r-d">+1.19 W</span></td><td><span class="r-a">6.20 W</span><span class="r-d">+3.58 W</span></td></tr>
-            <tr data-rail="soc"><th scope="row">PHPC<small>SoC package, contains <code>PSVR</code></small></th><td class="col-base"><span class="r-a">1.13 W</span><span class="r-d">base</span></td><td><span class="r-a">1.26 W</span><span class="r-d">+0.13 W</span></td><td><span class="r-a">1.78 W</span><span class="r-d">+0.65 W</span></td><td><span class="r-a">2.71 W</span><span class="r-d">+1.58 W</span></td></tr>
-            <tr class="nested" data-rail="psvr"><th scope="row"><i class="swatch" style="background:var(--rail-psvr)"></i>PSVR<small>GPU, P-cluster, fabric; nested in <code>PHPC</code></small></th><td class="col-base"><span class="r-a">0.73 W</span><span class="r-d">base</span></td><td><span class="r-a">0.77 W</span><span class="r-d">+0.04 W</span></td><td><span class="r-a">1.31 W</span><span class="r-d">+0.58 W</span></td><td><span class="r-a">1.86 W</span><span class="r-d">+1.13 W</span></td></tr>
-            <tr data-rail="panel"><th scope="row">PMVC<small>3.8 V main: 3456×2234 panel TCON + DRAM</small></th><td class="col-base"><span class="r-a">1.27 W</span><span class="r-d">base</span></td><td><span class="r-a">1.58 W</span><span class="r-d">+0.31 W</span></td><td><span class="r-a">1.60 W</span><span class="r-d">+0.33 W</span></td><td><span class="r-a">3.33 W</span><span class="r-d">+2.06 W</span></td></tr>
-            <tr class="nested" data-rail="dram"><th scope="row"><i class="swatch" style="background:var(--rail-dram)"></i>PPMC+PPSC<small>24-ch LPDDR5X; nested in <code>PMVC</code></small></th><td class="col-base"><span class="r-a">0.54 W</span><span class="r-d">base</span></td><td><span class="r-a">0.67 W</span><span class="r-d">+0.13 W</span></td><td><span class="r-a">0.71 W</span><span class="r-d">+0.17 W</span></td><td><span class="r-a">1.21 W</span><span class="r-d">+0.67 W</span></td></tr>
-            <tr data-rail="pdbr"><th scope="row"><i class="swatch" style="background:var(--rail-pdbr)"></i>PDBR<small>Mini-LED backlight, <code>bl=30/1000</code>, local dimming</small></th><td class="col-base"><span class="r-a">0.36 W</span><span class="r-d">base</span></td><td><span class="r-a">0.57 W</span><span class="r-d">+0.21 W</span></td><td><span class="r-a">0.57 W</span><span class="r-d">+0.21 W</span></td><td><span class="r-a">0.64 W</span><span class="r-d">+0.28 W</span></td></tr>
-            <tr data-rail="aux"><th scope="row"><i class="swatch" style="background:var(--rail-aux)"></i>P5SR<small>5 V aux, USB, keyboard (<code>kbd=0</code>)</small></th><td class="col-base"><span class="r-a">0.09 W</span><span class="r-d">base</span></td><td><span class="r-a">0.09 W</span><span class="r-d">0.00 W</span></td><td><span class="r-a">0.09 W</span><span class="r-d">0.00 W</span></td><td><span class="r-a">0.34 W</span><span class="r-d">+0.25 W</span></td></tr>
-            <tr><th scope="row">GPU IRQ/s<small><code>28a600000.mailbox-recv</code> wake rate</small></th><td class="col-base">0.0 /s</td><td>0.9 /s</td><td>178.8 /s</td><td>484.0 /s</td></tr>
+            <tr><th scope="row">PSTR<small>Total system power, SMC board sensor</small></th><td class="col-base"><span class="r-a">2.62 W</span><span class="r-d">base</span></td><td><span class="r-a">3.16 W</span><span class="r-d">+0.54 W</span></td><td><span class="r-a">3.50 W</span><span class="r-d">+0.88 W</span></td><td><span class="r-a">5.90 W</span><span class="r-d">+3.28 W</span></td></tr>
+            <tr data-rail="soc"><th scope="row">PHPC<small>SoC package, contains <code>PSVR</code></small></th><td class="col-base"><span class="r-a">1.00 W</span><span class="r-d">base</span></td><td><span class="r-a">1.23 W</span><span class="r-d">+0.23 W</span></td><td><span class="r-a">1.59 W</span><span class="r-d">+0.59 W</span></td><td><span class="r-a">2.45 W</span><span class="r-d">+1.45 W</span></td></tr>
+            <tr class="nested" data-rail="psvr"><th scope="row"><i class="swatch" style="background:var(--rail-psvr)"></i>PSVR<small>GPU, P-cluster, fabric; nested in <code>PHPC</code></small></th><td class="col-base"><span class="r-a">0.63 W</span><span class="r-d">base</span></td><td><span class="r-a">0.70 W</span><span class="r-d">+0.07 W</span></td><td><span class="r-a">1.09 W</span><span class="r-d">+0.46 W</span></td><td><span class="r-a">1.75 W</span><span class="r-d">+1.12 W</span></td></tr>
+            <tr data-rail="panel"><th scope="row">PMVC<small>3.8 V main: 3456×2234 panel TCON + DRAM</small></th><td class="col-base"><span class="r-a">1.23 W</span><span class="r-d">base</span></td><td><span class="r-a">2.05 W</span><span class="r-d">+0.82 W</span></td><td><span class="r-a">1.65 W</span><span class="r-d">+0.42 W</span></td><td><span class="r-a">3.01 W</span><span class="r-d">+1.78 W</span></td></tr>
+            <tr class="nested" data-rail="dram"><th scope="row"><i class="swatch" style="background:var(--rail-dram)"></i>PPMC+PPSC<small>24-ch LPDDR5X; nested in <code>PMVC</code></small></th><td class="col-base"><span class="r-a">0.51 W</span><span class="r-d">base</span></td><td><span class="r-a">0.70 W</span><span class="r-d">+0.19 W</span></td><td><span class="r-a">0.66 W</span><span class="r-d">+0.15 W</span></td><td><span class="r-a">1.03 W</span><span class="r-d">+0.52 W</span></td></tr>
+            <tr data-rail="pdbr"><th scope="row"><i class="swatch" style="background:var(--rail-pdbr)"></i>PDBR<small>Mini-LED backlight, <code>bl=30/1000</code>, local dimming</small></th><td class="col-base"><span class="r-a">0.34 W</span><span class="r-d">base</span></td><td><span class="r-a">0.63 W</span><span class="r-d">+0.29 W</span></td><td><span class="r-a">0.48 W</span><span class="r-d">+0.14 W</span></td><td><span class="r-a">0.64 W</span><span class="r-d">+0.30 W</span></td></tr>
+            <tr data-rail="aux"><th scope="row"><i class="swatch" style="background:var(--rail-aux)"></i>P5SR<small>5 V aux, USB, keyboard (<code>kbd=0</code>)</small></th><td class="col-base"><span class="r-a">0.09 W</span><span class="r-d">base</span></td><td><span class="r-a">0.10 W</span><span class="r-d">+0.01 W</span></td><td><span class="r-a">0.10 W</span><span class="r-d">+0.01 W</span></td><td><span class="r-a">0.14 W</span><span class="r-d">+0.05 W</span></td></tr>
+            <tr><th scope="row">GPU IRQ/s<small><code>28a600000.mailbox-recv</code> wake rate</small></th><td class="col-base">0.0 /s</td><td>0.6 /s</td><td>120.7 /s</td><td>483.1 /s</td></tr>
           </tbody>
         </table>
       </div>
@@ -969,8 +969,8 @@
           <h3>Display &amp; Mini-LED</h3>
           <p class="panel-scope">drm/apple</p>
           <ul class="mini" aria-label="Display improvements, before and after">
-            <li><span class="mini-name">GPU wakes during mpv</span><span class="mini-flow"><i>242 →</i> 0.3 /s</span><span class="delta">-99.9%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.12%"></i></span></li>
-            <li><span class="mini-name">mpv PSVR power over idle</span><span class="mini-flow"><i>+1.93 →</i> +0.04 W</span><span class="delta">-1.89 W</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:2.07%"></i></span></li>
+            <li><span class="mini-name">GPU wakes during mpv</span><span class="mini-flow"><i>242 →</i> 0.6 /s</span><span class="delta">-99.8%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.25%"></i></span></li>
+            <li><span class="mini-name">mpv PSVR power over idle</span><span class="mini-flow"><i>+1.93 →</i> +0.07 W</span><span class="delta">-1.86 W</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:3.63%"></i></span></li>
             <li><span class="mini-name">Unplugged HDMI rail</span><span class="mini-flow"><i>150.5 →</i> 0 mW</span><span class="delta">-150.5 mW</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:0.00%"></i></span></li>
           </ul>
           <ul class="points">
@@ -985,7 +985,7 @@
           <h3>Idle Floor &amp; Silicon Fabric</h3>
           <p class="panel-scope">pcie · pmgr · nvme · sdhci</p>
           <ul class="mini" aria-label="Idle floor improvements, before and after">
-            <li><span class="mini-name">Static idle, battery</span><span class="mini-flow"><i>3.49 →</i> 2.53 W</span><span class="delta">-28%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:72.49%"></i></span></li>
+            <li><span class="mini-name">Static idle, battery</span><span class="mini-flow"><i>3.49 →</i> 2.38 W</span><span class="delta">-32%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:68.19%"></i></span></li>
             <li><span class="mini-name">GL9755 SDXC reader state</span><span class="mini-flow"><i>D0 →</i> D3hot</span><span class="delta">-0.19 W</span></li>
           </ul>
           <ul class="points">
@@ -1000,9 +1000,9 @@
           <h3>GPU &amp; Compositor</h3>
           <p class="panel-scope">drm/aurora · Mesa · Hyprland</p>
           <ul class="mini" aria-label="GPU and compositor improvements, before and after">
-            <li><span class="mini-name">120fps scroll, battery</span><span class="mini-flow"><i>15.50 →</i> 6.05 W</span><span class="delta">-61%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:39.03%"></i></span></li>
+            <li><span class="mini-name">120fps scroll, battery</span><span class="mini-flow"><i>15.50 →</i> 5.71 W</span><span class="delta">-63%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:36.84%"></i></span></li>
             <li><span class="mini-name">Hyprland passes per frame</span><span class="mini-flow"><i>9 →</i> 1</span><span class="delta">-8</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:11.11%"></i></span></li>
-            <li><span class="mini-name">host_gpu load on scroll</span><span class="mini-flow"><i>103 →</i> 34‰</span><span class="delta">-67%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:33.01%"></i></span></li>
+            <li><span class="mini-name">host_gpu load on scroll</span><span class="mini-flow"><i>103 →</i> 31‰</span><span class="delta">-70%</span><span class="mini-bars" aria-hidden="true"><i class="before" style="--v:100%"></i><i class="after" style="--v:30.10%"></i></span></li>
             <li><span class="mini-name">Peak 3D, glmark2-wayland</span><span class="mini-flow">4962</span><span class="delta">0% loss</span></li>
           </ul>
           <ul class="points">
@@ -1066,7 +1066,7 @@
             <p>
               In the stacked bar chart above, nested child rails are subtracted from their parent
               (<code>PHPC − PSVR</code> and <code>PMVC − PPMC − PPSC</code>) so no watts are double-counted. The
-              combined sum of individual point-of-load VR sensors sits 2–13% above board-level <code>PSTR</code> due
+              combined sum of individual point-of-load VR sensors sits 2–27% above board-level <code>PSTR</code> due
               to regulator conversion and sensor placement offsets; both <code>PSTR</code> and pack-level
               <code>power_now</code> are reported explicitly in the table.
             </p>
@@ -1095,7 +1095,7 @@
       <div class="flexhead">
         <h2 id="h-ledger">Public PR ledger</h2>
         <div class="ledger-tally">
-          <b>3</b> milestones · <b>31</b> merged · <b>41</b> open · 79 entries
+          <b>4</b> milestones · <b>31</b> merged · <b>41</b> open · 80 entries
         </div>
       </div>
       <p class="section-lead">
@@ -1114,10 +1114,22 @@
           <button class="filter-btn" data-filter="merged" type="button" aria-pressed="false">Merged</button>
         </div>
         <input class="ledger-search" id="feed-search" type="search" placeholder="Search PR #, repo, keyword…" aria-label="Search engineering ledger">
-        <span class="count-note" id="visible-count" role="status">Showing 79 of 79</span>
+        <span class="count-note" id="visible-count" role="status">Showing 80 of 80</span>
       </div>
 
       <div class="ledger" id="feed">
+      <article class="ledger-row is-milestone" id="milestone-m4-max-k304-bat-max" data-tags="linux mesa milestone power" data-search="aurora-silicon/linux linux 7.4 (k304-bat-max) + mesa w77 + el2 deep sleep power record stacked all 18 j616c battery fixes (including #7637 mini-led sub-zone blm skip, #7641 deferred cluster unpark, #7645 clpc dcs/soc ladder, #7426 plane[45] nv12 underlay, t6041 continuous clpc effort controller, and wkdm zswap) with working el2 deep sleep (0.68 ms gpu warm restart) and mesa w77, breaking all 5 hardware-measured power records. static idle: 3.49 w -&gt; 2.38 w median (min 2.34 w, ~41.9-42.6h runtime, -51% vs macos) active desktop (60 hz ui compositing): 5.50 w -&gt; 3.04 w median (min 2.91 w, -45%, ~32.7h, dcs=0 soc=0) windowed mpv hw underlay (plane[45] nv12): 8.83 w -&gt; 3.16 w median (min 3.07 w, -64%, 0.6 gpu irq/s, ~31.6h) browser vp9 playback (helium va-api): 8.50 w -&gt; 3.56 w median (min 3.31 w, -58%, ~28.0h) 120fps nonstop scroll: 15.50 w -&gt; 5.71 w median (min 5.64 w, -63%, fps=120 long=0, host_gpu 31 permille, dcs 0 / soc 0, ~17.5h) linux mesa milestone power">
+        <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux</span>
+            <a class="ledger-title" href="https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-k304-bat-max">Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</a>
+          </div>
+          <p class="ledger-summary">Stacked all 18 J616C battery fixes (including #7637 mini-LED sub-zone BLM skip, #7641 deferred cluster unpark, #7645 CLPC DCS/SOC ladder, #7426 plane[45] NV12 underlay, T6041 continuous CLPC effort controller, and WKDM zswap) with working EL2 deep sleep (0.68 ms GPU warm restart) and Mesa w77, breaking all 5 hardware-measured power records.</p>
+          <ul class="ledger-details"><li>Static idle: 3.49 W -&gt; 2.38 W median (min 2.34 W, ~41.9-42.6h runtime, -51% vs macOS)</li><li>Active desktop (60 Hz UI compositing): 5.50 W -&gt; 3.04 W median (min 2.91 W, -45%, ~32.7h, dcs=0 soc=0)</li><li>Windowed mpv HW underlay (plane[45] NV12): 8.83 W -&gt; 3.16 W median (min 3.07 W, -64%, 0.6 GPU IRQ/s, ~31.6h)</li><li>Browser VP9 playback (Helium VA-API): 8.50 W -&gt; 3.56 W median (min 3.31 W, -58%, ~28.0h)</li><li>120fps nonstop scroll: 15.50 W -&gt; 5.71 W median (min 5.64 W, -63%, fps=120 long=0, host_gpu 31 permille, DCS 0 / SOC 0, ~17.5h)</li></ul>
+        </div>
+        <time class="ledger-date" datetime="2026-12-26T15:21:00Z" title="2026-12-26 15:21 UTC">2026-12-26</time>
+      </article>
       <article class="ledger-row" id="pr-omacom-omarchy-mac-pkgs-97" data-tags="omarchy open" data-search="omacom/omarchy-mac-pkgs#97 omarchy-mac: add generic apple silicon four-tier qos and focus boost generalizes omarchy-mac-focus-boost from m4-max-only into an always-on, topology-auto-discovered four-tier application qos and focus-boost service across apple silicon macs (m1–m5), gated behind execcondition=…  omarchy open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">

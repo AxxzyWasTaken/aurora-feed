@@ -3,12 +3,29 @@
   <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
   <subtitle>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</subtitle>
   <id>https://axxzywastaken.github.io/aurora-feed/</id>
-  <updated>2026-12-26T15:13:06Z</updated>
+  <updated>2026-12-26T15:26:48Z</updated>
   <link href="https://axxzywastaken.github.io/aurora-feed/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://axxzywastaken.github.io/aurora-feed/" rel="alternate" type="text/html" />
   <author>
     <name>AxxzyWasTaken</name>
   </author>
+  <entry>
+    <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
+    <id>tag:axxzywastaken.github.io,2026:milestone:m4-max-k304-bat-max-2026-12-26</id>
+    <link href="https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-k304-bat-max" rel="alternate" type="text/html" />
+    <updated>2026-12-26T15:21:00Z</updated>
+    <published>2026-12-26T15:21:00Z</published>
+    <category term="linux" />
+    <category term="mesa" />
+    <category term="milestone" />
+    <category term="power" />
+    <summary type="text">Stacked all 18 J616C battery fixes (including #7637 mini-LED sub-zone BLM skip, #7641 deferred cluster unpark, #7645 CLPC DCS/SOC ladder, #7426 plane[45] NV12 underlay, T6041 continuous CLPC effort controller, and WKDM zswap) with working EL2 deep sleep (0.68 ms GPU warm restart) and Mesa w77, breaking all 5 hardware-measured power records.
+- Static idle: 3.49 W -&gt; 2.38 W median (min 2.34 W, ~41.9-42.6h runtime, -51% vs macOS)
+- Active desktop (60 Hz UI compositing): 5.50 W -&gt; 3.04 W median (min 2.91 W, -45%, ~32.7h, dcs=0 soc=0)
+- Windowed mpv HW underlay (plane[45] NV12): 8.83 W -&gt; 3.16 W median (min 3.07 W, -64%, 0.6 GPU IRQ/s, ~31.6h)
+- Browser VP9 playback (Helium VA-API): 8.50 W -&gt; 3.56 W median (min 3.31 W, -58%, ~28.0h)
+- 120fps nonstop scroll: 15.50 W -&gt; 5.71 W median (min 5.64 W, -63%, fps=120 long=0, host_gpu 31 permille, DCS 0 / SOC 0, ~17.5h)</summary>
+  </entry>
   <entry>
     <title>[OPEN] omacom/omarchy-mac-pkgs#97: omarchy-mac: add generic Apple Silicon four-tier QoS and focus boost</title>
     <id>tag:axxzywastaken.github.io,2026:pr:omacom/omarchy-mac-pkgs#97</id>

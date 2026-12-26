@@ -1,5 +1,21 @@
 [
   {
+    "id": "milestone:m4-max-k304-bat-max-2026-12-26",
+    "anchor": "milestone-m4-max-k304-bat-max",
+    "title": "Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record",
+    "date": "2026-12-26T15:21:00Z",
+    "repo": "aurora-silicon/linux",
+    "tags": ["milestone", "linux", "mesa", "power"],
+    "summary": "Stacked all 18 J616C battery fixes (including #7637 mini-LED sub-zone BLM skip, #7641 deferred cluster unpark, #7645 CLPC DCS/SOC ladder, #7426 plane[45] NV12 underlay, T6041 continuous CLPC effort controller, and WKDM zswap) with working EL2 deep sleep (0.68 ms GPU warm restart) and Mesa w77, breaking all 5 hardware-measured power records.",
+    "details": [
+      "Static idle: 3.49 W -> 2.38 W median (min 2.34 W, ~41.9-42.6h runtime, -51% vs macOS)",
+      "Active desktop (60 Hz UI compositing): 5.50 W -> 3.04 W median (min 2.91 W, -45%, ~32.7h, dcs=0 soc=0)",
+      "Windowed mpv HW underlay (plane[45] NV12): 8.83 W -> 3.16 W median (min 3.07 W, -64%, 0.6 GPU IRQ/s, ~31.6h)",
+      "Browser VP9 playback (Helium VA-API): 8.50 W -> 3.56 W median (min 3.31 W, -58%, ~28.0h)",
+      "120fps nonstop scroll: 15.50 W -> 5.71 W median (min 5.64 W, -63%, fps=120 long=0, host_gpu 31 permille, DCS 0 / SOC 0, ~17.5h)"
+    ]
+  },
+  {
     "id": "milestone:m4-max-linux-74-power-2026-12-25",
     "anchor": "milestone-m4-max-linux-74-power",
     "title": "Linux 7.4 (k298-bat-full) + ClearStem + WKDM Power Verification",

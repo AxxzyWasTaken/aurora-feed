@@ -1193,27 +1193,27 @@ HTML_JS = r"""
 #    rendered from these tables, so a value only ever has to be edited once. ──
 MACOS_IDLE = (4.78, 20.8)  # W, h
 WATT_AXIS = 16
-HOUR_AXIS = 40
+HOUR_AXIS = 44
 
 # name, short name, before W, after W, before h, after h, note
 WORKLOADS = [
-    ("Static idle", 3.49, 2.53, 28.5, 39.4, "bl=30, min 2.46\u00a0W (Linux 7.4)"),
-    ("Windowed mpv 1080p60", 8.83, 3.30, 11.3, 30.2, "HW underlay, 0.3 GPU IRQ/s"),
-    ("Browser video 1080p60", 8.50, 3.81, 11.7, 26.1, "VA-API HW decode, min 3.69\u00a0W"),
-    ("120fps nonstop scroll", 15.50, 6.05, 6.4, 16.5, "min 6.00 W, host_gpu 34‰, DCS 0 / SOC 0"),
+    ("Static idle", 3.49, 2.38, 28.5, 41.9, "bl=30, min 2.34\u00a0W (Linux 7.4 k304)"),
+    ("Windowed mpv 1080p60", 8.83, 3.16, 11.3, 31.6, "HW underlay, 0.6 GPU IRQ/s"),
+    ("Browser video 1080p60", 8.50, 3.56, 11.7, 28.0, "VA-API HW decode, min 3.31\u00a0W"),
+    ("120fps nonstop scroll", 15.50, 5.71, 6.4, 17.5, "min 5.64 W, host_gpu 31‰, DCS 0 / SOC 0"),
 ]
 
 # SMC sensors per workload, in WORKLOADS order.
 SMC = {
-    "PSTR": (2.62, 3.43, 3.81, 6.20),
-    "PHPC": (1.13, 1.26, 1.78, 2.71),
-    "PSVR": (0.73, 0.77, 1.31, 1.86),
-    "PMVC": (1.27, 1.58, 1.60, 3.33),
-    "DRAM": (0.54, 0.67, 0.71, 1.21),
-    "PDBR": (0.36, 0.57, 0.57, 0.64),
-    "P5SR": (0.09, 0.09, 0.09, 0.34),
+    "PSTR": (2.62, 3.16, 3.50, 5.90),
+    "PHPC": (1.00, 1.23, 1.59, 2.45),
+    "PSVR": (0.63, 0.70, 1.09, 1.75),
+    "PMVC": (1.23, 2.05, 1.65, 3.01),
+    "DRAM": (0.51, 0.70, 0.66, 1.03),
+    "PDBR": (0.34, 0.63, 0.48, 0.64),
+    "P5SR": (0.09, 0.10, 0.10, 0.14),
 }
-GPU_IRQ = ("0.0", "0.9", "178.8", "484.0")
+GPU_IRQ = ("0.0", "0.6", "120.7", "483.1")
 RAIL_AXIS_ABS = 7.5
 RAIL_AXIS_DELTA = 4.5
 
@@ -1393,18 +1393,18 @@ def _mini(name: str, before: str, after: str, delta: str, ratio: float | None = 
 
 MINIS = {
     "__MINI_DISPLAY__": [
-        _mini("GPU wakes during mpv", "242", "0.3 /s", "-99.9%", 0.3 / 242),
-        _mini("mpv PSVR power over idle", "+1.93", "+0.04 W", "-1.89 W", 0.04 / 1.93),
+        _mini("GPU wakes during mpv", "242", "0.6 /s", "-99.8%", 0.6 / 242),
+        _mini("mpv PSVR power over idle", "+1.93", "+0.07 W", "-1.86 W", 0.07 / 1.93),
         _mini("Unplugged HDMI rail", "150.5", "0 mW", "-150.5 mW", 0.0),
     ],
     "__MINI_IDLE__": [
-        _mini("Static idle, battery", "3.49", "2.53 W", "-28%", 2.53 / 3.49),
+        _mini("Static idle, battery", "3.49", "2.38 W", "-32%", 2.38 / 3.49),
         _mini("GL9755 SDXC reader state", "D0", "D3hot", "-0.19 W"),
     ],
     "__MINI_GPU__": [
-        _mini("120fps scroll, battery", "15.50", "6.05 W", "-61%", 6.05 / 15.50),
+        _mini("120fps scroll, battery", "15.50", "5.71 W", "-63%", 5.71 / 15.50),
         _mini("Hyprland passes per frame", "9", "1", "-8", 1 / 9),
-        _mini("host_gpu load on scroll", "103", "34‰", "-67%", 34 / 103),
+        _mini("host_gpu load on scroll", "103", "31‰", "-70%", 31 / 103),
         _mini("Peak 3D, glmark2-wayland", "", "4962", "0% loss"),
     ],
     "__MINI_CPU__": [
@@ -1416,13 +1416,13 @@ MINIS = {
 
 REPORT_BODY = """
     <section class="mast" aria-label="Report summary">
-      <h1>M4 Max on Linux now uses up to 63% less power</h1>
+      <h1>M4 Max on Linux now uses up to 64% less power</h1>
       <p class="deck">
-        Battery draw before and after a round of work across <strong>Linux 7.4</strong>, <code>drm/apple</code>,
-        <code>drm/aurora</code>, <strong>Mesa</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
+        Battery draw before and after a round of work across <strong>Linux 7.4 (k304)</strong>, <code>drm/apple</code>,
+        <code>drm/aurora</code>, <strong>Mesa w77</strong>, <strong>Hyprland</strong>, <strong>ClearStem</strong>, and
         <strong>WKDM zswap</strong> on a 16-inch Apple M4 Max.
-        Static idle lands at <strong>2.53 W</strong> (min <strong>2.46 W</strong>), right at the lit mini-LED hardware
-        floor, with peak 3D throughput unchanged.
+        Static idle lands at <strong>2.38 W</strong> (min <strong>2.34 W</strong>), breaking the 2.4 W barrier,
+        with EL2 deep sleep working and peak 3D throughput unchanged.
       </p>
       <div class="dateline" aria-label="Hardware test parameters">
         <span>J616C · T6041</span>
@@ -1437,8 +1437,8 @@ REPORT_BODY = """
 __GLANCE__
     </div>
     <ul class="facts" aria-label="Other headline measurements">
-      <li><b>2.46 W</b> lowest static idle, <b>-49%</b> vs macOS 4.78 W</li>
-      <li><b>39.4 h</b> idle runtime, macOS 20.8 h</li>
+      <li><b>2.34 W</b> lowest static idle, <b>-51%</b> vs macOS 4.78 W</li>
+      <li><b>41.9 h</b> idle runtime, macOS 20.8 h</li>
       <li><b>4962</b> glmark2-wayland, <b>0% FPS loss</b></li>
       <li><b>0</b> GPU faults</li>
     </ul>
