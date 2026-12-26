@@ -1533,16 +1533,16 @@ __RAIL_TABLE__
             With DPMS off (awake, Wi-Fi connected), the entire laptop draws <strong>1.05 W</strong>. Lighting the
             3456×2234 mini-LED display adds <strong>~1.35 W</strong> across <code>PMVC</code> panel timing electronics,
             <code>PDBR</code> backlight zones, and the 24 Hz DCP pipeline — placing measured Linux idle
-            (<strong>2.54–2.57 W</strong>) within ~100 mW of the physical lit-panel floor.
+            (<strong>2.38 W</strong> med, <strong>2.34 W</strong> min) right at the physical lit-panel floor.
           </p>
         </div>
         <div>
-          <h3>Why the plane[45] underlay cuts mpv GPU power from +1.93&nbsp;W to +0.04&nbsp;W</h3>
+          <h3>Why the plane[45] underlay cuts mpv GPU power from +1.93&nbsp;W to +0.07&nbsp;W</h3>
           <p>
             Composited 1080p60 playback woke the GPU 242×/s to blit every frame (<strong>+1.93 W</strong> on
             <code>PSVR</code>, 8.83 W total). Punching a transparent <code>AR24</code> hole in <code>plane[35]</code>
             and flipping decoded <code>NV12</code> onto <code>plane[45]</code> lets DCP scale in hardware — cutting
-            <code>PSVR</code> delta to <strong>+0.04 W</strong> at <strong>0.9 GPU IRQ/s</strong>.
+            <code>PSVR</code> delta to <strong>+0.07 W</strong> at <strong>0.6 GPU IRQ/s</strong>.
           </p>
         </div>
       </div>
@@ -1624,8 +1624,8 @@ __MINI_CPU__
           <summary>Test hardware, brightness and sampling protocol</summary>
           <div class="m-body">
             <p>
-              All numbers were recorded on a 16-inch <strong>Apple M4 Max (J616C · T6041)</strong> running
-              <strong>Linux 7.3</strong>, <code>Balanced</code> power profile (<code>schedutil</code>), internal
+              All numbers were recorded on a 16-inch <strong>Apple M4 Max (J616C · T6041, 32-core GPU / 14-core CPU)</strong> running
+              <strong>Linux 7.4 (k304)</strong>, <code>Balanced</code> power profile (<code>schedutil</code>), internal
               3456×2234 mini-LED display at <code>bl=30/1000</code> (<code>apple-panel-bl</code>), keyboard backlight
               off (<code>0</code>), and Wi-Fi connected on a <strong>99.6 Wh</strong> battery pack.
             </p>

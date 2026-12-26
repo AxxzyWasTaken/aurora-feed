@@ -5,7 +5,7 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:26:48 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:48:53 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
