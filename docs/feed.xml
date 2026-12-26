@@ -3,9 +3,9 @@
   <channel>
     <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
-    <description>Real-silicon Apple M4 Max (J616C) Linux power efficiency report, SMC rail telemetry, and live auto-updating RSS/Atom ledger of public Aurora Linux, Mesa, and Omarchy PRs.</description>
+    <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:48:53 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:58:41 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
