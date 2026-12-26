@@ -5,8 +5,61 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:58:41 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 19:38:15 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6832: chromium 159.0.8154.112-2: unblock Wayland NV12/P010 video overlay promotion</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6832</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6832</guid>
+      <pubDate>Sat, 26 Dec 2026 18:28:56 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6832 (OPEN)
+
+Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7633: pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7633</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7633</guid>
+      <pubDate>Sat, 26 Dec 2026 18:23:52 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7633 (OPEN)
+
+Add a census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers at most 8 audited unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains (fpwm1, fpwm2, i2c5, i2c7, d…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/wine#3: ntdll: Add ARM64 WFxT alert waits, spinner cap, per-thread alert cache, and direct sched_yield</title>
+      <link>https://github.com/aurora-silicon/wine/pull/3</link>
+      <guid isPermaLink="false">pr:aurora-silicon/wine#3</guid>
+      <pubDate>Sat, 26 Dec 2026 17:56:57 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/wine#3 (OPEN)
+
+Depends on 1 (aurora/port-steam-native-patches). What: Follow-up ARM64 Linux ntdll synchronization optimizations stacked on 1: 1. Cap concurrent NtWaitForAlertByThreadId() spinners per process to min(max(ncpus…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-mac-pkgs#240: omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</title>
+      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/240</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#240</guid>
+      <pubDate>Sat, 26 Dec 2026 17:19:19 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-mac-pkgs#240 (OPEN)
+
+Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</description>
+    </item>
+    <item>
+      <title>[CLOSED] vkpdeveloper/t3code-rune#3: fix(cloud): avoid duplicating /ws when relay wsBaseUrl already ends with /ws</title>
+      <link>https://github.com/vkpdeveloper/t3code-rune/pull/3</link>
+      <guid isPermaLink="false">pr:vkpdeveloper/t3code-rune#3</guid>
+      <pubDate>Sat, 26 Dec 2026 16:12:27 GMT</pubDate>
+      <category>closed</category>
+      <description>vkpdeveloper/t3code-rune#3 (CLOSED)
+
+When connecting to an environment over T3 Connect, the relay's endpoint.wsBaseUrl can already include a trailing /ws path (for example wss:// /ws). Client::open() in crates/cloud/src/access.rs unconditionally…</description>
+    </item>
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
       <link>https://axxzywastaken.github.io/aurora-feed/#milestone-m4-max-k304-bat-max</link>
@@ -33,17 +86,6 @@
       <description>omacom/omarchy-mac-pkgs#97 (OPEN)
 
 Generalizes omarchy-mac-focus-boost from M4-Max-only into an always-on, topology-auto-discovered four-tier application QoS and focus-boost service across Apple Silicon Macs (M1–M5), gated behind ExecCondition=…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-mac-pkgs#240: omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</title>
-      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/240</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#240</guid>
-      <pubDate>Sat, 26 Dec 2026 14:47:13 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-mac-pkgs#240 (OPEN)
-
-Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</description>
     </item>
     <item>
       <title>[OPEN] omacom/omarchy#19647: Give the built-in trackpad macOS's pointer acceleration</title>
@@ -120,26 +162,6 @@ Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) i
       <description>aurora-silicon/linux#7636 (OPEN)
 
 Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</description>
-    </item>
-    <item>
-      <title>[OPEN] vkpdeveloper/t3code-rune#3: fix(cloud): avoid duplicating /ws when relay wsBaseUrl already ends with /ws</title>
-      <link>https://github.com/vkpdeveloper/t3code-rune/pull/3</link>
-      <guid isPermaLink="false">pr:vkpdeveloper/t3code-rune#3</guid>
-      <pubDate>Sat, 26 Dec 2026 11:58:09 GMT</pubDate>
-      <category>open</category>
-      <description>vkpdeveloper/t3code-rune#3 (OPEN)
-
-When connecting to an environment over T3 Connect, the relay's endpoint.wsBaseUrl can already include a trailing /ws path (for example wss:// /ws). Client::open() in crates/cloud/src/access.rs unconditionally…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/wine#3: ntdll: Add ARM64 WFxT alert waits, spinner cap, per-thread alert cache, and direct sched_yield</title>
-      <link>https://github.com/aurora-silicon/wine/pull/3</link>
-      <guid isPermaLink="false">pr:aurora-silicon/wine#3</guid>
-      <pubDate>Sat, 26 Dec 2026 11:56:42 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/wine#3 (OPEN)
-
-Depends on 1 (aurora/port-steam-native-patches). What: Follow-up ARM64 Linux ntdll synchronization optimizations stacked on 1: 1. Cap concurrent NtWaitForAlertByThreadId() spinners per process to min(max(ncpus…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7363: drm/aurora: gate turnaround feed boost on GPU busy share and skip E-clusters</title>
@@ -303,17 +325,6 @@ Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and i
       <description>aurora-silicon/linux#7637 (OPEN)
 
 Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip synthetic 9-swap mini-LED BLM/PCC2D standing-frame re-settling on firmware-27 internal panels when a primary-plane update only touches a…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7633: pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7633</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7633</guid>
-      <pubDate>Sat, 26 Dec 2026 00:53:14 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7633 (OPEN)
-
-Add a census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers at most 8 audited unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains (fpwm1, fpwm2, i2c5, i2c7, d…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7631: arm64: dts: apple: t6041-j614c-j616c: enable SN012776 shutdown-dance</title>
@@ -834,17 +845,6 @@ Keep small/dynamic upload-heavy Gen9 (AGX_DESCRIPTOR_GENERATION_9: M3 G15, M4 G1
 Adds hypr-xwayland-initial-fullscreen.patch to hyprland (0.57.2-23 - 0.57.2-24) so XWayland applications (such as Wine/Proton/Unity games) that request fullscreen before mapping actually map fullscreen. Root C…</description>
     </item>
     <item>
-      <title>[MERGED] aurora-silicon/mesa#4067: aurora/lib: coalesce interleaved VBO loads across fallthrough ifs</title>
-      <link>https://github.com/aurora-silicon/mesa/pull/4067</link>
-      <guid isPermaLink="false">pr:aurora-silicon/mesa#4067</guid>
-      <pubDate>Wed, 23 Dec 2026 19:10:15 GMT</pubDate>
-      <category>merged</category>
-      <category>mesa</category>
-      <description>aurora-silicon/mesa#4067 (MERGED)
-
-Extend interleaved VBO load coalescing in src/aurora/lib/agx_nir_lower_vbo.c from single basic blocks to straight-line regions of sibling blocks separated only by loop-free, exit-free fallthrough if statements…</description>
-    </item>
-    <item>
       <title>[MERGED] aurora-silicon/linux#7700: mmc: sdhci-pci-gli: enable runtime PM D3hot for GL9755</title>
       <link>https://github.com/aurora-silicon/linux/pull/7700</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7700</guid>
@@ -884,16 +884,6 @@ Enable runtime PM (D3hot, 50 ms autosuspend) for the Genesys Logic GL9755 SDXC r
 - CPU/Sched/CLPC: apple-aic, psimon, EAS zero-util, apple-soc-cpufreq, T6041 CLPC (#7645, #7648)
 - BT/Wi-Fi/Sensors: hci_bcm4377, macsmc-hwmon, brcmfmac (#7651, #7652)
 - Userspace: Hyprland omarchy-pkgs#6340 (0.57.2-28, 0 ABI changes) and ane-apps#1</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/aura#481: kboot: gpu: publish T6041 v2 calibration handoff</title>
-      <link>https://github.com/aurora-silicon/aura/pull/481</link>
-      <guid isPermaLink="false">pr:aurora-silicon/aura#481</guid>
-      <pubDate>Sun, 29 Nov 2026 16:11:31 GMT</pubDate>
-      <category>merged</category>
-      <description>aurora-silicon/aura#481 (MERGED)
-
-Publish T6041 v2 GPU calibration handoff properties from kboot. Tested: Updated at f54a97a673ec atop main (99b6dd13) to keep the T6041 GPU calibration handoff out of Stage 1 (defined(CHAINLOADING) &amp;&amp; !defined(…</description>
     </item>
   </channel>
 </rss>
