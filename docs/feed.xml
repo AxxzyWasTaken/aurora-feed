@@ -5,29 +5,158 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 23:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 02:49:12 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>[OPEN] aurora-silicon/linux#8698: usb: dwc3: apple: stop unused PROBE_PENDING ports in s2idle and recover stale sleep_stopped</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8698</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8698</guid>
-      <pubDate>Sat, 26 Dec 2026 23:27:42 GMT</pubDate>
+      <title>[OPEN] aurora-silicon/linux#8718: drm/aurora: coalesce KICK hot-path locks, M5 tx locks/barriers, and timeline GC</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8718</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8718</guid>
+      <pubDate>Sun, 27 Dec 2026 02:29:08 GMT</pubDate>
       <category>linux</category>
       <category>open</category>
-      <description>aurora-silicon/linux#8698 (OPEN)
+      <description>aurora-silicon/linux#8718 (OPEN)
+
+- Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/fedora-aurora#1222: mutter: fix YCbCr COLOR_RANGE property index lookup</title>
+      <link>https://github.com/aurora-silicon/fedora-aurora/pull/1222</link>
+      <guid isPermaLink="false">pr:aurora-silicon/fedora-aurora#1222</guid>
+      <pubDate>Sun, 27 Dec 2026 02:28:56 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/fedora-aurora#1222 (OPEN)
+
+Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (mutter 50.7, Release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and Fedora 45 (mutter 51.2, Rele…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7537: drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7537</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7537</guid>
+      <pubDate>Sun, 27 Dec 2026 02:09:23 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7537 (OPEN)
+
+Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/fedora-aurora#1220: kwin: enable Apple DCP legacy YCbCr offload and underlay planes</title>
+      <link>https://github.com/aurora-silicon/fedora-aurora/pull/1220</link>
+      <guid isPermaLink="false">pr:aurora-silicon/fedora-aurora#1220</guid>
+      <pubDate>Sun, 27 Dec 2026 01:50:54 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/fedora-aurora#1220 (OPEN)
+
+Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - Patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): Adds DrmPlane::supportsLegacyYuvOfflo…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/alarm-aurora#1073: kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</title>
+      <link>https://github.com/aurora-silicon/alarm-aurora/pull/1073</link>
+      <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1073</guid>
+      <pubDate>Sun, 27 Dec 2026 01:50:54 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/alarm-aurora#1073 (OPEN)
+
+Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the "apple" DRM drive…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#8721: thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8721</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8721</guid>
+      <pubDate>Sun, 27 Dec 2026 01:21:32 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#8721 (OPEN)
+
+Fixes six memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 routers and ThunderboltIP peers: - Upstream port bounds (drivers/thunderbolt/switch.c): Validate upstream_p…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#8719: drm/aurora: skip Vm::inner lock in Footprint::fill_in_vm when unaliased</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8719</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8719</guid>
+      <pubDate>Sun, 27 Dec 2026 01:21:25 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#8719 (OPEN)
+
+- Track per-BO live mapping counts, aliased BO count, and single_page mapping count inside Mappings (using pre-reserved RBTreeNodeReservation nodes alongside MapNode, keeping VmMapping at 32 bytes), and mirror…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7362: drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7362</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7362</guid>
+      <pubDate>Sun, 27 Dec 2026 01:08:15 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7362 (OPEN)
+
+- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#8716: thunderbolt: allow single-lane CLx on dual-lane ports and avoid ACIO PM notifier AB-BA deadlocks</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8716</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8716</guid>
+      <pubDate>Sun, 27 Dec 2026 01:05:35 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#8716 (MERGED)
+
+- thunderbolt: clx: inspect the partner lane adapter's LANE_ADP_CS_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing CL0s/CL1/CL2 on single-lane links on dual-lane US…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6832: chromium 159.0.8154.112-2: unblock Wayland NV12/P010 video overlay promotion</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6832</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6832</guid>
+      <pubDate>Sun, 27 Dec 2026 00:57:49 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6832 (OPEN)
+
+Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#8698: usb: dwc3: apple: stop unused PROBE_PENDING ports in s2idle and recover stale sleep_stopped</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8698</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8698</guid>
+      <pubDate>Sun, 27 Dec 2026 00:29:34 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#8698 (MERGED)
 
 1. Include DWC3_APPLE_PROBE_PENDING alongside DWC3_APPLE_NO_CABLE in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used Type-C ports run dwc3…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#8716: thunderbolt: allow single-lane CLx on dual-lane ports and avoid ACIO PM notifier AB-BA deadlocks</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8716</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8716</guid>
-      <pubDate>Sat, 26 Dec 2026 23:23:55 GMT</pubDate>
+      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
+      <pubDate>Sun, 27 Dec 2026 00:21:07 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6339 (OPEN)
+
+Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-mac-pkgs#240: omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</title>
+      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/240</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#240</guid>
+      <pubDate>Sun, 27 Dec 2026 00:07:24 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-mac-pkgs#240 (OPEN)
+
+Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#8715: drm/aurora: use word-aligned stores in template patchers and outline fallback</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8715</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8715</guid>
+      <pubDate>Sat, 26 Dec 2026 23:51:32 GMT</pubDate>
       <category>linux</category>
       <category>open</category>
-      <description>aurora-silicon/linux#8716 (OPEN)
+      <description>aurora-silicon/linux#8715 (OPEN)
 
-- thunderbolt: clx: inspect the partner lane adapter's LANE_ADP_CS_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing CL0s/CL1/CL2 on single-lane links on dual-lane US…</description>
+Route template.rs's put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#8703: drm/aurora: fix StampSlot fence seqno ordering and HAL200 mesh_ticket deadlock</title>
@@ -52,17 +181,6 @@
 - Gate shmem::Object::ALLOC_OPS.dumb_create behind an explicit opt-in DriverObject::HAS_DUMB_BUFFERS (default false) so render-only drivers implementing core_object_args() (drm/aurora, drm/asahi) no longer exp…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#8715: drm/aurora: use word-aligned stores in template patchers and outline fallback</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8715</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8715</guid>
-      <pubDate>Sat, 26 Dec 2026 23:20:53 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#8715 (OPEN)
-
-Route template.rs's put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#8689: phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eUSB2 PHYs</title>
       <link>https://github.com/aurora-silicon/linux/pull/8689</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#8689</guid>
@@ -72,16 +190,6 @@ Route template.rs's put32() and put64() helpers through abi::put_u32() and abi::
       <description>aurora-silicon/linux#8689 (OPEN)
 
 1. Preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). Previously it overwrote tphy- sleep_ret with -EBUSY, causi…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/alarm-aurora#1073: kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</title>
-      <link>https://github.com/aurora-silicon/alarm-aurora/pull/1073</link>
-      <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1073</guid>
-      <pubDate>Sat, 26 Dec 2026 22:27:55 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/alarm-aurora#1073 (OPEN)
-
-Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the "apple" DRM drive…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora4)</title>
@@ -188,26 +296,6 @@ Packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora
 Summary Improves timeline scrolling and streaming latency on long threads, and fixes two UTF-8 char-boundary panics in t3-markdown inline-code path parsing: 1. Skip O(N) row fingerprint scan on text-only strea…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/fedora-aurora#1222: mutter: fix YCbCr COLOR_RANGE property index lookup</title>
-      <link>https://github.com/aurora-silicon/fedora-aurora/pull/1222</link>
-      <guid isPermaLink="false">pr:aurora-silicon/fedora-aurora#1222</guid>
-      <pubDate>Sat, 26 Dec 2026 20:51:47 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/fedora-aurora#1222 (OPEN)
-
-Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (mutter 50.7, Release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and Fedora 45 (mutter 51.2, Rele…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/fedora-aurora#1220: kwin: enable Apple DCP legacy YCbCr offload and underlay planes</title>
-      <link>https://github.com/aurora-silicon/fedora-aurora/pull/1220</link>
-      <guid isPermaLink="false">pr:aurora-silicon/fedora-aurora#1220</guid>
-      <pubDate>Sat, 26 Dec 2026 20:51:42 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/fedora-aurora#1220 (OPEN)
-
-Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - Patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): Adds DrmPlane::supportsLegacyYuvOfflo…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/alarm-aurora#1074: firefox: enable Wayland native video layers on Apple Silicon (Mesa/AGX)</title>
       <link>https://github.com/aurora-silicon/alarm-aurora/pull/1074</link>
       <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1074</guid>
@@ -217,28 +305,6 @@ Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 
       <description>aurora-silicon/alarm-aurora#1074 (OPEN)
 
 Packages wayland-native-video-layers-sdr-scanout.patch for firefox 162.0.2 (pkgrel 1.4 - 1.5) and updates scripts/import-alarm-firefox.py (SUBREL = 5, OURS) and tests/test_firefox.py: - Enables FEATURE_WAYLAND…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6832: chromium 159.0.8154.112-2: unblock Wayland NV12/P010 video overlay promotion</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6832</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6832</guid>
-      <pubDate>Sat, 26 Dec 2026 20:47:37 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6832 (OPEN)
-
-Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
-      <pubDate>Sat, 26 Dec 2026 19:42:51 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6339 (OPEN)
-
-Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
     </item>
     <item>
       <title>[CLOSED] omacom/omarchy-pkgs#6196: hyprland 0.57.2-24: preserve initial _NET_WM_STATE_FULLSCREEN on XWayland windows</title>
@@ -304,17 +370,6 @@ Depends on 1 (aurora/port-steam-native-patches). What: Follow-up ARM64 Linux ntd
       <description>aurora-silicon/linux#7633 (OPEN)
 
 Add a census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers at most 8 audited unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains (fpwm1, fpwm2, i2c5, i2c7, d…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-mac-pkgs#240: omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</title>
-      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/240</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#240</guid>
-      <pubDate>Sat, 26 Dec 2026 17:19:19 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-mac-pkgs#240 (OPEN)
-
-Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</description>
     </item>
     <item>
       <title>[CLOSED] vkpdeveloper/t3code-rune#3: fix(cloud): avoid duplicating /ws when relay wsBaseUrl already ends with /ws</title>
@@ -615,17 +670,6 @@ Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27_blm
 Require two consecutive busy samples (nominally 8 ms) before apple_clpc_cluster_step() lifts DCS/fabric floors for a cluster not covered by @e_cluster_max_capacity in the third frequency quartile (q == 2, 50–7…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7537: drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7537</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7537</guid>
-      <pubDate>Sat, 26 Dec 2026 00:52:52 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7537 (OPEN)
-
-Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#7536: drm/apple: re-upload v27 PRC calibration inside iomfb_s2r_power()</title>
       <link>https://github.com/aurora-silicon/linux/pull/7536</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7536</guid>
@@ -679,17 +723,6 @@ Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while 
       <description>aurora-silicon/linux#7409 (OPEN)
 
 Enable .v27_idle_cache = true on apple_dcp_hw_t6041, matching the T6050 mini-LED panel and T8122/T8132 firmware-27 profiles. On firmware 27.2 T6040/T6041 internal panels (after the property-114 PRC clearing fi…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7362: drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7362</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7362</guid>
-      <pubDate>Sat, 26 Dec 2026 00:52:03 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7362 (OPEN)
-
-- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#6841: drm/aurora: run two render pairs per queue on the 32-core M4 Max</title>
@@ -814,17 +847,6 @@ Fixes two reuse bugs on pooled SKSM compute and render graphs in drivers/gpu/drm
       <description>aurora-silicon/linux#8253 (MERGED)
 
 Fix two timer-scheduling bugs in drivers/gpu/drm/aurora/{power.rs,fw.rs} affecting CLPC GPU busy-share tracking on both Classic (M3/M4) and SKSM (M4 Max/M5): 1. 1 ms (1000 Hz) wakeup storm during [50 ms, 200 m…</description>
-    </item>
-    <item>
-      <title>[CLOSED] omacom/omarchy-mac-pkgs#276: omarchy-mac: set GST_VA_ALL_DRIVERS=1 for GStreamer VA-API on Apple Silicon</title>
-      <link>https://github.com/omacom/omarchy-mac-pkgs/pull/276</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-mac-pkgs#276</guid>
-      <pubDate>Fri, 25 Dec 2026 04:01:27 GMT</pubDate>
-      <category>closed</category>
-      <category>omarchy</category>
-      <description>omacom/omarchy-mac-pkgs#276 (CLOSED)
-
-Summary Ship /usr/lib/environment.d/90-omarchy-mac-vaapi.conf setting GST_VA_ALL_DRIVERS=1 on Apple Silicon so GStreamer's VA plugin (gst-plugin-va) registers libva-v4l2_request-avd (v4l2_request) automaticall…</description>
     </item>
     <item>
       <title>M4 Max (J616C) Power Efficiency Milestone</title>

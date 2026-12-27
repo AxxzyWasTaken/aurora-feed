@@ -1019,8 +1019,8 @@
       <h2 id="h-ledger">Changelog</h2>
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
-        everyone; the other titles are written for developers. So far: 4 milestones, 13 merged
-        changes and 53 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
+        everyone; the other titles are written for developers. So far: 4 milestones, 15 merged
+        changes and 54 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
       <div class="ledger-tools" aria-label="Filter the changelog">
@@ -1037,20 +1037,104 @@
       </div>
 
       <div class="ledger" id="feed">
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8698" data-tags="linux open" data-search="aurora-silicon/linux#8698 usb: dwc3: apple: stop unused probe_pending ports in s2idle and recover stale sleep_stopped  1. include dwc3_apple_probe_pending alongside dwc3_apple_no_cable in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used type-c ports run dwc3…   linux open">
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8718" data-tags="linux open" data-search="aurora-silicon/linux#8718 drm/aurora: coalesce kick hot-path locks, m5 tx locks/barriers, and timeline gc  - coalesce steady-state queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8698</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8698" target="_blank" rel="noopener noreferrer">usb: dwc3: apple: stop unused PROBE_PENDING ports in s2idle and recover stale sleep_stopped</a>
+            <span class="ledger-repo">aurora-silicon/linux#8718</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8718" target="_blank" rel="noopener noreferrer">drm/aurora: coalesce KICK hot-path locks, M5 tx locks/barriers, and timeline GC</a>
           </div>
-          <p class="ledger-summary">1. Include DWC3_APPLE_PROBE_PENDING alongside DWC3_APPLE_NO_CABLE in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used Type-C ports run dwc3…</p>
+          <p class="ledger-summary">- Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-26T23:27:42Z" title="2026-12-26 23:27 UTC">2026-12-26</time>
+        <time class="ledger-date" datetime="2026-12-27T02:29:08Z" title="2026-12-27 02:29 UTC">2026-12-27</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8716" data-tags="linux open" data-search="aurora-silicon/linux#8716 thunderbolt: allow single-lane clx on dual-lane ports and avoid acio pm notifier ab-ba deadlocks  - thunderbolt: clx: inspect the partner lane adapter&#x27;s lane_adp_cs_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing cl0s/cl1/cl2 on single-lane links on dual-lane us…   linux open">
+      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1222" data-tags="open" data-search="aurora-silicon/fedora-aurora#1222 mutter: fix ycbcr color_range property index lookup  packages the kms plane ycbcr color_range property index fix for both fedora 44 (mutter 50.7, release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and fedora 45 (mutter 51.2, rele…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/fedora-aurora#1222</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1222" target="_blank" rel="noopener noreferrer">mutter: fix YCbCr COLOR_RANGE property index lookup</a>
+          </div>
+          <p class="ledger-summary">Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (mutter 50.7, Release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and Fedora 45 (mutter 51.2, Rele…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T02:28:56Z" title="2026-12-27 02:28 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7537" data-tags="linux open" data-search="aurora-silicon/linux#7537 drm/aurora: lower asymmetric p-core uclamp_min floor to max_non_top + 1  lower top_cpu_util_min() on asymmetric topologies (0 384 on t6040/t6041 where live e-core capacity is 383). both cfs util_fits_cpu() and rt rt_task_fits_capacity() compare uclamp_min directly against cpu capac…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7537</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a>
+          </div>
+          <p class="ledger-summary">Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T02:09:23Z" title="2026-12-27 02:09 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1220" data-tags="open" data-search="aurora-silicon/fedora-aurora#1220 kwin: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin 6.8.4 (release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): adds drmplane::supportslegacyyuvofflo…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/fedora-aurora#1220</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1220" target="_blank" rel="noopener noreferrer">kwin: enable Apple DCP legacy YCbCr offload and underlay planes</a>
+          </div>
+          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - Patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): Adds DrmPlane::supportsLegacyYuvOfflo…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T01:50:54Z" title="2026-12-27 01:50 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-alarm-aurora-1073" data-tags="open" data-search="aurora-silicon/alarm-aurora#1073 kwin-aurora: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: adds drmplane::supportslegacyyuvoffload() scoped to the &quot;apple&quot; drm drive…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/alarm-aurora#1073</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/alarm-aurora/pull/1073" target="_blank" rel="noopener noreferrer">kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</a>
+          </div>
+          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the &quot;apple&quot; DRM drive…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T01:50:54Z" title="2026-12-27 01:50 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8721" data-tags="linux open" data-search="aurora-silicon/linux#8721 thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers  fixes six memory-safety and denial-of-service bugs reachable from untrusted external thunderbolt/usb4 routers and thunderboltip peers: - upstream port bounds (drivers/thunderbolt/switch.c): validate upstream_p…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8721</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8721" target="_blank" rel="noopener noreferrer">thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers</a>
+          </div>
+          <p class="ledger-summary">Fixes six memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 routers and ThunderboltIP peers: - Upstream port bounds (drivers/thunderbolt/switch.c): Validate upstream_p…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T01:21:32Z" title="2026-12-27 01:21 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8719" data-tags="linux open" data-search="aurora-silicon/linux#8719 drm/aurora: skip vm::inner lock in footprint::fill_in_vm when unaliased  - track per-bo live mapping counts, aliased bo count, and single_page mapping count inside mappings (using pre-reserved rbtreenodereservation nodes alongside mapnode, keeping vmmapping at 32 bytes), and mirror…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8719</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8719" target="_blank" rel="noopener noreferrer">drm/aurora: skip Vm::inner lock in Footprint::fill_in_vm when unaliased</a>
+          </div>
+          <p class="ledger-summary">- Track per-BO live mapping counts, aliased BO count, and single_page mapping count inside Mappings (using pre-reserved RBTreeNodeReservation nodes alongside MapNode, keeping VmMapping at 32 bytes), and mirror…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T01:21:25Z" title="2026-12-27 01:21 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7362" data-tags="linux open" data-search="aurora-silicon/linux#7362 drm/aurora: clear clpc gpu effort 2 ms after drain on light paced workloads  - decouple clpc gpu effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - previously, aurora_clpc_idle_ms = 50 pinned gpu e…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7362</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</a>
+          </div>
+          <p class="ledger-summary">- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T01:08:15Z" title="2026-12-27 01:08 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8716" data-tags="linux merged" data-search="aurora-silicon/linux#8716 thunderbolt: allow single-lane clx on dual-lane ports and avoid acio pm notifier ab-ba deadlocks  - thunderbolt: clx: inspect the partner lane adapter&#x27;s lane_adp_cs_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing cl0s/cl1/cl2 on single-lane links on dual-lane us…   linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
             <span class="ledger-repo">aurora-silicon/linux#8716</span>
@@ -1059,7 +1143,67 @@
           <p class="ledger-summary">- thunderbolt: clx: inspect the partner lane adapter&#x27;s LANE_ADP_CS_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing CL0s/CL1/CL2 on single-lane links on dual-lane US…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-26T23:23:55Z" title="2026-12-26 23:23 UTC">2026-12-26</time>
+        <time class="ledger-date" datetime="2026-12-27T01:05:35Z" title="2026-12-27 01:05 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6832" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6832 chromium 159.0.8154.112-2: unblock wayland nv12/p010 video overlay promotion  adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using va-api nv12/p010 scanout buffers can actually be promoted to wayland overlay/underlay subsurfaces when waylandoverlaydele…   omarchy open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">omacom/omarchy-pkgs#6832</span>
+            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6832" target="_blank" rel="noopener noreferrer">chromium 159.0.8154.112-2: unblock Wayland NV12/P010 video overlay promotion</a>
+          </div>
+          <p class="ledger-summary">Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T00:57:49Z" title="2026-12-27 00:57 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8698" data-tags="linux merged" data-search="aurora-silicon/linux#8698 usb: dwc3: apple: stop unused probe_pending ports in s2idle and recover stale sleep_stopped  1. include dwc3_apple_probe_pending alongside dwc3_apple_no_cable in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used type-c ports run dwc3…   linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8698</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8698" target="_blank" rel="noopener noreferrer">usb: dwc3: apple: stop unused PROBE_PENDING ports in s2idle and recover stale sleep_stopped</a>
+          </div>
+          <p class="ledger-summary">1. Include DWC3_APPLE_PROBE_PENDING alongside DWC3_APPLE_NO_CABLE in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used Type-C ports run dwc3…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T00:29:34Z" title="2026-12-27 00:29 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6339" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6339 aquamarine 0.16.0-2.5: scaled yuv scanout, overlay/underlay planes, modifier validation, and kms primary scaling  rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: hardware-scaled yuv (nv12/p010) pri…   omarchy open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">omacom/omarchy-pkgs#6339</span>
+            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6339" target="_blank" rel="noopener noreferrer">aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</a>
+          </div>
+          <p class="ledger-summary">Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T00:21:07Z" title="2026-12-27 00:21 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-omacom-omarchy-mac-pkgs-240" data-tags="omarchy open" data-search="omacom/omarchy-mac-pkgs#240 omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback  summary switches the apple silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…   omarchy open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">omacom/omarchy-mac-pkgs#240</span>
+            <a class="ledger-title" href="https://github.com/omacom/omarchy-mac-pkgs/pull/240" target="_blank" rel="noopener noreferrer">omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</a>
+          </div>
+          <p class="ledger-summary">Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T00:07:24Z" title="2026-12-27 00:07 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8715" data-tags="linux open" data-search="aurora-silicon/linux#8715 drm/aurora: use word-aligned stores in template patchers and outline fallback  route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so sksm render, classic compute, and classic render template patchers…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8715</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8715" target="_blank" rel="noopener noreferrer">drm/aurora: use word-aligned stores in template patchers and outline fallback</a>
+          </div>
+          <p class="ledger-summary">Route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-26T23:51:32Z" title="2026-12-26 23:51 UTC">2026-12-26</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8703" data-tags="linux open" data-search="aurora-silicon/linux#8703 drm/aurora: fix stampslot fence seqno ordering and hal200 mesh_ticket deadlock  - fix fencecontexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add fencecontexts::context_id(). - defer fencecontexts::new_fence_in() from stampslot::prepare_in() into stampslot::push…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1085,18 +1229,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-26T23:21:19Z" title="2026-12-26 23:21 UTC">2026-12-26</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8715" data-tags="linux open" data-search="aurora-silicon/linux#8715 drm/aurora: use word-aligned stores in template patchers and outline fallback  route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so sksm render, classic compute, and classic render template patchers…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8715</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8715" target="_blank" rel="noopener noreferrer">drm/aurora: use word-aligned stores in template patchers and outline fallback</a>
-          </div>
-          <p class="ledger-summary">Route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T23:20:53Z" title="2026-12-26 23:20 UTC">2026-12-26</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8689" data-tags="linux open" data-search="aurora-silicon/linux#8689 phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eusb2 phys  1. preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). previously it overwrote tphy- sleep_ret with -ebusy, causi…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1108,18 +1240,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-26T22:59:27Z" title="2026-12-26 22:59 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-alarm-aurora-1073" data-tags="open" data-search="aurora-silicon/alarm-aurora#1073 kwin-aurora: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: adds drmplane::supportslegacyyuvoffload() scoped to the &quot;apple&quot; drm drive…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/alarm-aurora#1073</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/alarm-aurora/pull/1073" target="_blank" rel="noopener noreferrer">kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</a>
-          </div>
-          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the &quot;apple&quot; DRM drive…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T22:27:55Z" title="2026-12-26 22:27 UTC">2026-12-26</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora4)  add 0013-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora4. in meta_kms_plane_update_set_color_range(), pro…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1241,30 +1361,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-26T20:58:02Z" title="2026-12-26 20:58 UTC">2026-12-26</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1222" data-tags="open" data-search="aurora-silicon/fedora-aurora#1222 mutter: fix ycbcr color_range property index lookup  packages the kms plane ycbcr color_range property index fix for both fedora 44 (mutter 50.7, release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and fedora 45 (mutter 51.2, rele…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/fedora-aurora#1222</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1222" target="_blank" rel="noopener noreferrer">mutter: fix YCbCr COLOR_RANGE property index lookup</a>
-          </div>
-          <p class="ledger-summary">Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (mutter 50.7, Release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and Fedora 45 (mutter 51.2, Rele…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T20:51:47Z" title="2026-12-26 20:51 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1220" data-tags="open" data-search="aurora-silicon/fedora-aurora#1220 kwin: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin 6.8.4 (release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): adds drmplane::supportslegacyyuvofflo…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/fedora-aurora#1220</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1220" target="_blank" rel="noopener noreferrer">kwin: enable Apple DCP legacy YCbCr offload and underlay planes</a>
-          </div>
-          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - Patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): Adds DrmPlane::supportsLegacyYuvOfflo…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T20:51:42Z" title="2026-12-26 20:51 UTC">2026-12-26</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-alarm-aurora-1074" data-tags="mesa open" data-search="aurora-silicon/alarm-aurora#1074 firefox: enable wayland native video layers on apple silicon (mesa/agx)  packages wayland-native-video-layers-sdr-scanout.patch for firefox 162.0.2 (pkgrel 1.4 - 1.5) and updates scripts/import-alarm-firefox.py (subrel = 5, ours) and tests/test_firefox.py: - enables feature_wayland…   mesa open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1276,30 +1372,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-26T20:47:44Z" title="2026-12-26 20:47 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6832" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6832 chromium 159.0.8154.112-2: unblock wayland nv12/p010 video overlay promotion  adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using va-api nv12/p010 scanout buffers can actually be promoted to wayland overlay/underlay subsurfaces when waylandoverlaydele…   omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-pkgs#6832</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6832" target="_blank" rel="noopener noreferrer">chromium 159.0.8154.112-2: unblock Wayland NV12/P010 video overlay promotion</a>
-          </div>
-          <p class="ledger-summary">Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T20:47:37Z" title="2026-12-26 20:47 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6339" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6339 aquamarine 0.16.0-2.5: scaled yuv scanout, overlay/underlay planes, modifier validation, and kms primary scaling  rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: hardware-scaled yuv (nv12/p010) pri…   omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-pkgs#6339</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6339" target="_blank" rel="noopener noreferrer">aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</a>
-          </div>
-          <p class="ledger-summary">Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T19:42:51Z" title="2026-12-26 19:42 UTC">2026-12-26</time>
       </article>
       <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6196" data-tags="closed omarchy" data-search="omacom/omarchy-pkgs#6196 hyprland 0.57.2-24: preserve initial _net_wm_state_fullscreen on xwayland windows  adds hypr-xwayland-initial-fullscreen.patch to hyprland (0.57.2-23 - 0.57.2-24) so xwayland applications (such as wine/proton/unity games) that request fullscreen before mapping actually map fullscreen. root c…   closed omarchy">
         <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
@@ -1372,18 +1444,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-26T18:23:52Z" title="2026-12-26 18:23 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-mac-pkgs-240" data-tags="omarchy open" data-search="omacom/omarchy-mac-pkgs#240 omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback  summary switches the apple silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…   omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-mac-pkgs#240</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-mac-pkgs/pull/240" target="_blank" rel="noopener noreferrer">omarchy-mac: switch mpv default to zero-copy dmabuf-wayland with auto-dso fallback</a>
-          </div>
-          <p class="ledger-summary">Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-copy) to vo=dmabuf-wayland,gpu (hwdec=vaapi, hwdec-codecs=h264,hevc,vp9,av1) paired with /usr/share/omarchy-mac/mpv/auto-dso.lua for…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T17:19:19Z" title="2026-12-26 17:19 UTC">2026-12-26</time>
       </article>
       <article class="ledger-row" id="pr-vkpdeveloper-t3code-rune-3" data-tags="closed" data-search="vkpdeveloper/t3code-rune#3 fix(cloud): avoid duplicating /ws when relay wsbaseurl already ends with /ws  when connecting to an environment over t3 connect, the relay&#x27;s endpoint.wsbaseurl can already include a trailing /ws path (for example wss:// /ws). client::open() in crates/cloud/src/access.rs unconditionally…   closed">
         <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
@@ -1709,18 +1769,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-26T00:52:54Z" title="2026-12-26 00:52 UTC">2026-12-26</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7537" data-tags="linux open" data-search="aurora-silicon/linux#7537 drm/aurora: lower asymmetric p-core uclamp_min floor to max_non_top + 1  lower top_cpu_util_min() on asymmetric topologies (0 384 on t6040/t6041 where live e-core capacity is 383). both cfs util_fits_cpu() and rt rt_task_fits_capacity() compare uclamp_min directly against cpu capac…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7537</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a>
-          </div>
-          <p class="ledger-summary">Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T00:52:52Z" title="2026-12-26 00:52 UTC">2026-12-26</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7536" data-tags="linux open" data-search="aurora-silicon/linux#7536 drm/apple: re-upload v27 prc calibration inside iomfb_s2r_power()  move the pre-power-on dcp_v27_upload_prc_cal_locked(dcp, true) call into iomfb_s2r_power() for firmware 27 so dpms off- on and s2r/s2idle warm restarts reliably re-upload parsed adcl/prc calibration luts befor…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1780,18 +1828,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-26T00:52:23Z" title="2026-12-26 00:52 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7362" data-tags="linux open" data-search="aurora-silicon/linux#7362 drm/aurora: clear clpc gpu effort 2 ms after drain on light paced workloads  - decouple clpc gpu effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - previously, aurora_clpc_idle_ms = 50 pinned gpu e…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7362</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7362" target="_blank" rel="noopener noreferrer">drm/aurora: clear CLPC GPU effort 2 ms after drain on light paced workloads</a>
-          </div>
-          <p class="ledger-summary">- Decouple CLPC GPU effort hold (0x10000) from the 50 ms ctx- active window in drivers/gpu/drm/aurora/shim.c, chip.rs, fw.rs, queue.rs, shim.rs, and sleep.h. - Previously, AURORA_CLPC_IDLE_MS = 50 pinned GPU e…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T00:52:03Z" title="2026-12-26 00:52 UTC">2026-12-26</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-6841" data-tags="linux open" data-search="aurora-silicon/linux#6841 drm/aurora: run two render pairs per queue on the 32-core m4 max  depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. review only the top seven. problem. on the 32-core m4 max (t6041, 26b123 firmware), drm/asahi gives each render queue two…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1925,18 +1961,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-25T06:37:31Z" title="2026-12-25 06:37 UTC">2026-12-25</time>
       </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-mac-pkgs-276" data-tags="closed omarchy" data-search="omacom/omarchy-mac-pkgs#276 omarchy-mac: set gst_va_all_drivers=1 for gstreamer va-api on apple silicon  summary ship /usr/lib/environment.d/90-omarchy-mac-vaapi.conf setting gst_va_all_drivers=1 on apple silicon so gstreamer&#x27;s va plugin (gst-plugin-va) registers libva-v4l2_request-avd (v4l2_request) automaticall…   closed omarchy">
-        <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-mac-pkgs#276</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-mac-pkgs/pull/276" target="_blank" rel="noopener noreferrer">omarchy-mac: set GST_VA_ALL_DRIVERS=1 for GStreamer VA-API on Apple Silicon</a>
-          </div>
-          <p class="ledger-summary">Summary Ship /usr/lib/environment.d/90-omarchy-mac-vaapi.conf setting GST_VA_ALL_DRIVERS=1 on Apple Silicon so GStreamer&#x27;s VA plugin (gst-plugin-va) registers libva-v4l2_request-avd (v4l2_request) automaticall…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T04:01:27Z" title="2026-12-25 04:01 UTC">2026-12-25</time>
-      </article>
       <article class="ledger-row is-milestone" id="milestone-m4-max-power-efficiency" data-tags="linux milestone power" data-search="aurora-silicon/linux m4 max (j616c) power efficiency milestone first full battery report real-silicon m4 max (j616c) battery measurements at bl=30/1000, balanced profile, 99.6 wh battery, with 0% fps loss (glmark2 4962). the first complete set of before and after measurements: 27% to 64% less power, with no loss of speed. static idle: 3.49 w -&gt; 2.54-2.57 w (~39h runtime, -47% vs macos) windowed mpv 1080p60 hw underlay: 8.83 w -&gt; 3.21 w (~31h, 0.9 gpu irq/s) browser 1080p60 playback: 8.50 w -&gt; 3.81-3.97 w (~25.5h) 120fps continuous scroll: 15.50 w -&gt; 6.20 w (min 6.07 w, -60%, 9 -&gt; 1 hyprland passes/frame, host_gpu 30 permille) linux milestone power">
         <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
         <div class="ledger-main">
@@ -1965,12 +1989,12 @@
       <div class="ledger-empty hidden" id="ledger-empty">Nothing matches. Try another word or pick All.</div>
       <div class="ledger-foot">
         <button class="more-btn hidden" id="ledger-more" type="button">Show all</button>
-        <span class="count-note" id="visible-count" role="status">Showing 77 of 77</span>
+        <span class="count-note" id="visible-count" role="status">Showing 79 of 79</span>
       </div>
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2026-12-26 23:30 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2026-12-27 02:49 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>
