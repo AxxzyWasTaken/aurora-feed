@@ -1019,7 +1019,7 @@
       <h2 id="h-ledger">Changelog</h2>
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
-        everyone; the other titles are written for developers. So far: 4 milestones, 14 merged
+        everyone; the other titles are written for developers. So far: 4 milestones, 13 merged
         changes and 56 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
@@ -1047,7 +1047,31 @@
           <p class="ledger-summary">Skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-HAL300 GPUs (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-27T16:52:05Z" title="2026-12-27 16:52 UTC">2026-12-27</time>
+        <time class="ledger-date" datetime="2026-12-27T18:39:55Z" title="2026-12-27 18:39 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8747</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
+          </div>
+          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T18:24:13Z" title="2026-12-27 18:24 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8721" data-tags="linux open" data-search="aurora-silicon/linux#8721 thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers  fixes six memory-safety and denial-of-service bugs reachable from untrusted external thunderbolt/usb4 routers and thunderboltip peers: - upstream port bounds (drivers/thunderbolt/switch.c): validate upstream_p…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8721</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8721" target="_blank" rel="noopener noreferrer">thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers</a>
+          </div>
+          <p class="ledger-summary">Fixes six memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 routers and ThunderboltIP peers: - Upstream port bounds (drivers/thunderbolt/switch.c): Validate upstream_p…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T18:24:07Z" title="2026-12-27 18:24 UTC">2026-12-27</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8719" data-tags="linux open" data-search="aurora-silicon/linux#8719 drm/aurora: skip vm::inner lock in footprint::fill_in_vm when unaliased  - track per-bo live mapping counts, aliased bo count, and single_page mapping count inside mappings (using pre-reserved rbtreenodereservation nodes alongside mapnode, keeping vmmapping at 32 bytes), and mirror…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1059,7 +1083,67 @@
           <p class="ledger-summary">- Track per-BO live mapping counts, aliased BO count, and single_page mapping count inside Mappings (using pre-reserved RBTreeNodeReservation nodes alongside MapNode, keeping VmMapping at 32 bytes), and mirror…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-27T16:51:58Z" title="2026-12-27 16:51 UTC">2026-12-27</time>
+        <time class="ledger-date" datetime="2026-12-27T18:24:02Z" title="2026-12-27 18:24 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8715" data-tags="linux open" data-search="aurora-silicon/linux#8715 drm/aurora: use word-aligned stores in template patchers and outline fallback  route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so sksm render, classic compute, and classic render template patchers…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8715</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8715" target="_blank" rel="noopener noreferrer">drm/aurora: use word-aligned stores in template patchers and outline fallback</a>
+          </div>
+          <p class="ledger-summary">Route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T18:23:56Z" title="2026-12-27 18:23 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8703" data-tags="linux open" data-search="aurora-silicon/linux#8703 drm/aurora: fix stampslot fence seqno ordering and hal200 mesh_ticket deadlock  - fix fencecontexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add fencecontexts::context_id(). - defer fencecontexts::new_fence_in() from stampslot::prepare_in() into stampslot::push…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8703</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8703" target="_blank" rel="noopener noreferrer">drm/aurora: fix StampSlot fence seqno ordering and HAL200 mesh_ticket deadlock</a>
+          </div>
+          <p class="ledger-summary">- Fix FenceContexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add FenceContexts::context_id(). - Defer FenceContexts::new_fence_in() from StampSlot::prepare_in() into StampSlot::push…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T17:55:15Z" title="2026-12-27 17:55 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7537" data-tags="linux open" data-search="aurora-silicon/linux#7537 drm/aurora: lower asymmetric p-core uclamp_min floor to max_non_top + 1  lower top_cpu_util_min() on asymmetric topologies (0 384 on t6040/t6041 where live e-core capacity is 383). both cfs util_fits_cpu() and rt rt_task_fits_capacity() compare uclamp_min directly against cpu capac…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7537</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a>
+          </div>
+          <p class="ledger-summary">Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T17:52:26Z" title="2026-12-27 17:52 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7177" data-tags="linux open" data-search="aurora-silicon/linux#7177 drm/aurora: handle sksm render channelerror events in hardirq  handle sksm render channelerror (event_tag_fault, firmware event 7) events in sksm_event7_hardirq() on sksm 27.2 / chip_f_sksm_v26b123 gpus (t6040, t6041, and m5): - previously, sksm_event7_hardirq() only matc…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7177</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7177" target="_blank" rel="noopener noreferrer">drm/aurora: handle SKSM render ChannelError events in hardirq</a>
+          </div>
+          <p class="ledger-summary">Handle SKSM render ChannelError (EVENT_TAG_FAULT, firmware event 7) events in sksm_event7_hardirq() on SKSM 27.2 / CHIP_F_SKSM_V26B123 GPUs (T6040, T6041, and M5): - Previously, sksm_event7_hardirq() only matc…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T17:52:08Z" title="2026-12-27 17:52 UTC">2026-12-27</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8689" data-tags="linux open" data-search="aurora-silicon/linux#8689 phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eusb2 phys  1. preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). previously it overwrote tphy- sleep_ret with -ebusy, causi…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8689</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8689" target="_blank" rel="noopener noreferrer">phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eUSB2 PHYs</a>
+          </div>
+          <p class="ledger-summary">1. Preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). Previously it overwrote tphy- sleep_ret with -EBUSY, causi…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-27T17:23:14Z" title="2026-12-27 17:23 UTC">2026-12-27</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8702" data-tags="linux open" data-search="aurora-silicon/linux#8702 drm/aurora: gate shmem dumb_create and validate user gpu va bounds  - gate shmem::object::alloc_ops.dumb_create behind an explicit opt-in driverobject::has_dumb_buffers (default false) so render-only drivers implementing core_object_args() (drm/aurora, drm/asahi) no longer exp…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1073,18 +1157,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-27T16:51:50Z" title="2026-12-27 16:51 UTC">2026-12-27</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8689" data-tags="linux open" data-search="aurora-silicon/linux#8689 phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eusb2 phys  1. preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). previously it overwrote tphy- sleep_ret with -ebusy, causi…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8689</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8689" target="_blank" rel="noopener noreferrer">phy: apple: t6040-usb2: preserve sleep_ret on refused sleep and power off unused eUSB2 PHYs</a>
-          </div>
-          <p class="ledger-summary">1. Preserve tphy- sleep_ret when apple_t6040_atcphy_sleep_enter() refuses a sleep because port state changed after apple_t6040_atcphy_sleep_prepare(). Previously it overwrote tphy- sleep_ret with -EBUSY, causi…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T15:59:57Z" title="2026-12-27 15:59 UTC">2026-12-27</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-6841" data-tags="linux open" data-search="aurora-silicon/linux#6841 drm/aurora: run two render pairs per queue on the 32-core m4 max  depends on 6797 (which carries 6781 and 6796): this branch is 6797 plus seven commits. review only the top seven. problem. on the 32-core m4 max (t6041, 26b123 firmware), drm/asahi gives each render queue two…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1096,42 +1168,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-27T15:53:58Z" title="2026-12-27 15:53 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8721" data-tags="linux open" data-search="aurora-silicon/linux#8721 thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers  fixes six memory-safety and denial-of-service bugs reachable from untrusted external thunderbolt/usb4 routers and thunderboltip peers: - upstream port bounds (drivers/thunderbolt/switch.c): validate upstream_p…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8721</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8721" target="_blank" rel="noopener noreferrer">thunderbolt: harden switch, ctl, property, and tbnet against untrusted peers</a>
-          </div>
-          <p class="ledger-summary">Fixes six memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 routers and ThunderboltIP peers: - Upstream port bounds (drivers/thunderbolt/switch.c): Validate upstream_p…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T15:32:27Z" title="2026-12-27 15:32 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8715" data-tags="linux open" data-search="aurora-silicon/linux#8715 drm/aurora: use word-aligned stores in template patchers and outline fallback  route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so sksm render, classic compute, and classic render template patchers…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8715</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8715" target="_blank" rel="noopener noreferrer">drm/aurora: use word-aligned stores in template patchers and outline fallback</a>
-          </div>
-          <p class="ledger-summary">Route template.rs&#x27;s put32() and put64() helpers through abi::put_u32() and abi::put_u64() instead of copy_from_slice(&amp;value.to_le_bytes()) so SKSM render, Classic compute, and Classic render template patchers…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T15:32:16Z" title="2026-12-27 15:32 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8703" data-tags="linux open" data-search="aurora-silicon/linux#8703 drm/aurora: fix stampslot fence seqno ordering and hal200 mesh_ticket deadlock  - fix fencecontexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add fencecontexts::context_id(). - defer fencecontexts::new_fence_in() from stampslot::prepare_in() into stampslot::push…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8703</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8703" target="_blank" rel="noopener noreferrer">drm/aurora: fix StampSlot fence seqno ordering and HAL200 mesh_ticket deadlock</a>
-          </div>
-          <p class="ledger-summary">- Fix FenceContexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add FenceContexts::context_id(). - Defer FenceContexts::new_fence_in() from StampSlot::prepare_in() into StampSlot::push…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T15:32:03Z" title="2026-12-27 15:32 UTC">2026-12-27</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8815" data-tags="linux merged" data-search="aurora-silicon/linux#8815 arm64: dts: apple: t6041-j614c-j616c: add smc fan guard keys  add apple,fan-guard-keys, apple,fan-guard-millicelsius (100 c), and apple,fan-guard-hysteresis-millicelsius (10 c) to &amp;smc_hwmon in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching the other macbook…   linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1252,18 +1288,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-27T14:24:28Z" title="2026-12-27 14:24 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7537" data-tags="linux open" data-search="aurora-silicon/linux#7537 drm/aurora: lower asymmetric p-core uclamp_min floor to max_non_top + 1  lower top_cpu_util_min() on asymmetric topologies (0 384 on t6040/t6041 where live e-core capacity is 383). both cfs util_fits_cpu() and rt rt_task_fits_capacity() compare uclamp_min directly against cpu capac…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7537</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a>
-          </div>
-          <p class="ledger-summary">Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T14:24:26Z" title="2026-12-27 14:24 UTC">2026-12-27</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7536" data-tags="linux open" data-search="aurora-silicon/linux#7536 drm/apple: re-upload v27 prc calibration inside iomfb_s2r_power()  move the pre-power-on dcp_v27_upload_prc_cal_locked(dcp, true) call into iomfb_s2r_power() for firmware 27 so dpms off- on and s2r/s2idle warm restarts reliably re-upload parsed adcl/prc calibration luts befor…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1432,18 +1456,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-27T08:08:56Z" title="2026-12-27 08:08 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8747</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
-          </div>
-          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T05:51:37Z" title="2026-12-27 05:51 UTC">2026-12-27</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-4796" data-tags="merged mesa" data-search="aurora-silicon/mesa#4796 hk: give each frame anatomy record its own timestamp slot back  fix the timestamp slot accounting of the frame anatomy profiler (hk_frame_anatomy), which could lose all timestamps for the rest of a log. the profiler kept its slots in a ring and freed one per retired record…   merged mesa">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1949,30 +1961,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-25T12:40:00Z" title="2026-12-25 12:40 UTC">2026-12-25</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7427" data-tags="linux merged" data-search="aurora-silicon/linux#7427 cpufreq: apple-soc: verify settled dvfs transitions inline before parking  allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware apple_dvfs_cmd has already settled (!busy and ps1 == expected_pstate), avoiding wait…   linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7427</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7427" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: verify settled DVFS transitions inline before parking</a>
-          </div>
-          <p class="ledger-summary">Allow apple_soc_cpufreq_park_now() to cancel a still-queued verify_timer and park the idle cluster immediately when hardware APPLE_DVFS_CMD has already settled (!BUSY and PS1 == expected_pstate), avoiding wait…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T11:21:52Z" title="2026-12-25 11:21 UTC">2026-12-25</time>
-      </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-22033" data-tags="omarchy open" data-search="omacom/omarchy#22033 use perceptual brightness curve on high-range internal backlights  summary use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and quickshell&#x27;s brightnesskeys.qml / brightnessmodel.js, keepi…   omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy#22033</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy/pull/22033" target="_blank" rel="noopener noreferrer">Use perceptual brightness curve on high-range internal backlights</a>
-          </div>
-          <p class="ledger-summary">Summary Use brightnessctl -e2.5 -n 1 perceptual scaling for built-in backlights with max_brightness = 1000 in both bin/omarchy-brightness-display and Quickshell&#x27;s BrightnessKeys.qml / BrightnessModel.js, keepi…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-25T11:10:06Z" title="2026-12-25 11:10 UTC">2026-12-25</time>
-      </article>
       <article class="ledger-row is-milestone" id="milestone-m4-max-power-efficiency" data-tags="linux milestone power" data-search="aurora-silicon/linux m4 max (j616c) power efficiency milestone first full battery report real-silicon m4 max (j616c) battery measurements at bl=30/1000, balanced profile, 99.6 wh battery, with 0% fps loss (glmark2 4962). the first complete set of before and after measurements: 27% to 64% less power, with no loss of speed. static idle: 3.49 w -&gt; 2.54-2.57 w (~39h runtime, -47% vs macos) windowed mpv 1080p60 hw underlay: 8.83 w -&gt; 3.21 w (~31h, 0.9 gpu irq/s) browser 1080p60 playback: 8.50 w -&gt; 3.81-3.97 w (~25.5h) 120fps continuous scroll: 15.50 w -&gt; 6.20 w (min 6.07 w, -60%, 9 -&gt; 1 hyprland passes/frame, host_gpu 30 permille) linux milestone power">
         <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
         <div class="ledger-main">
@@ -2001,12 +1989,12 @@
       <div class="ledger-empty hidden" id="ledger-empty">Nothing matches. Try another word or pick All.</div>
       <div class="ledger-foot">
         <button class="more-btn hidden" id="ledger-more" type="button">Show all</button>
-        <span class="count-note" id="visible-count" role="status">Showing 80 of 80</span>
+        <span class="count-note" id="visible-count" role="status">Showing 79 of 79</span>
       </div>
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2026-12-27 16:55 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2026-12-27 21:21 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>
