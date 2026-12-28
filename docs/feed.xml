@@ -5,18 +5,61 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:33:32 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:37:30 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7634: nvme-apple: arm cold-boot axi2af-ans gating on T6041</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7634</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7634</guid>
+      <pubDate>Mon, 28 Dec 2026 09:21:10 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7634 (OPEN)
+
+Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window ("axi2af") on apple,t6041-nvm…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/alarm-aurora#1073: kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</title>
+      <link>https://github.com/aurora-silicon/alarm-aurora/pull/1073</link>
+      <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1073</guid>
+      <pubDate>Mon, 28 Dec 2026 06:32:22 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/alarm-aurora#1073 (OPEN)
+
+Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the "apple" DRM drive…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7426: drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7426</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7426</guid>
+      <pubDate>Mon, 28 Dec 2026 06:32:20 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7426 (OPEN)
+
+Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while permitting a three-surface layout ( ) on J616c (t6041-j616c.dts) that advertises surface 2 as a linear-only DRM_PLANE_TYPE_OVERLA…</description>
+    </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#8720: drm/aurora: clear borrowed UAT links on drop and retain grown Classic PB managers</title>
       <link>https://github.com/aurora-silicon/linux/pull/8720</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#8720</guid>
-      <pubDate>Mon, 28 Dec 2026 01:13:36 GMT</pubDate>
+      <pubDate>Mon, 28 Dec 2026 05:51:05 GMT</pubDate>
       <category>linux</category>
       <category>open</category>
       <description>aurora-silicon/linux#8720 (OPEN)
 
 Rebased onto upstream/main after 8691 and 8712 landed (trimming the already-merged UAT drop-order / same-DMA L2 adoption and Tier 3 VM drop-quarantine fixes), keeping the remaining page-table teardown, L1[2] p…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
+      <pubDate>Mon, 28 Dec 2026 05:34:00 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6339 (OPEN)
+
+Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
@@ -380,17 +423,6 @@ Summary Improves timeline scrolling and streaming latency on long threads, and f
 - Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</description>
     </item>
     <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
-      <pubDate>Sun, 27 Dec 2026 09:08:14 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6339 (OPEN)
-
-Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
-    </item>
-    <item>
       <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-32: power wave, YUV/browser underlay, 2x Retina supersampling, trackpad physics, and render optimizations</title>
       <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
       <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
@@ -431,16 +463,6 @@ Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (
       <description>aurora-silicon/fedora-aurora#1220 (OPEN)
 
 Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora9 - 3%{?dist}.aurora10): - Patch12 (0012-drm-legacy-yuv-color-properties-direct-scanout.patch): Adds DrmPlane::supportsLegacyYuvOfflo…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/alarm-aurora#1073: kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</title>
-      <link>https://github.com/aurora-silicon/alarm-aurora/pull/1073</link>
-      <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1073</guid>
-      <pubDate>Sun, 27 Dec 2026 01:50:54 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/alarm-aurora#1073 (OPEN)
-
-Packages two Apple DCP DRM patches for kwin-aurora 6.8.4 (pkgrel 12 - 13): - 0016-drm-legacy-yuv-color-properties-direct-scanout.patch: Adds DrmPlane::supportsLegacyYuvOffload() scoped to the "apple" DRM drive…</description>
     </item>
     <item>
       <title>[MERGED] aurora-silicon/linux#8716: thunderbolt: allow single-lane CLx on dual-lane ports and avoid ACIO PM notifier AB-BA deadlocks</title>
@@ -781,17 +803,6 @@ Optimize futex_queue bucket synchronization in dlls/ntdll/sync.c (RtlWaitOnAddre
 Extends agx_nir_unswitch_uniform_mode() to split one-sided uniform feature/camera toggles guarding expensive SFU/FP16 math and direct 1-bit load_preamble modes (used on M5/M6 where agx_nir_export_select_flags_…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7634: nvme-apple: arm cold-boot axi2af-ans gating on T6041</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7634</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7634</guid>
-      <pubDate>Sat, 26 Dec 2026 03:22:34 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7634 (OPEN)
-
-Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window ("axi2af") on apple,t6041-nvm…</description>
-    </item>
-    <item>
       <title>[MERGED] aurora-silicon/wine#2: ntdll: Track shared waiters in 64-bit SRWLock to skip uncontended wakeups</title>
       <link>https://github.com/aurora-silicon/wine/pull/2</link>
       <guid isPermaLink="false">pr:aurora-silicon/wine#2</guid>
@@ -800,17 +811,6 @@ Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bin
       <description>aurora-silicon/wine#2 (MERGED)
 
 Use the upper 32 bits of 64-bit RTL_SRWLOCK (struct srw_lock.shared_waiters) in dlls/ntdll/sync.c to track threads waiting in RtlAcquireSRWLockShared(), and wait on the low 32 bits (exclusive_waiters + owners)…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7426: drm/apple: keep fw27 cursor on slot 1 and expose linear underlay on slot 2 for J616c</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7426</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7426</guid>
-      <pubDate>Sat, 26 Dec 2026 00:52:27 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7426 (OPEN)
-
-Keep firmware-27 cursor assignment fixed on APPLE_CURSOR_SURF (surface 1) while permitting a three-surface layout ( ) on J616c (t6041-j616c.dts) that advertises surface 2 as a linear-only DRM_PLANE_TYPE_OVERLA…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7409: drm/apple: enable firmware-27 static-frame idle cache on T6041 panels</title>
