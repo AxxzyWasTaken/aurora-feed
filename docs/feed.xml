@@ -5,8 +5,73 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 01:29:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:34:25 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7632</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7632</guid>
+      <pubDate>Wed, 30 Dec 2026 08:21:08 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7632 (OPEN)
+
+Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#8751: drm/aurora: skip unused timeline inner_chain on non-HAL300 queues</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8751</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8751</guid>
+      <pubDate>Wed, 30 Dec 2026 07:36:06 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#8751 (MERGED)
+
+Skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-HAL300 GPUs (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/linux#9162: hwmon: macsmc: anchor fan profile limits on guard limit when die limits are absent</title>
+      <link>https://github.com/aurora-silicon/linux/pull/9162</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#9162</guid>
+      <pubDate>Wed, 30 Dec 2026 06:38:18 GMT</pubDate>
+      <category>linux</category>
+      <category>merged</category>
+      <description>aurora-silicon/linux#9162 (MERGED)
+
+Allow macsmc-hwmon active fan profile ceilings (balanced 10 C lead, low-power 4 C lead) to anchor on macsmc_hwmon_guard_limit(hwmon) when apple,fan-guard-millicelsius is configured without apple,soc-die-passiv…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#9045: wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</title>
+      <link>https://github.com/aurora-silicon/linux/pull/9045</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#9045</guid>
+      <pubDate>Wed, 30 Dec 2026 06:02:46 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#9045 (OPEN)
+
+Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream's 50 ms quiet timeout…</description>
+    </item>
+    <item>
+      <title>[MERGED] yapfast/yapfast#589: feat(decode): VA-API hardware decoding on Linux with NV12 SIMD conversion</title>
+      <link>https://github.com/yapfast/yapfast/pull/589</link>
+      <guid isPermaLink="false">pr:yapfast/yapfast#589</guid>
+      <pubDate>Wed, 30 Dec 2026 05:23:43 GMT</pubDate>
+      <category>merged</category>
+      <description>yapfast/yapfast#589 (MERGED)
+
+Why Watching Go Live streams and incoming call video on Linux currently decodes every frame on the CPU (libwebrtc FFmpeg / dav1d / native/hevc.c). On laptops — especially high-DPI 1080p/1440p60 streams — softw…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8747</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8747</guid>
+      <pubDate>Wed, 30 Dec 2026 04:21:15 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#8747 (OPEN)
+
+Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</description>
+    </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#8702: drm/aurora: gate shmem dumb_create and validate user GPU VA bounds</title>
       <link>https://github.com/aurora-silicon/linux/pull/8702</link>
@@ -39,17 +104,6 @@ Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops fo
       <description>aurora-silicon/linux#7634 (OPEN)
 
 Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window ("axi2af") on apple,t6041-nvm…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7632: PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7632</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7632</guid>
-      <pubDate>Wed, 30 Dec 2026 00:51:06 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7632 (OPEN)
-
-Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host's axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</description>
     </item>
     <item>
       <title>[OPEN] AxxzyWasTaken/cordial-silicon#4: Native 16K ELF loader, THP/mimalloc tuning, inline futex pthreads, and multi-cluster core count</title>
@@ -115,17 +169,6 @@ Enable FB_DAMAGE_CLIPS on primary planes in apple_plane_init() and skip syntheti
       <description>aurora-silicon/linux#9059 (OPEN)
 
 Move aop_spkr speaker sense-ring consumption into a shared SpinLockIrq-serialized drain path invoked by both sense_ring_done() and pcm_pointer(), and increase the ADMAC sense ring period from 120 frames (2.5 m…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8747</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8747</guid>
-      <pubDate>Tue, 29 Dec 2026 21:26:02 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#8747 (OPEN)
-
-Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7470: drm/aurora: preserve multi-client exec accounting and add FeedDetector duty hysteresis</title>
@@ -291,17 +334,6 @@ Add 0007-wayland-enable-native-video-layers-on-Apple-AGX-Mesa-and-fix-SDR-scanou
 Add 0005-wayland-enable-native-video-layers-on-Apple-AGX-Mesa-and-fix-SDR-scanout.patch to packages/firefox/patches/, bump packages/firefox/recipe.json to 162.0.2-1+aurora2, and update tests/test_firefox_recip…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#9045: wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</title>
-      <link>https://github.com/aurora-silicon/linux/pull/9045</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#9045</guid>
-      <pubDate>Tue, 29 Dec 2026 17:21:44 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#9045 (OPEN)
-
-Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream's 50 ms quiet timeout…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#7645: soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and q=0/q=1 DCS floor</title>
       <link>https://github.com/aurora-silicon/linux/pull/7645</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#7645</guid>
@@ -398,17 +430,6 @@ Summary Switches the Apple Silicon mpv default from vo=gpu-next (hwdec=vaapi-cop
       <description>omacom/omarchy-pkgs#6832 (OPEN)
 
 Adds chromium-159-wayland-video-overlay.patch (bumping pkgrel=1 - 2) so web quads using VA-API NV12/P010 scanout buffers can actually be promoted to Wayland overlay/underlay subsurfaces when WaylandOverlayDele…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#8751: drm/aurora: skip unused timeline inner_chain on non-HAL300 queues</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8751</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8751</guid>
-      <pubDate>Tue, 29 Dec 2026 07:51:31 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#8751 (OPEN)
-
-Skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-HAL300 GPUs (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora4)</title>
@@ -851,27 +872,6 @@ Follow-up to alpha-scanout-format-fallback.patch (0.57.2-24): on HiDPI displays 
       <description>omacom/omarchy-pkgs#4473 (CLOSED)
 
 Add two patches to hyprland (0.57.2-17 → 0.57.2-18, requiring aquamarine =0.16.0-1.6 from https://github.com/omacom/omarchy-pkgs/pull/4472): 1. hypr-yuv-direct-scanout.patch — enables direct KMS scanout of har…</description>
-    </item>
-    <item>
-      <title>[CLOSED] omacom/omarchy-pkgs#4472: aquamarine (0.16.0-1.8): support scaled direct scanout and YUV color properties</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/4472</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#4472</guid>
-      <pubDate>Sat, 26 Dec 2026 19:39:27 GMT</pubDate>
-      <category>closed</category>
-      <category>omarchy</category>
-      <description>omacom/omarchy-pkgs#4472 (CLOSED)
-
-Add aq-yuv-scaled-scanout.patch to aquamarine (0.16.0-1.5 → 0.16.0-1.6) so compositors can commit scaled and/or YUV (NV12, P010) primary-plane buffers directly to KMS without falling back to GPU composition. W…</description>
-    </item>
-    <item>
-      <title>[CLOSED] vkpdeveloper/t3code-rune#3: fix(cloud): avoid duplicating /ws when relay wsBaseUrl already ends with /ws</title>
-      <link>https://github.com/vkpdeveloper/t3code-rune/pull/3</link>
-      <guid isPermaLink="false">pr:vkpdeveloper/t3code-rune#3</guid>
-      <pubDate>Sat, 26 Dec 2026 16:12:27 GMT</pubDate>
-      <category>closed</category>
-      <description>vkpdeveloper/t3code-rune#3 (CLOSED)
-
-When connecting to an environment over T3 Connect, the relay's endpoint.wsBaseUrl can already include a trailing /ws path (for example wss:// /ws). Client::open() in crates/cloud/src/access.rs unconditionally…</description>
     </item>
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>

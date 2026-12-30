@@ -1019,8 +1019,8 @@
       <h2 id="h-ledger">Changelog</h2>
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
-        everyone; the other titles are written for developers. So far: 4 milestones, 24 merged
-        changes and 51 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
+        everyone; the other titles are written for developers. So far: 4 milestones, 27 merged
+        changes and 50 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
       <div class="ledger-tools" aria-label="Filter the changelog">
@@ -1037,6 +1037,78 @@
       </div>
 
       <div class="ledger" id="feed">
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7632" data-tags="linux open" data-search="aurora-silicon/linux#7632 pci: apple: arm t6041 axi2af idle fabric gating at probe  arm the t6041 gp pcie axi2af idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7632</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</a>
+          </div>
+          <p class="ledger-summary">Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T08:21:08Z" title="2026-12-30 08:21 UTC">2026-12-30</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8751" data-tags="linux merged" data-search="aurora-silicon/linux#8751 drm/aurora: skip unused timeline inner_chain on non-hal300 queues  skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-hal300 gpus (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…   linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8751</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8751" target="_blank" rel="noopener noreferrer">drm/aurora: skip unused timeline inner_chain on non-HAL300 queues</a>
+          </div>
+          <p class="ledger-summary">Skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-HAL300 GPUs (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T07:36:06Z" title="2026-12-30 07:36 UTC">2026-12-30</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-9162" data-tags="linux merged" data-search="aurora-silicon/linux#9162 hwmon: macsmc: anchor fan profile limits on guard limit when die limits are absent  allow macsmc-hwmon active fan profile ceilings (balanced 10 c lead, low-power 4 c lead) to anchor on macsmc_hwmon_guard_limit(hwmon) when apple,fan-guard-millicelsius is configured without apple,soc-die-passiv…   linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#9162</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9162" target="_blank" rel="noopener noreferrer">hwmon: macsmc: anchor fan profile limits on guard limit when die limits are absent</a>
+          </div>
+          <p class="ledger-summary">Allow macsmc-hwmon active fan profile ceilings (balanced 10 C lead, low-power 4 C lead) to anchor on macsmc_hwmon_guard_limit(hwmon) when apple,fan-guard-millicelsius is configured without apple,soc-die-passiv…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T06:38:18Z" title="2026-12-30 06:38 UTC">2026-12-30</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-9045" data-tags="linux open" data-search="aurora-silicon/linux#9045 wifi: brcmfmac: raise ps_nap tx fast-wake burst threshold to 5 frames  raise the brcmfmac ps_nap unicast tx fast-wake burst threshold from 2 to 5 frames (brcmf_ps_nap_kick_tx_count = 5) within the fixed 250 ms brcmf_ps_nap_kick_window, while keeping upstream&#x27;s 50 ms quiet timeout…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#9045</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9045" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</a>
+          </div>
+          <p class="ledger-summary">Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream&#x27;s 50 ms quiet timeout…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T06:02:46Z" title="2026-12-30 06:02 UTC">2026-12-30</time>
+      </article>
+      <article class="ledger-row" id="pr-yapfast-yapfast-589" data-tags="merged" data-search="yapfast/yapfast#589 feat(decode): va-api hardware decoding on linux with nv12 simd conversion  why watching go live streams and incoming call video on linux currently decodes every frame on the cpu (libwebrtc ffmpeg / dav1d / native/hevc.c). on laptops — especially high-dpi 1080p/1440p60 streams — softw…   merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">yapfast/yapfast#589</span>
+            <a class="ledger-title" href="https://github.com/yapfast/yapfast/pull/589" target="_blank" rel="noopener noreferrer">feat(decode): VA-API hardware decoding on Linux with NV12 SIMD conversion</a>
+          </div>
+          <p class="ledger-summary">Why Watching Go Live streams and incoming call video on Linux currently decodes every frame on the CPU (libwebrtc FFmpeg / dav1d / native/hevc.c). On laptops — especially high-DPI 1080p/1440p60 streams — softw…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T05:23:43Z" title="2026-12-30 05:23 UTC">2026-12-30</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8747</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
+          </div>
+          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-30T04:21:15Z" title="2026-12-30 04:21 UTC">2026-12-30</time>
+      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8702" data-tags="linux open" data-search="aurora-silicon/linux#8702 drm/aurora: gate shmem dumb_create and validate user gpu va bounds  - gate shmem::object::alloc_ops.dumb_create behind an explicit opt-in driverobject::has_dumb_buffers (default false) so render-only drivers implementing core_object_args() (drm/aurora, drm/asahi) no longer exp…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1072,18 +1144,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-30T00:51:08Z" title="2026-12-30 00:51 UTC">2026-12-30</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7632" data-tags="linux open" data-search="aurora-silicon/linux#7632 pci: apple: arm t6041 axi2af idle fabric gating at probe  arm the t6041 gp pcie axi2af idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7632</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</a>
-          </div>
-          <p class="ledger-summary">Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-30T00:51:06Z" title="2026-12-30 00:51 UTC">2026-12-30</time>
       </article>
       <article class="ledger-row" id="pr-axxzywastaken-cordial-silicon-4" data-tags="open" data-search="axxzywastaken/cordial-silicon#4 native 16k elf loader, thp/mimalloc tuning, inline futex pthreads, and multi-cluster core count  reduce cpu overhead, page-fault storms, and memory-mapping penalties on 16 kib apple silicon linux hosts while keeping x86_64 and non-16k-aligned elfs safe: - native 16 kib elf loader (patches/0009-native-page…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1156,18 +1216,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-29T21:27:06Z" title="2026-12-29 21:27 UTC">2026-12-29</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8747</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
-          </div>
-          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T21:26:02Z" title="2026-12-29 21:26 UTC">2026-12-29</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7470" data-tags="linux open" data-search="aurora-silicon/linux#7470 drm/aurora: preserve multi-client exec accounting and add feeddetector duty hysteresis  stack on top of 7362, 7435, and the t6041 light effort series to: 1. preserve conservative qid-order out-of-order measured execution accounting in feeddetector and raise clpc_busy_exec_wall_guard_permille from…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1349,18 +1397,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-29T17:29:51Z" title="2026-12-29 17:29 UTC">2026-12-29</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-9045" data-tags="linux open" data-search="aurora-silicon/linux#9045 wifi: brcmfmac: raise ps_nap tx fast-wake burst threshold to 5 frames  raise the brcmfmac ps_nap unicast tx fast-wake burst threshold from 2 to 5 frames (brcmf_ps_nap_kick_tx_count = 5) within the fixed 250 ms brcmf_ps_nap_kick_window, while keeping upstream&#x27;s 50 ms quiet timeout…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#9045</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9045" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</a>
-          </div>
-          <p class="ledger-summary">Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream&#x27;s 50 ms quiet timeout…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T17:21:44Z" title="2026-12-29 17:21 UTC">2026-12-29</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7645" data-tags="linux open" data-search="aurora-silicon/linux#7645 soc: apple: clpc: refine t6041 dcs/soc ladder, stepped hold decay, and q=0/q=1 dcs floor  refine t6041 (m4 max) cpu memory/fabric floor mapping, stepped hold decay, and q=0/q=1 dcs floor while keeping all other socs (t8132, t8140, t6040, t8142, t8152, t6050) untouched: - dcs/soc ladder &amp; stepped ho…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1468,18 +1504,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-29T09:13:12Z" title="2026-12-29 09:13 UTC">2026-12-29</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8751" data-tags="linux open" data-search="aurora-silicon/linux#8751 drm/aurora: skip unused timeline inner_chain on non-hal300 queues  skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-hal300 gpus (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8751</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8751" target="_blank" rel="noopener noreferrer">drm/aurora: skip unused timeline inner_chain on non-HAL300 queues</a>
-          </div>
-          <p class="ledger-summary">Skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-HAL300 GPUs (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T07:51:31Z" title="2026-12-29 07:51 UTC">2026-12-29</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora4)  add 0013-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora4. in meta_kms_plane_update_set_color_range(), pro…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1973,30 +1997,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-26T19:39:29Z" title="2026-12-26 19:39 UTC">2026-12-26</time>
       </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-4472" data-tags="closed omarchy" data-search="omacom/omarchy-pkgs#4472 aquamarine (0.16.0-1.8): support scaled direct scanout and yuv color properties  add aq-yuv-scaled-scanout.patch to aquamarine (0.16.0-1.5 → 0.16.0-1.6) so compositors can commit scaled and/or yuv (nv12, p010) primary-plane buffers directly to kms without falling back to gpu composition. w…   closed omarchy">
-        <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-pkgs#4472</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/4472" target="_blank" rel="noopener noreferrer">aquamarine (0.16.0-1.8): support scaled direct scanout and YUV color properties</a>
-          </div>
-          <p class="ledger-summary">Add aq-yuv-scaled-scanout.patch to aquamarine (0.16.0-1.5 → 0.16.0-1.6) so compositors can commit scaled and/or YUV (NV12, P010) primary-plane buffers directly to KMS without falling back to GPU composition. W…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T19:39:27Z" title="2026-12-26 19:39 UTC">2026-12-26</time>
-      </article>
-      <article class="ledger-row" id="pr-vkpdeveloper-t3code-rune-3" data-tags="closed" data-search="vkpdeveloper/t3code-rune#3 fix(cloud): avoid duplicating /ws when relay wsbaseurl already ends with /ws  when connecting to an environment over t3 connect, the relay&#x27;s endpoint.wsbaseurl can already include a trailing /ws path (for example wss:// /ws). client::open() in crates/cloud/src/access.rs unconditionally…   closed">
-        <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">vkpdeveloper/t3code-rune#3</span>
-            <a class="ledger-title" href="https://github.com/vkpdeveloper/t3code-rune/pull/3" target="_blank" rel="noopener noreferrer">fix(cloud): avoid duplicating /ws when relay wsBaseUrl already ends with /ws</a>
-          </div>
-          <p class="ledger-summary">When connecting to an environment over T3 Connect, the relay&#x27;s endpoint.wsBaseUrl can already include a trailing /ws path (for example wss:// /ws). Client::open() in crates/cloud/src/access.rs unconditionally…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-26T16:12:27Z" title="2026-12-26 16:12 UTC">2026-12-26</time>
-      </article>
       <article class="ledger-row is-milestone" id="milestone-m4-max-k304-bat-max" data-tags="linux mesa milestone power" data-search="aurora-silicon/linux linux 7.4 (k304-bat-max) + mesa w77 + el2 deep sleep power record new record: less power in all five tests stacked all 18 j616c battery fixes (including #7637 mini-led sub-zone blm skip, #7641 deferred cluster unpark, #7645 clpc dcs/soc ladder, #7426 plane[45] nv12 underlay, t6041 continuous clpc effort controller, and wkdm zswap) with working el2 deep sleep (0.68 ms gpu warm restart) and mesa w77, breaking all 5 hardware-measured power records. 18 linux battery fixes and the newest graphics driver now run together, with deep sleep working. doing nothing, light desktop use, video and scrolling all reached their lowest power draw so far. static idle: 3.49 w -&gt; 2.38 w median (min 2.34 w, ~41.9-42.6h runtime, -51% vs macos) active desktop (60 hz ui compositing): 5.50 w -&gt; 3.04 w median (min 2.91 w, -45%, ~32.7h, dcs=0 soc=0) windowed mpv hw underlay (plane[45] nv12): 8.83 w -&gt; 3.16 w median (min 3.07 w, -64%, 0.6 gpu irq/s, ~31.6h) browser vp9 playback (helium va-api): 8.50 w -&gt; 3.56 w median (min 3.31 w, -58%, ~28.0h) 120fps nonstop scroll: 15.50 w -&gt; 5.71 w median (min 5.64 w, -63%, fps=120 long=0, host_gpu 31 permille, dcs 0 / soc 0, ~17.5h) linux mesa milestone power">
         <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
         <div class="ledger-main">
@@ -2054,7 +2054,7 @@
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2026-12-30 01:29 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2026-12-30 08:34 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>
