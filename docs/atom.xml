@@ -3,35 +3,71 @@
   <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
   <subtitle>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</subtitle>
   <id>https://axxzywastaken.github.io/aurora-feed/</id>
-  <updated>2026-12-30T22:43:22Z</updated>
+  <updated>2026-12-31T03:33:25Z</updated>
   <link href="https://axxzywastaken.github.io/aurora-feed/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://axxzywastaken.github.io/aurora-feed/" rel="alternate" type="text/html" />
   <author>
     <name>AxxzyWasTaken</name>
   </author>
   <entry>
-    <title>[OPEN] aurora-silicon/linux#8702: drm/aurora: gate shmem dumb_create and validate user GPU VA bounds</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8702</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/8702" rel="alternate" type="text/html" />
-    <updated>2026-12-30T22:21:29Z</updated>
-    <published>2026-12-30T22:21:29Z</published>
+    <title>[OPEN] aurora-silicon/linux#7645: soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and q=0/q=1 DCS floor</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7645</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/7645" rel="alternate" type="text/html" />
+    <updated>2026-12-31T00:21:57Z</updated>
+    <published>2026-12-31T00:21:57Z</published>
     <category term="linux" />
     <category term="open" />
-    <summary type="text">aurora-silicon/linux#8702 (OPEN)
+    <summary type="text">aurora-silicon/linux#7645 (OPEN)
 
-- Gate shmem::Object::ALLOC_OPS.dumb_create behind an explicit opt-in DriverObject::HAS_DUMB_BUFFERS (default false) so render-only drivers implementing core_object_args() (drm/aurora, drm/asahi) no longer exp…</summary>
+Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and q=0/q=1 DCS floor while keeping all other SoCs (T8132, T8140, T6040, T8142, T8152, T6050) untouched: - DCS/SOC ladder &amp; stepped ho…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
     <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7641</id>
     <link href="https://github.com/aurora-silicon/linux/pull/7641" rel="alternate" type="text/html" />
-    <updated>2026-12-30T21:21:17Z</updated>
-    <published>2026-12-30T21:21:17Z</published>
+    <updated>2026-12-31T00:20:27Z</updated>
+    <published>2026-12-31T00:20:27Z</published>
     <category term="linux" />
     <category term="open" />
     <summary type="text">aurora-silicon/linux#7641 (OPEN)
 
 Stack on 7427 (cpufreq: apple-soc: verify settled DVFS transitions inline before parking) to eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon S…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#7196: HID: appletb-kbd: defer Fn mode switches out of atomic input event context</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7196</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/7196" rel="alternate" type="text/html" />
+    <updated>2026-12-31T00:05:39Z</updated>
+    <published>2026-12-31T00:05:39Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#7196 (OPEN)
+
+appletb_kbd_inp_event() runs inside input.c's dev- event_lock spinlock (IRQs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8747</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/8747" rel="alternate" type="text/html" />
+    <updated>2026-12-30T23:22:11Z</updated>
+    <published>2026-12-30T23:22:11Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#8747 (OPEN)
+
+Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#8702: drm/aurora: gate shmem dumb_create and validate user GPU VA bounds</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8702</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/8702" rel="alternate" type="text/html" />
+    <updated>2026-12-30T23:22:04Z</updated>
+    <published>2026-12-30T23:22:04Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#8702 (OPEN)
+
+- Gate shmem::Object::ALLOC_OPS.dumb_create behind an explicit opt-in DriverObject::HAS_DUMB_BUFFERS (default false) so render-only drivers implementing core_object_args() (drm/aurora, drm/asahi) no longer exp…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7628: drm/apple: t6041: split DP2HDMI rail gate, allow failed-idle S2R, and expose power status</title>
@@ -199,18 +235,6 @@ Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {lef
 Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…</summary>
   </entry>
   <entry>
-    <title>[OPEN] aurora-silicon/linux#7645: soc: apple: clpc: refine t6041 DCS/SOC ladder, stepped hold decay, and q=0/q=1 DCS floor</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7645</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/7645" rel="alternate" type="text/html" />
-    <updated>2026-12-30T10:17:40Z</updated>
-    <published>2026-12-30T10:17:40Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#7645 (OPEN)
-
-Refine T6041 (M4 Max) CPU memory/fabric floor mapping, stepped hold decay, and q=0/q=1 DCS floor while keeping all other SoCs (T8132, T8140, T6040, T8142, T8152, T6050) untouched: - DCS/SOC ladder &amp; stepped ho…</summary>
-  </entry>
-  <entry>
     <title>[OPEN] aurora-silicon/linux#7539: drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</title>
     <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7539</id>
     <link href="https://github.com/aurora-silicon/linux/pull/7539" rel="alternate" type="text/html" />
@@ -304,18 +328,6 @@ Allow macsmc-hwmon active fan profile ceilings (balanced 10 C lead, low-power 4 
     <summary type="text">yapfast/yapfast#589 (MERGED)
 
 Why Watching Go Live streams and incoming call video on Linux currently decodes every frame on the CPU (libwebrtc FFmpeg / dav1d / native/hevc.c). On laptops — especially high-DPI 1080p/1440p60 streams — softw…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8747</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/8747" rel="alternate" type="text/html" />
-    <updated>2026-12-30T04:21:15Z</updated>
-    <published>2026-12-30T04:21:15Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#8747 (OPEN)
-
-Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7636: drm/apple: batch IOMFB RTKit messages via recv_message_early ring</title>
@@ -929,18 +941,6 @@ Fix the timestamp slot accounting of the frame anatomy profiler (HK_FRAME_ANATOM
     <summary type="text">aurora-silicon/linux#8716 (MERGED)
 
 - thunderbolt: clx: inspect the partner lane adapter's LANE_ADP_CS_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing CL0s/CL1/CL2 on single-lane links on dual-lane US…</summary>
-  </entry>
-  <entry>
-    <title>[MERGED] aurora-silicon/linux#8698: usb: dwc3: apple: stop unused PROBE_PENDING ports in s2idle and recover stale sleep_stopped</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8698</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/8698" rel="alternate" type="text/html" />
-    <updated>2026-12-27T00:29:34Z</updated>
-    <published>2026-12-27T00:29:34Z</published>
-    <category term="linux" />
-    <category term="merged" />
-    <summary type="text">aurora-silicon/linux#8698 (MERGED)
-
-1. Include DWC3_APPLE_PROBE_PENDING alongside DWC3_APPLE_NO_CABLE in dwc3_apple_sleep_prepare_work() (via a new dwc3_apple_s2idle_should_stop() helper in dwc3-apple-state.h) so never-used Type-C ports run dwc3…</summary>
   </entry>
   <entry>
     <title>[CLOSED] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
