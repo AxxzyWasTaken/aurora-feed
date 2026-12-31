@@ -3,12 +3,94 @@
   <title>AxxzyWasTaken // Aurora Apple Silicon Feed</title>
   <subtitle>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</subtitle>
   <id>https://axxzywastaken.github.io/aurora-feed/</id>
-  <updated>2026-12-31T12:05:26Z</updated>
+  <updated>2026-12-31T20:07:42Z</updated>
   <link href="https://axxzywastaken.github.io/aurora-feed/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://axxzywastaken.github.io/aurora-feed/" rel="alternate" type="text/html" />
   <author>
     <name>AxxzyWasTaken</name>
   </author>
+  <entry>
+    <title>[OPEN] aurora-silicon/mesa#5239: aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/mesa#5239</id>
+    <link href="https://github.com/aurora-silicon/mesa/pull/5239" rel="alternate" type="text/html" />
+    <updated>2026-12-31T20:04:14Z</updated>
+    <published>2026-12-31T20:04:14Z</published>
+    <category term="mesa" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/mesa#5239 (OPEN)
+
+Eliminate C-stack overflow and trivial-phi explosion when compiling large spilling shaders under Proton/Wine's 1 MiB Unix syscall stack: 1. Replace mutual C-stack recursion (resolve_read() add_phi_operands())…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/mesa#5241: aurora/vk: re-admit disjoint ALIAS_BIT storage render targets to AGX3B compression</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/mesa#5241</id>
+    <link href="https://github.com/aurora-silicon/mesa/pull/5241" rel="alternate" type="text/html" />
+    <updated>2026-12-31T19:51:10Z</updated>
+    <published>2026-12-31T19:51:10Z</published>
+    <category term="mesa" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/mesa#5241 (OPEN)
+
+Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile compression for COLOR_ATTACHMENT | STORAGE render targets so disjoint placed targets (such as D3D12 placed GBuffer and SceneColor…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora5)</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/ubuntu-aurora#170</id>
+    <link href="https://github.com/aurora-silicon/ubuntu-aurora/pull/170" rel="alternate" type="text/html" />
+    <updated>2026-12-31T17:29:15Z</updated>
+    <published>2026-12-31T17:29:15Z</published>
+    <category term="open" />
+    <summary type="text">aurora-silicon/ubuntu-aurora#170 (OPEN)
+
+Add 0013-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora5. In meta_kms_plane_update_set_color_range(), pro…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/wine#30: ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/wine#30</id>
+    <link href="https://github.com/aurora-silicon/wine/pull/30" rel="alternate" type="text/html" />
+    <updated>2026-12-31T17:13:37Z</updated>
+    <published>2026-12-31T17:13:37Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/wine#30 (OPEN)
+
+1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/wine#29: ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/wine#29</id>
+    <link href="https://github.com/aurora-silicon/wine/pull/29" rel="alternate" type="text/html" />
+    <updated>2026-12-31T17:05:22Z</updated>
+    <published>2026-12-31T17:05:22Z</published>
+    <category term="open" />
+    <summary type="text">aurora-silicon/wine#29 (OPEN)
+
+Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine's ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</summary>
+  </entry>
+  <entry>
+    <title>[OPEN] aurora-silicon/linux#7539: drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7539</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/7539" rel="alternate" type="text/html" />
+    <updated>2026-12-31T15:21:19Z</updated>
+    <published>2026-12-31T15:21:19Z</published>
+    <category term="linux" />
+    <category term="open" />
+    <summary type="text">aurora-silicon/linux#7539 (OPEN)
+
+Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyProperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. Pre…</summary>
+  </entry>
+  <entry>
+    <title>[MERGED] aurora-silicon/linux#9021: pmdomain: apple: gfx-tvm: support the eight T6041 TVM blocks</title>
+    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#9021</id>
+    <link href="https://github.com/aurora-silicon/linux/pull/9021" rel="alternate" type="text/html" />
+    <updated>2026-12-31T15:18:09Z</updated>
+    <published>2026-12-31T13:07:35Z</published>
+    <category term="linux" />
+    <category term="merged" />
+    <summary type="text">aurora-silicon/linux#9021 (MERGED)
+
+Add DT bindings, driver support, and t6041.dtsi node for the eight T6041 (M4 Max) temperature voltage margin (TVM) blocks across the SoC PMGR bank (soc, dcs0, dcs1, disp, disp2; status at +0x250 BIT(1)) and th…</summary>
+  </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#9061: drm/aurora: fix G17P stamp-wait and ooo_start inflation in FeedDetector and fdinfo</title>
     <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#9061</id>
@@ -32,18 +114,6 @@ Fix G17P stamp-wait and out-of-order start (ooo_start) busy-time inflation in Fe
     <summary type="text">aurora-silicon/linux#7633 (OPEN)
 
 Add a DT-driven, census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains opted in via apple,boot-clkgate-low…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/linux#7539: drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#7539</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/7539" rel="alternate" type="text/html" />
-    <updated>2026-12-31T11:23:38Z</updated>
-    <published>2026-12-31T11:23:38Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#7539 (OPEN)
-
-Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyProperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. Pre…</summary>
   </entry>
   <entry>
     <title>[OPEN] aurora-silicon/linux#7242: drm/apple: t8152_atc: rollback partial atc_dp_start failures and crossbar reset timeouts</title>
@@ -93,17 +163,6 @@ Restore Firmware 27 static-frame idle caching and mini-LED BLM settle when only 
     <summary type="text">aurora-silicon/linux#7641 (OPEN)
 
 Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora5)</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/ubuntu-aurora#170</id>
-    <link href="https://github.com/aurora-silicon/ubuntu-aurora/pull/170" rel="alternate" type="text/html" />
-    <updated>2026-12-31T10:15:24Z</updated>
-    <published>2026-12-31T10:15:24Z</published>
-    <category term="open" />
-    <summary type="text">aurora-silicon/ubuntu-aurora#170 (OPEN)
-
-Add 0013-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora5. In meta_kms_plane_update_set_color_range(), pro…</summary>
   </entry>
   <entry>
     <title>[DRAFT] aurora-silicon/linux#8689: phy: apple: t6040-usb2: power off bootloader-enabled idle eUSB2 PHYs on Type-C ports</title>
@@ -425,18 +484,6 @@ Why Watching Go Live streams and incoming call video on Linux currently decodes 
     <summary type="text">AxxzyWasTaken/cordial-silicon#4 (OPEN)
 
 Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB Apple Silicon Linux hosts while keeping x86_64 and non-16K-aligned ELFs safe: - Native 16 KiB ELF loader (patches/0009-native-page…</summary>
-  </entry>
-  <entry>
-    <title>[OPEN] aurora-silicon/linux#9021: pmdomain: apple: gfx-tvm: support the eight T6041 TVM blocks</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#9021</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/9021" rel="alternate" type="text/html" />
-    <updated>2026-12-29T22:21:27Z</updated>
-    <published>2026-12-29T22:21:27Z</published>
-    <category term="linux" />
-    <category term="open" />
-    <summary type="text">aurora-silicon/linux#9021 (OPEN)
-
-Add DT bindings, driver support, and t6041.dtsi node for the eight T6041 (M4 Max) temperature voltage margin (TVM) blocks across the SoC PMGR bank (soc, dcs0, dcs1, disp, disp2; status at +0x250 BIT(1)) and th…</summary>
   </entry>
   <entry>
     <title>[MERGED] aurora-silicon/linux#9060: drm/aurora: raise G17P single-pair render slots to 36 (0x24)</title>
@@ -893,30 +940,6 @@ Add apple,fan-guard-keys, apple,fan-guard-millicelsius (100 C), and apple,fan-gu
     <summary type="text">aurora-silicon/linux#8718 (MERGED)
 
 - Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</summary>
-  </entry>
-  <entry>
-    <title>[MERGED] aurora-silicon/mesa#4796: hk: give each frame anatomy record its own timestamp slot back</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/mesa#4796</id>
-    <link href="https://github.com/aurora-silicon/mesa/pull/4796" rel="alternate" type="text/html" />
-    <updated>2026-12-27T05:49:08Z</updated>
-    <published>2026-12-27T05:49:08Z</published>
-    <category term="merged" />
-    <category term="mesa" />
-    <summary type="text">aurora-silicon/mesa#4796 (MERGED)
-
-Fix the timestamp slot accounting of the frame anatomy profiler (HK_FRAME_ANATOMY), which could lose all timestamps for the rest of a log. The profiler kept its slots in a ring and freed one per retired record…</summary>
-  </entry>
-  <entry>
-    <title>[MERGED] aurora-silicon/linux#8716: thunderbolt: allow single-lane CLx on dual-lane ports and avoid ACIO PM notifier AB-BA deadlocks</title>
-    <id>tag:axxzywastaken.github.io,2026:pr:aurora-silicon/linux#8716</id>
-    <link href="https://github.com/aurora-silicon/linux/pull/8716" rel="alternate" type="text/html" />
-    <updated>2026-12-27T01:05:36Z</updated>
-    <published>2026-12-27T01:05:35Z</published>
-    <category term="linux" />
-    <category term="merged" />
-    <summary type="text">aurora-silicon/linux#8716 (MERGED)
-
-- thunderbolt: clx: inspect the partner lane adapter's LANE_ADP_CS_1 state in tb_port_clx_supported_mask() when !port- bonded &amp;&amp; port- dual_link_port, allowing CL0s/CL1/CL2 on single-lane links on dual-lane US…</summary>
   </entry>
   <entry>
     <title>[CLOSED] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
