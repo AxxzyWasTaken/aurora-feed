@@ -1019,8 +1019,8 @@
       <h2 id="h-ledger">Changelog</h2>
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
-        everyone; the other titles are written for developers. So far: 4 milestones, 33 merged
-        changes and 46 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
+        everyone; the other titles are written for developers. So far: 4 milestones, 32 merged
+        changes and 45 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
       <div class="ledger-tools" aria-label="Filter the changelog">
@@ -1037,17 +1037,17 @@
       </div>
 
       <div class="ledger" id="feed">
-      <article class="ledger-row" id="pr-aurora-silicon-mesa-5239" data-tags="mesa open" data-search="aurora-silicon/mesa#5239 aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames  eliminate c-stack overflow and trivial-phi explosion when compiling large spilling shaders under proton/wine&#x27;s 1 mib unix syscall stack: 1. replace mutual c-stack recursion (resolve_read() add_phi_operands())…   mesa open">
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer  eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon socs: - defer cluster unpark past irq-only idle wakes: split waking from wfi (apple_soc_cpufre…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/mesa#5239</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/5239" target="_blank" rel="noopener noreferrer">aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames</a>
+            <span class="ledger-repo">aurora-silicon/linux#7641</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
           </div>
-          <p class="ledger-summary">Eliminate C-stack overflow and trivial-phi explosion when compiling large spilling shaders under Proton/Wine&#x27;s 1 MiB Unix syscall stack: 1. Replace mutual C-stack recursion (resolve_read() add_phi_operands())…</p>
+          <p class="ledger-summary">Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-31T20:04:14Z" title="2026-12-31 20:04 UTC">2026-12-31</time>
+        <time class="ledger-date" datetime="2027-01-01T01:21:03Z" title="2027-01-01 01:21 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-5241" data-tags="mesa open" data-search="aurora-silicon/mesa#5241 aurora/vk: re-admit disjoint alias_bit storage render targets to agx3b compression  re-admit vk_image_create_alias_bit into gen9 (g15/g16/g17p) agx3b lossless tile compression for color_attachment | storage render targets so disjoint placed targets (such as d3d12 placed gbuffer and scenecolor…   mesa open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1059,7 +1059,55 @@
           <p class="ledger-summary">Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile compression for COLOR_ATTACHMENT | STORAGE render targets so disjoint placed targets (such as D3D12 placed GBuffer and SceneColor…</p>
           
         </div>
-        <time class="ledger-date" datetime="2026-12-31T19:51:10Z" title="2026-12-31 19:51 UTC">2026-12-31</time>
+        <time class="ledger-date" datetime="2027-01-01T01:08:55Z" title="2027-01-01 01:08 UTC">2027-01-01</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7636" data-tags="linux open" data-search="aurora-silicon/linux#7636 drm/apple: batch iomfb rtkit messages via recv_message_early ring  implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s rtkit ops for iomfb_endpoint (0x37) so routine 120 hz iomfb mailbox bursts stop triggering per-message gfp_atomic work allocations and wq_hig…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7636</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">drm/apple: batch IOMFB RTKit messages via recv_message_early ring</a>
+          </div>
+          <p class="ledger-summary">Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-31T23:09:45Z" title="2026-12-31 23:09 UTC">2026-12-31</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8747</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
+          </div>
+          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-31T23:09:41Z" title="2026-12-31 23:09 UTC">2026-12-31</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-vkd3d-proton-48" data-tags="open" data-search="aurora-silicon/vkd3d-proton#48 vkd3d: gate suspend/resume op relaxation for borealis and fix multi-rt resume indexing  1. enable tiler_suspend_resume_relax_load_store_op on borealis (drivername == &quot;borealis&quot;, under either vkd3d_driver_id_aurora_borealis or vk_driver_id_mesa_honeykrisp) when mesa reports driverversion = 26.99.9…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/vkd3d-proton#48</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/vkd3d-proton/pull/48" target="_blank" rel="noopener noreferrer">vkd3d: gate suspend/resume op relaxation for Borealis and fix multi-RT resume indexing</a>
+          </div>
+          <p class="ledger-summary">1. Enable tiler_suspend_resume_relax_load_store_op on Borealis (driverName == &quot;Borealis&quot;, under either VKD3D_DRIVER_ID_AURORA_BOREALIS or VK_DRIVER_ID_MESA_HONEYKRISP) when Mesa reports driverVersion = 26.99.9…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-31T22:29:21Z" title="2026-12-31 22:29 UTC">2026-12-31</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-mesa-5239" data-tags="merged mesa" data-search="aurora-silicon/mesa#5239 aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames  eliminate c-stack overflow and trivial-phi explosion when compiling large spilling shaders under proton/wine&#x27;s 1 mib unix syscall stack: 1. replace mutual c-stack recursion (resolve_read() add_phi_operands())…   merged mesa">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/mesa#5239</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/5239" target="_blank" rel="noopener noreferrer">aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames</a>
+          </div>
+          <p class="ledger-summary">Eliminate C-stack overflow and trivial-phi explosion when compiling large spilling shaders under Proton/Wine&#x27;s 1 MiB Unix syscall stack: 1. Replace mutual C-stack recursion (resolve_read() add_phi_operands())…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2026-12-31T20:31:13Z" title="2026-12-31 20:31 UTC">2026-12-31</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora5)  add 0013-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora5. in meta_kms_plane_update_set_color_range(), pro…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1181,18 +1229,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-31T10:50:04Z" title="2026-12-31 10:50 UTC">2026-12-31</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer  eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon socs: - defer cluster unpark past irq-only idle wakes: split waking from wfi (apple_soc_cpufre…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7641</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
-          </div>
-          <p class="ledger-summary">Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T10:22:06Z" title="2026-12-31 10:22 UTC">2026-12-31</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8689" data-tags="draft linux open" data-search="aurora-silicon/linux#8689 phy: apple: t6040-usb2: power off bootloader-enabled idle eusb2 phys on type-c ports  - power off bootloader-enabled idle eusb2 phys on t6032 (m3 ultra), t6040 (m4 pro), and t6041 (m4 max) type-c ports in t6040_usb2_reset_assert() once dwc3 is held in reset (while dwc3 still holds the sibling p…   draft linux open">
         <div class="ledger-status"><span class="pill pill-draft">Draft</span></div>
         <div class="ledger-main">
@@ -1276,30 +1312,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-31T09:27:09Z" title="2026-12-31 09:27 UTC">2026-12-31</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7636" data-tags="linux open" data-search="aurora-silicon/linux#7636 drm/apple: batch iomfb rtkit messages via recv_message_early ring  implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s rtkit ops for iomfb_endpoint (0x37) so routine 120 hz iomfb mailbox bursts stop triggering per-message gfp_atomic work allocations and wq_hig…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7636</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">drm/apple: batch IOMFB RTKit messages via recv_message_early ring</a>
-          </div>
-          <p class="ledger-summary">Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T09:21:40Z" title="2026-12-31 09:21 UTC">2026-12-31</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8747</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
-          </div>
-          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T08:56:03Z" title="2026-12-31 08:56 UTC">2026-12-31</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-9023" data-tags="linux open" data-search="aurora-silicon/linux#9023 memory: apple: mcc: enable t6041 per-channel dcs dynamic power gating  enable pmgr-guarded per-channel dram channel subsystem (dcs_ctl bit(12)) dynamic power gating on t6041 (m4 max) across mcc, t6041-sleep, dt bindings, and t6041.dtsi, plus harden mcc cache-plane flush timeout a…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1949,42 +1961,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-28T13:06:13Z" title="2026-12-28 13:06 UTC">2026-12-28</time>
       </article>
-      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6339" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6339 aquamarine 0.16.0-2.5: scaled yuv scanout, overlay/underlay planes, modifier validation, and kms primary scaling  rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: hardware-scaled yuv (nv12/p010) pri…   omarchy open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-pkgs#6339</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6339" target="_blank" rel="noopener noreferrer">aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</a>
-          </div>
-          <p class="ledger-summary">Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-28T05:34:00Z" title="2026-12-28 05:34 UTC">2026-12-28</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8815" data-tags="linux merged" data-search="aurora-silicon/linux#8815 arm64: dts: apple: t6041-j614c-j616c: add smc fan guard keys  add apple,fan-guard-keys, apple,fan-guard-millicelsius (100 c), and apple,fan-guard-hysteresis-millicelsius (10 c) to &amp;smc_hwmon in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching the other macbook…   linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8815</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8815" target="_blank" rel="noopener noreferrer">arm64: dts: apple: t6041-j614c-j616c: add SMC fan guard keys</a>
-          </div>
-          <p class="ledger-summary">Add apple,fan-guard-keys, apple,fan-guard-millicelsius (100 C), and apple,fan-guard-hysteresis-millicelsius (10 C) to &amp;smc_hwmon in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching the other MacBook…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T15:16:45Z" title="2026-12-27 15:16 UTC">2026-12-27</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8718" data-tags="linux merged" data-search="aurora-silicon/linux#8718 drm/aurora: coalesce kick hot-path locks, m5 tx locks/barriers, and timeline gc  - coalesce steady-state queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…   linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8718</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8718" target="_blank" rel="noopener noreferrer">drm/aurora: coalesce KICK hot-path locks, M5 tx locks/barriers, and timeline GC</a>
-          </div>
-          <p class="ledger-summary">- Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-27T09:47:54Z" title="2026-12-27 09:47 UTC">2026-12-27</time>
-      </article>
       <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6216" data-tags="closed omarchy" data-search="omacom/omarchy-pkgs#6216 hyprland 0.57.2-28: fix hidpi opaque checks, subsurface scanout, and ondemand ctm  follow-up to alpha-scanout-format-fallback.patch (0.57.2-24): on hidpi displays whose primary scanout plane only exposes alpha formats (argb8888/argb2101010, such as apple silicon m4/m5 firmware 27), fullscree…   closed omarchy">
         <div class="ledger-status"><span class="pill pill-closed">Closed</span></div>
         <div class="ledger-main">
@@ -2049,12 +2025,12 @@
       <div class="ledger-empty hidden" id="ledger-empty">Nothing matches. Try another word or pick All.</div>
       <div class="ledger-foot">
         <button class="more-btn hidden" id="ledger-more" type="button">Show all</button>
-        <span class="count-note" id="visible-count" role="status">Showing 84 of 84</span>
+        <span class="count-note" id="visible-count" role="status">Showing 82 of 82</span>
       </div>
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2026-12-31 20:07 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2027-01-01 01:34 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>

@@ -5,29 +5,72 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 20:07:42 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:34:22 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>[OPEN] aurora-silicon/mesa#5239: aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames</title>
-      <link>https://github.com/aurora-silicon/mesa/pull/5239</link>
-      <guid isPermaLink="false">pr:aurora-silicon/mesa#5239</guid>
-      <pubDate>Thu, 31 Dec 2026 20:04:14 GMT</pubDate>
-      <category>mesa</category>
+      <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7641</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7641</guid>
+      <pubDate>Fri, 01 Jan 2027 01:21:03 GMT</pubDate>
+      <category>linux</category>
       <category>open</category>
-      <description>aurora-silicon/mesa#5239 (OPEN)
+      <description>aurora-silicon/linux#7641 (OPEN)
 
-Eliminate C-stack overflow and trivial-phi explosion when compiling large spilling shaders under Proton/Wine's 1 MiB Unix syscall stack: 1. Replace mutual C-stack recursion (resolve_read() add_phi_operands())…</description>
+Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/mesa#5241: aurora/vk: re-admit disjoint ALIAS_BIT storage render targets to AGX3B compression</title>
       <link>https://github.com/aurora-silicon/mesa/pull/5241</link>
       <guid isPermaLink="false">pr:aurora-silicon/mesa#5241</guid>
-      <pubDate>Thu, 31 Dec 2026 19:51:10 GMT</pubDate>
+      <pubDate>Fri, 01 Jan 2027 01:08:55 GMT</pubDate>
       <category>mesa</category>
       <category>open</category>
       <description>aurora-silicon/mesa#5241 (OPEN)
 
 Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile compression for COLOR_ATTACHMENT | STORAGE render targets so disjoint placed targets (such as D3D12 placed GBuffer and SceneColor…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7636: drm/apple: batch IOMFB RTKit messages via recv_message_early ring</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7636</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7636</guid>
+      <pubDate>Thu, 31 Dec 2026 23:09:45 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7636 (OPEN)
+
+Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
+      <link>https://github.com/aurora-silicon/linux/pull/8747</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#8747</guid>
+      <pubDate>Thu, 31 Dec 2026 23:09:41 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#8747 (OPEN)
+
+Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/vkd3d-proton#48: vkd3d: gate suspend/resume op relaxation for Borealis and fix multi-RT resume indexing</title>
+      <link>https://github.com/aurora-silicon/vkd3d-proton/pull/48</link>
+      <guid isPermaLink="false">pr:aurora-silicon/vkd3d-proton#48</guid>
+      <pubDate>Thu, 31 Dec 2026 22:29:21 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/vkd3d-proton#48 (OPEN)
+
+1. Enable tiler_suspend_resume_relax_load_store_op on Borealis (driverName == "Borealis", under either VKD3D_DRIVER_ID_AURORA_BOREALIS or VK_DRIVER_ID_MESA_HONEYKRISP) when Mesa reports driverVersion = 26.99.9…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/mesa#5239: aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames</title>
+      <link>https://github.com/aurora-silicon/mesa/pull/5239</link>
+      <guid isPermaLink="false">pr:aurora-silicon/mesa#5239</guid>
+      <pubDate>Thu, 31 Dec 2026 20:31:13 GMT</pubDate>
+      <category>merged</category>
+      <category>mesa</category>
+      <description>aurora-silicon/mesa#5239 (MERGED)
+
+Eliminate C-stack overflow and trivial-phi explosion when compiling large spilling shaders under Proton/Wine's 1 MiB Unix syscall stack: 1. Replace mutual C-stack recursion (resolve_read() add_phi_operands())…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora5)</title>
@@ -139,17 +182,6 @@ Restore Firmware 27 static-frame idle caching and mini-LED BLM settle when only 
 - Gate FeedDetector::turnaround_exposed in drivers/gpu/drm/aurora/fw/events.rs on overall GPU busy share over a 200 ms two-bucket sliding window with enter/hold hysteresis (TURNAROUND_ENTER_BUSY_PERMILLE = 600…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7641</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7641</guid>
-      <pubDate>Thu, 31 Dec 2026 10:22:06 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7641 (OPEN)
-
-Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</description>
-    </item>
-    <item>
       <title>[DRAFT] aurora-silicon/linux#8689: phy: apple: t6040-usb2: power off bootloader-enabled idle eUSB2 PHYs on Type-C ports</title>
       <link>https://github.com/aurora-silicon/linux/pull/8689</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#8689</guid>
@@ -225,28 +257,6 @@ Replace QStringLiteral("@desktop@") with QString::fromUtf8("@desktop@") (plus in
       <description>aurora-silicon/linux#8721 (OPEN)
 
 Fixes two memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 XDomain and ThunderboltIP peers (rebased onto main after 8709 landed the switch.c and ctl.c fixes): - Prope…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7636: drm/apple: batch IOMFB RTKit messages via recv_message_early ring</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7636</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7636</guid>
-      <pubDate>Thu, 31 Dec 2026 09:21:40 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7636 (OPEN)
-
-Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp's RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#8747: drm/aurora: support multiple end-timestamp copies per packet</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8747</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8747</guid>
-      <pubDate>Thu, 31 Dec 2026 08:56:03 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#8747 (OPEN)
-
-Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#9023: memory: apple: mcc: enable T6041 per-channel DCS dynamic power gating</title>
@@ -826,39 +836,6 @@ Gate four unguarded optional outer full-pipeline retry sites on AGX_MAX_TRIAL_IN
       <description>aurora-silicon/fedora-aurora#1222 (MERGED)
 
 Packages the KMS plane YCbCr COLOR_RANGE property index fix for both Fedora 44 (mutter 50.7, Release 1.aurora - 2.aurora, 0013-kms-plane-fix-ycbcr-color-range-prop-index.patch) and Fedora 45 (mutter 51.2, Rele…</description>
-    </item>
-    <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.5: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
-      <pubDate>Mon, 28 Dec 2026 05:34:00 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6339 (OPEN)
-
-Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/linux#8815: arm64: dts: apple: t6041-j614c-j616c: add SMC fan guard keys</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8815</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8815</guid>
-      <pubDate>Sun, 27 Dec 2026 15:16:45 GMT</pubDate>
-      <category>linux</category>
-      <category>merged</category>
-      <description>aurora-silicon/linux#8815 (MERGED)
-
-Add apple,fan-guard-keys, apple,fan-guard-millicelsius (100 C), and apple,fan-guard-hysteresis-millicelsius (10 C) to &amp;smc_hwmon in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching the other MacBook…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/linux#8718: drm/aurora: coalesce KICK hot-path locks, M5 tx locks/barriers, and timeline GC</title>
-      <link>https://github.com/aurora-silicon/linux/pull/8718</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#8718</guid>
-      <pubDate>Sun, 27 Dec 2026 09:47:54 GMT</pubDate>
-      <category>linux</category>
-      <category>merged</category>
-      <description>aurora-silicon/linux#8718 (MERGED)
-
-- Coalesce steady-state Queue::inner lock acquisitions in prepare_kick_unlocked() (one consolidated prepare_sksm_fast_check() pass instead of 20+ sequential acquisitions when backlogs are empty and graphs/bulk…</description>
     </item>
     <item>
       <title>[CLOSED] omacom/omarchy-pkgs#6216: hyprland 0.57.2-28: fix HiDPI opaque checks, subsurface scanout, and ondemand CTM</title>
