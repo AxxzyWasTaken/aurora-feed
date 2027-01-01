@@ -5,8 +5,61 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 18:03:19 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:59:49 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-37: power wave, YUV/browser underlay, 2x Retina supersampling, trackpad physics, and render optimizations</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
+      <pubDate>Fri, 01 Jan 2027 23:46:10 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6340 (OPEN)
+
+Rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). Preserves plugin ABI for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to C…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/debian-aurora#465: mutter: fix YCbCr color range property index lookup (51.0-3+aurora9)</title>
+      <link>https://github.com/aurora-silicon/debian-aurora/pull/465</link>
+      <guid isPermaLink="false">pr:aurora-silicon/debian-aurora#465</guid>
+      <pubDate>Fri, 01 Jan 2027 23:23:58 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/debian-aurora#465 (OPEN)
+
+Add 0013-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 51.0-3+aurora9. In meta_kms_plane_update_set_color_range(), prop_table.p…</description>
+    </item>
+    <item>
+      <title>[OPEN] omacom/omarchy-pkgs#6339: aquamarine 0.16.0-2.6: scaled YUV scanout, overlay/underlay planes, modifier validation, and KMS primary scaling</title>
+      <link>https://github.com/omacom/omarchy-pkgs/pull/6339</link>
+      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6339</guid>
+      <pubDate>Fri, 01 Jan 2027 22:52:33 GMT</pubDate>
+      <category>omarchy</category>
+      <category>open</category>
+      <description>omacom/omarchy-pkgs#6339 (OPEN)
+
+Rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -Np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: Hardware-scaled YUV (NV12/P010) pri…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/aurora-lily#435: qwen4exp: support 48-layer hidden_size=2048 models and Q4_0 paged n-gram tables</title>
+      <link>https://github.com/aurora-silicon/aurora-lily/pull/435</link>
+      <guid isPermaLink="false">pr:aurora-silicon/aurora-lily#435</guid>
+      <pubDate>Fri, 01 Jan 2027 21:15:50 GMT</pubDate>
+      <category>merged</category>
+      <description>aurora-silicon/aurora-lily#435 (MERGED)
+
+Enable 48-layer hidden_size=2048 qwen4exp checkpoints (such as Agnes-3.1-Flash: 48 trunk layers + 1 MTP layer at blk.48, 256 experts, 1M context, Q4_0 paged per_layer_token_embd.weight) and GPU BF16 dequantiza…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
+      <link>https://github.com/aurora-silicon/linux/pull/7641</link>
+      <guid isPermaLink="false">pr:aurora-silicon/linux#7641</guid>
+      <pubDate>Fri, 01 Jan 2027 18:45:49 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/linux#7641 (OPEN)
+
+Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</description>
+    </item>
     <item>
       <title>[OPEN] aurora-silicon/wine#30: ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</title>
       <link>https://github.com/aurora-silicon/wine/pull/30</link>
@@ -71,16 +124,6 @@ Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB A
 Add 0016-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. In meta_kms_plane_update_set_color_range(), pro…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/debian-aurora#465: mutter: fix YCbCr color range property index lookup (51.0-3+aurora9)</title>
-      <link>https://github.com/aurora-silicon/debian-aurora/pull/465</link>
-      <guid isPermaLink="false">pr:aurora-silicon/debian-aurora#465</guid>
-      <pubDate>Fri, 01 Jan 2027 07:31:29 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/debian-aurora#465 (OPEN)
-
-Add 0013-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 51.0-3+aurora9. In meta_kms_plane_update_set_color_range(), prop_table.p…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/linux#9061: drm/aurora: fix G17P stamp-wait and ooo_start inflation in FeedDetector and fdinfo</title>
       <link>https://github.com/aurora-silicon/linux/pull/9061</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#9061</guid>
@@ -112,17 +155,6 @@ Move aop_spkr speaker sense-ring consumption into a shared SpinLockIrq-serialize
       <description>aurora-silicon/linux#9023 (OPEN)
 
 Enable PMGR-guarded per-channel DRAM Channel Subsystem (DCS_CTL BIT(12)) dynamic power gating on T6041 (M4 Max) across mcc, t6041-sleep, DT bindings, and t6041.dtsi, plus harden MCC cache-plane flush timeout a…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/linux#7641: cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7641</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7641</guid>
-      <pubDate>Fri, 01 Jan 2027 06:51:19 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/linux#7641 (OPEN)
-
-Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/linux#7633: pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</title>
@@ -753,17 +785,6 @@ Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora10 -
 - Fix FenceContexts::new_fence_in()'s off-by-one bounds check (context = self.count) and add FenceContexts::context_id(). - Defer FenceContexts::new_fence_in() from StampSlot::prepare_in() into StampSlot::push…</description>
     </item>
     <item>
-      <title>[OPEN] omacom/omarchy-pkgs#6340: hyprland 0.57.2-34: power wave, YUV/browser underlay, 2x Retina supersampling, trackpad physics, and render optimizations</title>
-      <link>https://github.com/omacom/omarchy-pkgs/pull/6340</link>
-      <guid isPermaLink="false">pr:omacom/omarchy-pkgs#6340</guid>
-      <pubDate>Tue, 29 Dec 2026 03:09:29 GMT</pubDate>
-      <category>omarchy</category>
-      <category>open</category>
-      <description>omacom/omarchy-pkgs#6340 (OPEN)
-
-Rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). Preserves plugin ABI for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to C…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/alarm-aurora#1073: kwin-aurora: enable Apple DCP legacy YCbCr offload and underlay planes</title>
       <link>https://github.com/aurora-silicon/alarm-aurora/pull/1073</link>
       <guid isPermaLink="false">pr:aurora-silicon/alarm-aurora#1073</guid>
@@ -804,28 +825,6 @@ Packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora
       <description>aurora-silicon/linux#8719 (MERGED)
 
 - Track per-BO live mapping counts, aliased BO count, and single_page mapping count inside Mappings (using pre-reserved RBTreeNodeReservation nodes alongside MapNode, keeping VmMapping at 32 bytes), and mirror…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/linux#7651: hwmon: macsmc: add short per-sensor temperature TTL cache</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7651</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7651</guid>
-      <pubDate>Tue, 29 Dec 2026 02:27:16 GMT</pubDate>
-      <category>linux</category>
-      <category>merged</category>
-      <description>aurora-silicon/linux#7651 (MERGED)
-
-Add a 300 ms per-sensor temperature TTL cache (MACSMC_HWMON_CACHE_TTL) in macsmc-hwmon to avoid redundant synchronous RTKit SMC mailbox round-trips across OF thermal zones, die_hottest, die-group channels, and…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/linux#7538: soc: apple: clpc: require two busy samples for third-quartile CPU lift</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7538</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7538</guid>
-      <pubDate>Tue, 29 Dec 2026 02:25:40 GMT</pubDate>
-      <category>linux</category>
-      <category>merged</category>
-      <description>aurora-silicon/linux#7538 (MERGED)
-
-Require two consecutive busy samples (nominally 8 ms) before apple_clpc_cluster_step() lifts DCS/fabric floors for a cluster not covered by @e_cluster_max_capacity in the third frequency quartile (q == 2, 50–7…</description>
     </item>
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
