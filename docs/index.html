@@ -1020,7 +1020,7 @@
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
         everyone; the other titles are written for developers. So far: 4 milestones, 31 merged
-        changes and 47 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
+        changes and 45 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
       <div class="ledger-tools" aria-label="Filter the changelog">
@@ -1037,8 +1037,32 @@
       </div>
 
       <div class="ledger" id="feed">
-      <article class="ledger-row" id="pr-aurora-silicon-mesa-5289" data-tags="mesa open" data-search="aurora-silicon/mesa#5289 agx: narrow 16-bit texture returns across acyclic nir_phi webs  extend agx_nir_opt_16bit_tex_returns() to collect connected acyclic webs of narrowable 32-bit float textures, nir_phi, mov, and vec2/vec3/vec4 nodes (e.g., if (cond) { txd } else { tex } - phi - f2f16). - ever…   mesa open">
+      <article class="ledger-row" id="pr-aurora-silicon-wine-30" data-tags="linux open" data-search="aurora-silicon/wine#30 ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 mib  1. size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 kib). on 16 kib/64 kib arm64 linux kernels, setting vprot_read on only the first…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#30</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/30" target="_blank" rel="noopener noreferrer">ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</a>
+          </div>
+          <p class="ledger-summary">1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-01T12:37:48Z" title="2027-01-01 12:37 UTC">2027-01-01</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-wine-29" data-tags="open" data-search="aurora-silicon/wine#29 ntdll: preserve apple apflg bit 27 in arm64 cpsr mask when supported  preserve apple apflg bit 27 (0x08000000, af) in wine&#x27;s arm64 cpsr_user_mask on linux aarch64 hosts that advertise hwcap3_apple_apflg (at_hwcap3 bit 63), while keeping 32-bit armnt contexts and non-apple arm64…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#29</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/29" target="_blank" rel="noopener noreferrer">ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</a>
+          </div>
+          <p class="ledger-summary">Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine&#x27;s ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-01T12:37:45Z" title="2027-01-01 12:37 UTC">2027-01-01</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-mesa-5289" data-tags="merged mesa" data-search="aurora-silicon/mesa#5289 agx: narrow 16-bit texture returns across acyclic nir_phi webs  extend agx_nir_opt_16bit_tex_returns() to collect connected acyclic webs of narrowable 32-bit float textures, nir_phi, mov, and vec2/vec3/vec4 nodes (e.g., if (cond) { txd } else { tex } - phi - f2f16). - ever…   merged mesa">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
             <span class="ledger-repo">aurora-silicon/mesa#5289</span>
@@ -1047,7 +1071,31 @@
           <p class="ledger-summary">Extend agx_nir_opt_16bit_tex_returns() to collect connected acyclic webs of narrowable 32-bit float textures, nir_phi, mov, and vec2/vec3/vec4 nodes (e.g., if (cond) { txd } else { tex } - phi - f2f16). - Ever…</p>
           
         </div>
-        <time class="ledger-date" datetime="2027-01-01T07:57:49Z" title="2027-01-01 07:57 UTC">2027-01-01</time>
+        <time class="ledger-date" datetime="2027-01-01T12:08:56Z" title="2027-01-01 12:08 UTC">2027-01-01</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-mesa-5318" data-tags="merged mesa" data-search="aurora-silicon/mesa#5318 asahi/lib: fix scheduling flake in completed_timeline churn stress test  fixes the scheduling flake in test_lockless_completed_timeline_concurrent_stress() (src/aurora/lib/tests/test-aurora-submit.c, introduced in 5313, seen as sigabrt on assert(ctx.churn_hits 0) in ci): - after al…   merged mesa">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/mesa#5318</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/5318" target="_blank" rel="noopener noreferrer">asahi/lib: fix scheduling flake in completed_timeline churn stress test</a>
+          </div>
+          <p class="ledger-summary">Fixes the scheduling flake in test_lockless_completed_timeline_concurrent_stress() (src/aurora/lib/tests/test-aurora-submit.c, introduced in 5313, seen as SIGABRT on assert(ctx.churn_hits 0) in CI): - After al…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-01T11:41:03Z" title="2027-01-01 11:41 UTC">2027-01-01</time>
+      </article>
+      <article class="ledger-row" id="pr-axxzywastaken-cordial-silicon-4" data-tags="merged" data-search="axxzywastaken/cordial-silicon#4 native 16k elf loader, thp/mimalloc tuning, inline futex pthreads, and multi-cluster core count  reduce cpu overhead, page-fault storms, and memory-mapping penalties on 16 kib apple silicon linux hosts while keeping x86_64 and non-16k-aligned elfs safe: - native 16 kib elf loader (patches/0009-native-page…   merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">AxxzyWasTaken/cordial-silicon#4</span>
+            <a class="ledger-title" href="https://github.com/AxxzyWasTaken/cordial-silicon/pull/4" target="_blank" rel="noopener noreferrer">Native 16K ELF loader, THP/mimalloc tuning, inline futex pthreads, and multi-cluster core count</a>
+          </div>
+          <p class="ledger-summary">Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB Apple Silicon Linux hosts while keeping x86_64 and non-16K-aligned ELFs safe: - Native 16 KiB ELF loader (patches/0009-native-page…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-01T11:17:06Z" title="2027-01-01 11:17 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora6)  add 0016-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. in meta_kms_plane_update_set_color_range(), pro…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1205,18 +1253,6 @@
         </div>
         <time class="ledger-date" datetime="2027-01-01T06:04:24Z" title="2027-01-01 06:04 UTC">2027-01-01</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-30" data-tags="linux open" data-search="aurora-silicon/wine#30 ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 mib  1. size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 kib). on 16 kib/64 kib arm64 linux kernels, setting vprot_read on only the first…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#30</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/30" target="_blank" rel="noopener noreferrer">ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</a>
-          </div>
-          <p class="ledger-summary">1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T05:55:16Z" title="2027-01-01 05:55 UTC">2027-01-01</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1221" data-tags="mesa open" data-search="aurora-silicon/fedora-aurora#1221 firefox: enable wayland native video layers on apple silicon (mesa/agx)  packages wayland-native-video-layers-sdr-scanout.patch as patch906 for firefox 162.0.2 (release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across f44 and f45, byte-identical across alarm-aurora 1074, debia…   mesa open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1228,18 +1264,6 @@
           
         </div>
         <time class="ledger-date" datetime="2027-01-01T05:50:33Z" title="2027-01-01 05:50 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-29" data-tags="open" data-search="aurora-silicon/wine#29 ntdll: preserve apple apflg bit 27 in arm64 cpsr mask when supported  preserve apple apflg bit 27 (0x08000000, af) in wine&#x27;s arm64 cpsr_user_mask on linux aarch64 hosts that advertise hwcap3_apple_apflg (at_hwcap3 bit 63), while keeping 32-bit armnt contexts and non-apple arm64…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#29</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/29" target="_blank" rel="noopener noreferrer">ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</a>
-          </div>
-          <p class="ledger-summary">Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine&#x27;s ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T05:45:36Z" title="2027-01-01 05:45 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-vkd3d-proton-48" data-tags="open" data-search="aurora-silicon/vkd3d-proton#48 vkd3d: fix out-of-bounds multi-rt indexing in relaxed resuming beginrenderpass  1. fix a pre-existing out-of-bounds read in d3d12_command_list_beginrenderpass() under relaxed resuming passes where rt[i].beginningaccess indexed render_targets[2 i] past the end of render_targets (rt is alre…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1589,18 +1613,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-30T05:23:43Z" title="2026-12-30 05:23 UTC">2026-12-30</time>
       </article>
-      <article class="ledger-row" id="pr-axxzywastaken-cordial-silicon-4" data-tags="open" data-search="axxzywastaken/cordial-silicon#4 native 16k elf loader, thp/mimalloc tuning, inline futex pthreads, and multi-cluster core count  reduce cpu overhead, page-fault storms, and memory-mapping penalties on 16 kib apple silicon linux hosts while keeping x86_64 and non-16k-aligned elfs safe: - native 16 kib elf loader (patches/0009-native-page…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">AxxzyWasTaken/cordial-silicon#4</span>
-            <a class="ledger-title" href="https://github.com/AxxzyWasTaken/cordial-silicon/pull/4" target="_blank" rel="noopener noreferrer">Native 16K ELF loader, THP/mimalloc tuning, inline futex pthreads, and multi-cluster core count</a>
-          </div>
-          <p class="ledger-summary">Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB Apple Silicon Linux hosts while keeping x86_64 and non-16K-aligned ELFs safe: - Native 16 KiB ELF loader (patches/0009-native-page…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T23:29:32Z" title="2026-12-29 23:29 UTC">2026-12-29</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-9060" data-tags="linux merged" data-search="aurora-silicon/linux#9060 drm/aurora: raise g17p single-pair render slots to 36 (0x24)  raise g17p/hal200 sksm_render_slots(false) from 32 to 36 (0x24), matching the stock parameter-buffer scratch ring capacity (sksm_g17p_pb_scratch_slots = 0x24) already initialized in pb_graph. - on single-pair…   linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
@@ -1937,42 +1949,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-29T02:25:40Z" title="2026-12-29 02:25 UTC">2026-12-29</time>
       </article>
-      <article class="ledger-row" id="pr-djdeveloperr-hyprland-enhancements-9" data-tags="merged omarchy" data-search="djdeveloperr/hyprland-enhancements#9 0003: add gestures:trackpad_smoothing toggle for 1:1 drag tracking  adds a gestures:trackpad_smoothing boolean config option (default true, preserving existing behavior) in patches/0003-hyprland-macos-gesture-physics.patch and documents it in readme.md: - registers gestures:tr…   merged omarchy">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">DjDeveloperr/hyprland-enhancements#9</span>
-            <a class="ledger-title" href="https://github.com/DjDeveloperr/hyprland-enhancements/pull/9" target="_blank" rel="noopener noreferrer">0003: add gestures:trackpad_smoothing toggle for 1:1 drag tracking</a>
-          </div>
-          <p class="ledger-summary">Adds a gestures:trackpad_smoothing boolean config option (default true, preserving existing behavior) in patches/0003-hyprland-macos-gesture-physics.patch and documents it in README.md: - Registers gestures:tr…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T02:23:34Z" title="2026-12-29 02:23 UTC">2026-12-29</time>
-      </article>
-      <article class="ledger-row" id="pr-djdeveloperr-hyprland-enhancements-8" data-tags="merged omarchy" data-search="djdeveloperr/hyprland-enhancements#8 0001: skip fb_damage_clips on scaled primary planes and guard crtcsize fallback  fixes two atomic drm edge cases in patches/0001-aquamarine-drm-hardware-plane-scaling.patch (src/backend/drm/impl/atomic.cpp): - fall back to mode- pixelsize (state.mode ? state.mode : state.custommode) when d…   merged omarchy">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">DjDeveloperr/hyprland-enhancements#8</span>
-            <a class="ledger-title" href="https://github.com/DjDeveloperr/hyprland-enhancements/pull/8" target="_blank" rel="noopener noreferrer">0001: skip FB_DAMAGE_CLIPS on scaled primary planes and guard crtcSize fallback</a>
-          </div>
-          <p class="ledger-summary">Fixes two atomic DRM edge cases in patches/0001-aquamarine-drm-hardware-plane-scaling.patch (src/backend/drm/impl/Atomic.cpp): - Fall back to MODE- pixelSize (STATE.mode ? STATE.mode : STATE.customMode) when d…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T02:23:29Z" title="2026-12-29 02:23 UTC">2026-12-29</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7537" data-tags="linux merged" data-search="aurora-silicon/linux#7537 drm/aurora: lower asymmetric p-core uclamp_min floor to max_non_top + 1  lower top_cpu_util_min() on asymmetric topologies (0 384 on t6040/t6041 where live e-core capacity is 383). both cfs util_fits_cpu() and rt rt_task_fits_capacity() compare uclamp_min directly against cpu capac…   linux merged">
-        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7537</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7537" target="_blank" rel="noopener noreferrer">drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</a>
-          </div>
-          <p class="ledger-summary">Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T02:00:55Z" title="2026-12-29 02:00 UTC">2026-12-29</time>
-      </article>
       <article class="ledger-row is-milestone" id="milestone-m4-max-k304-bat-max" data-tags="linux mesa milestone power" data-search="aurora-silicon/linux linux 7.4 (k304-bat-max) + mesa w77 + el2 deep sleep power record new record: less power in all five tests stacked all 18 j616c battery fixes (including #7637 mini-led sub-zone blm skip, #7641 deferred cluster unpark, #7645 clpc dcs/soc ladder, #7426 plane[45] nv12 underlay, t6041 continuous clpc effort controller, and wkdm zswap) with working el2 deep sleep (0.68 ms gpu warm restart) and mesa w77, breaking all 5 hardware-measured power records. 18 linux battery fixes and the newest graphics driver now run together, with deep sleep working. doing nothing, light desktop use, video and scrolling all reached their lowest power draw so far. static idle: 3.49 w -&gt; 2.38 w median (min 2.34 w, ~41.9-42.6h runtime, -51% vs macos) active desktop (60 hz ui compositing): 5.50 w -&gt; 3.04 w median (min 2.91 w, -45%, ~32.7h, dcs=0 soc=0) windowed mpv hw underlay (plane[45] nv12): 8.83 w -&gt; 3.16 w median (min 3.07 w, -64%, 0.6 gpu irq/s, ~31.6h) browser vp9 playback (helium va-api): 8.50 w -&gt; 3.56 w median (min 3.31 w, -58%, ~28.0h) 120fps nonstop scroll: 15.50 w -&gt; 5.71 w median (min 5.64 w, -63%, fps=120 long=0, host_gpu 31 permille, dcs 0 / soc 0, ~17.5h) linux mesa milestone power">
         <div class="ledger-status"><span class="pill pill-milestone">Milestone</span></div>
         <div class="ledger-main">
@@ -2025,12 +2001,12 @@
       <div class="ledger-empty hidden" id="ledger-empty">Nothing matches. Try another word or pick All.</div>
       <div class="ledger-foot">
         <button class="more-btn hidden" id="ledger-more" type="button">Show all</button>
-        <span class="count-note" id="visible-count" role="status">Showing 82 of 82</span>
+        <span class="count-note" id="visible-count" role="status">Showing 80 of 80</span>
       </div>
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2027-01-01 09:35 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2027-01-01 18:03 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>

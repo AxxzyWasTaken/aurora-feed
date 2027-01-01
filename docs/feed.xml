@@ -5,18 +5,60 @@
     <link>https://axxzywastaken.github.io/aurora-feed/</link>
     <description>Measured battery life of a 16-inch M4 Max MacBook Pro running Linux, before and after: 32% to 64% less power. Where the gains come from in plain English, plus a live changelog of the public Linux, Mesa and Omarchy work.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:35:22 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 18:03:19 GMT</lastBuildDate>
     <atom:link href="https://axxzywastaken.github.io/aurora-feed/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>[OPEN] aurora-silicon/mesa#5289: agx: narrow 16-bit texture returns across acyclic nir_phi webs</title>
+      <title>[OPEN] aurora-silicon/wine#30: ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</title>
+      <link>https://github.com/aurora-silicon/wine/pull/30</link>
+      <guid isPermaLink="false">pr:aurora-silicon/wine#30</guid>
+      <pubDate>Fri, 01 Jan 2027 12:37:48 GMT</pubDate>
+      <category>linux</category>
+      <category>open</category>
+      <description>aurora-silicon/wine#30 (OPEN)
+
+1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</description>
+    </item>
+    <item>
+      <title>[OPEN] aurora-silicon/wine#29: ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</title>
+      <link>https://github.com/aurora-silicon/wine/pull/29</link>
+      <guid isPermaLink="false">pr:aurora-silicon/wine#29</guid>
+      <pubDate>Fri, 01 Jan 2027 12:37:45 GMT</pubDate>
+      <category>open</category>
+      <description>aurora-silicon/wine#29 (OPEN)
+
+Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine's ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/mesa#5289: agx: narrow 16-bit texture returns across acyclic nir_phi webs</title>
       <link>https://github.com/aurora-silicon/mesa/pull/5289</link>
       <guid isPermaLink="false">pr:aurora-silicon/mesa#5289</guid>
-      <pubDate>Fri, 01 Jan 2027 07:57:49 GMT</pubDate>
+      <pubDate>Fri, 01 Jan 2027 12:08:56 GMT</pubDate>
+      <category>merged</category>
       <category>mesa</category>
-      <category>open</category>
-      <description>aurora-silicon/mesa#5289 (OPEN)
+      <description>aurora-silicon/mesa#5289 (MERGED)
 
 Extend agx_nir_opt_16bit_tex_returns() to collect connected acyclic webs of narrowable 32-bit float textures, nir_phi, mov, and vec2/vec3/vec4 nodes (e.g., if (cond) { txd } else { tex } - phi - f2f16). - Ever…</description>
+    </item>
+    <item>
+      <title>[MERGED] aurora-silicon/mesa#5318: asahi/lib: fix scheduling flake in completed_timeline churn stress test</title>
+      <link>https://github.com/aurora-silicon/mesa/pull/5318</link>
+      <guid isPermaLink="false">pr:aurora-silicon/mesa#5318</guid>
+      <pubDate>Fri, 01 Jan 2027 11:41:03 GMT</pubDate>
+      <category>merged</category>
+      <category>mesa</category>
+      <description>aurora-silicon/mesa#5318 (MERGED)
+
+Fixes the scheduling flake in test_lockless_completed_timeline_concurrent_stress() (src/aurora/lib/tests/test-aurora-submit.c, introduced in 5313, seen as SIGABRT on assert(ctx.churn_hits 0) in CI): - After al…</description>
+    </item>
+    <item>
+      <title>[MERGED] AxxzyWasTaken/cordial-silicon#4: Native 16K ELF loader, THP/mimalloc tuning, inline futex pthreads, and multi-cluster core count</title>
+      <link>https://github.com/AxxzyWasTaken/cordial-silicon/pull/4</link>
+      <guid isPermaLink="false">pr:AxxzyWasTaken/cordial-silicon#4</guid>
+      <pubDate>Fri, 01 Jan 2027 11:17:06 GMT</pubDate>
+      <category>merged</category>
+      <description>AxxzyWasTaken/cordial-silicon#4 (MERGED)
+
+Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB Apple Silicon Linux hosts while keeping x86_64 and non-16K-aligned ELFs safe: - Native 16 KiB ELF loader (patches/0009-native-page…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/ubuntu-aurora#170: mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora6)</title>
@@ -160,17 +202,6 @@ Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile 
 Replace the blanket uses_fbfetch_output bailout and over-broad block_has_local_pixel_load check in agx_nir_opt_sink_varyings with precise pixel-interlock CFG barriers: - Compute post-interlock blocks via forwa…</description>
     </item>
     <item>
-      <title>[OPEN] aurora-silicon/wine#30: ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</title>
-      <link>https://github.com/aurora-silicon/wine/pull/30</link>
-      <guid isPermaLink="false">pr:aurora-silicon/wine#30</guid>
-      <pubDate>Fri, 01 Jan 2027 05:55:16 GMT</pubDate>
-      <category>linux</category>
-      <category>open</category>
-      <description>aurora-silicon/wine#30 (OPEN)
-
-1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</description>
-    </item>
-    <item>
       <title>[OPEN] aurora-silicon/fedora-aurora#1221: firefox: enable Wayland native video layers on Apple Silicon (Mesa/AGX)</title>
       <link>https://github.com/aurora-silicon/fedora-aurora/pull/1221</link>
       <guid isPermaLink="false">pr:aurora-silicon/fedora-aurora#1221</guid>
@@ -180,16 +211,6 @@ Replace the blanket uses_fbfetch_output bailout and over-broad block_has_local_p
       <description>aurora-silicon/fedora-aurora#1221 (OPEN)
 
 Packages wayland-native-video-layers-sdr-scanout.patch as Patch906 for firefox 162.0.2 (Release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across F44 and F45, byte-identical across alarm-aurora 1074, debia…</description>
-    </item>
-    <item>
-      <title>[OPEN] aurora-silicon/wine#29: ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</title>
-      <link>https://github.com/aurora-silicon/wine/pull/29</link>
-      <guid isPermaLink="false">pr:aurora-silicon/wine#29</guid>
-      <pubDate>Fri, 01 Jan 2027 05:45:36 GMT</pubDate>
-      <category>open</category>
-      <description>aurora-silicon/wine#29 (OPEN)
-
-Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine's ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</description>
     </item>
     <item>
       <title>[OPEN] aurora-silicon/vkd3d-proton#48: vkd3d: fix out-of-bounds multi-RT indexing in relaxed resuming BeginRenderPass</title>
@@ -509,16 +530,6 @@ Allow macsmc-hwmon active fan profile ceilings (balanced 10 C lead, low-power 4 
 Why Watching Go Live streams and incoming call video on Linux currently decodes every frame on the CPU (libwebrtc FFmpeg / dav1d / native/hevc.c). On laptops — especially high-DPI 1080p/1440p60 streams — softw…</description>
     </item>
     <item>
-      <title>[OPEN] AxxzyWasTaken/cordial-silicon#4: Native 16K ELF loader, THP/mimalloc tuning, inline futex pthreads, and multi-cluster core count</title>
-      <link>https://github.com/AxxzyWasTaken/cordial-silicon/pull/4</link>
-      <guid isPermaLink="false">pr:AxxzyWasTaken/cordial-silicon#4</guid>
-      <pubDate>Tue, 29 Dec 2026 23:29:32 GMT</pubDate>
-      <category>open</category>
-      <description>AxxzyWasTaken/cordial-silicon#4 (OPEN)
-
-Reduce CPU overhead, page-fault storms, and memory-mapping penalties on 16 KiB Apple Silicon Linux hosts while keeping x86_64 and non-16K-aligned ELFs safe: - Native 16 KiB ELF loader (patches/0009-native-page…</description>
-    </item>
-    <item>
       <title>[MERGED] aurora-silicon/linux#9060: drm/aurora: raise G17P single-pair render slots to 36 (0x24)</title>
       <link>https://github.com/aurora-silicon/linux/pull/9060</link>
       <guid isPermaLink="false">pr:aurora-silicon/linux#9060</guid>
@@ -815,39 +826,6 @@ Add a 300 ms per-sensor temperature TTL cache (MACSMC_HWMON_CACHE_TTL) in macsmc
       <description>aurora-silicon/linux#7538 (MERGED)
 
 Require two consecutive busy samples (nominally 8 ms) before apple_clpc_cluster_step() lifts DCS/fabric floors for a cluster not covered by @e_cluster_max_capacity in the third frequency quartile (q == 2, 50–7…</description>
-    </item>
-    <item>
-      <title>[MERGED] DjDeveloperr/hyprland-enhancements#9: 0003: add gestures:trackpad_smoothing toggle for 1:1 drag tracking</title>
-      <link>https://github.com/DjDeveloperr/hyprland-enhancements/pull/9</link>
-      <guid isPermaLink="false">pr:DjDeveloperr/hyprland-enhancements#9</guid>
-      <pubDate>Tue, 29 Dec 2026 02:23:34 GMT</pubDate>
-      <category>merged</category>
-      <category>omarchy</category>
-      <description>DjDeveloperr/hyprland-enhancements#9 (MERGED)
-
-Adds a gestures:trackpad_smoothing boolean config option (default true, preserving existing behavior) in patches/0003-hyprland-macos-gesture-physics.patch and documents it in README.md: - Registers gestures:tr…</description>
-    </item>
-    <item>
-      <title>[MERGED] DjDeveloperr/hyprland-enhancements#8: 0001: skip FB_DAMAGE_CLIPS on scaled primary planes and guard crtcSize fallback</title>
-      <link>https://github.com/DjDeveloperr/hyprland-enhancements/pull/8</link>
-      <guid isPermaLink="false">pr:DjDeveloperr/hyprland-enhancements#8</guid>
-      <pubDate>Tue, 29 Dec 2026 02:23:29 GMT</pubDate>
-      <category>merged</category>
-      <category>omarchy</category>
-      <description>DjDeveloperr/hyprland-enhancements#8 (MERGED)
-
-Fixes two atomic DRM edge cases in patches/0001-aquamarine-drm-hardware-plane-scaling.patch (src/backend/drm/impl/Atomic.cpp): - Fall back to MODE- pixelSize (STATE.mode ? STATE.mode : STATE.customMode) when d…</description>
-    </item>
-    <item>
-      <title>[MERGED] aurora-silicon/linux#7537: drm/aurora: lower asymmetric P-core uclamp_min floor to max_non_top + 1</title>
-      <link>https://github.com/aurora-silicon/linux/pull/7537</link>
-      <guid isPermaLink="false">pr:aurora-silicon/linux#7537</guid>
-      <pubDate>Tue, 29 Dec 2026 02:00:55 GMT</pubDate>
-      <category>linux</category>
-      <category>merged</category>
-      <description>aurora-silicon/linux#7537 (MERGED)
-
-Lower top_cpu_util_min() on asymmetric topologies (0 384 on T6040/T6041 where live E-core capacity is 383). Both CFS util_fits_cpu() and RT rt_task_fits_capacity() compare uclamp_min directly against CPU capac…</description>
     </item>
     <item>
       <title>Linux 7.4 (k304-bat-max) + Mesa w77 + EL2 Deep Sleep Power Record</title>
