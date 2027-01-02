@@ -1019,8 +1019,8 @@
       <h2 id="h-ledger">Changelog</h2>
       <p class="section-lead" style="margin-top:14px">
         Public code changes by AxxzyWasTaken, updated from GitHub every 30 minutes. Milestones are written for
-        everyone; the other titles are written for developers. So far: 4 milestones, 30 merged
-        changes and 46 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
+        everyone; the other titles are written for developers. So far: 4 milestones, 32 merged
+        changes and 44 open ones. Follow along by <a href="feed.xml">RSS</a> or <a href="atom.xml">Atom</a>.
       </p>
 
       <div class="ledger-tools" aria-label="Filter the changelog">
@@ -1037,17 +1037,269 @@
       </div>
 
       <div class="ledger" id="feed">
-      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6340" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6340 hyprland 0.57.2-37: power wave, yuv/browser underlay, 2x retina supersampling, trackpad physics, and render optimizations  rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). preserves plugin abi for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to c…   omarchy open">
+      <article class="ledger-row" id="pr-aurora-silicon-mesa-5241" data-tags="mesa open" data-search="aurora-silicon/mesa#5241 aurora/vk: re-admit disjoint alias_bit storage render targets to agx3b compression  re-admit vk_image_create_alias_bit into gen9 (g15/g16/g17p) agx3b lossless tile compression for color_attachment | storage render targets so disjoint placed targets on heaps without an overlapping heap-wide vk…   mesa open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
           <div class="ledger-head">
-            <span class="ledger-repo">omacom/omarchy-pkgs#6340</span>
-            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6340" target="_blank" rel="noopener noreferrer">hyprland 0.57.2-37: power wave, YUV/browser underlay, 2x Retina supersampling, trackpad physics, and render optimizations</a>
+            <span class="ledger-repo">aurora-silicon/mesa#5241</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/5241" target="_blank" rel="noopener noreferrer">aurora/vk: re-admit disjoint ALIAS_BIT storage render targets to AGX3B compression</a>
           </div>
-          <p class="ledger-summary">Rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). Preserves plugin ABI for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to C…</p>
+          <p class="ledger-summary">Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile compression for COLOR_ATTACHMENT | STORAGE render targets so disjoint placed targets on heaps without an overlapping heap-wide Vk…</p>
           
         </div>
-        <time class="ledger-date" datetime="2027-01-01T23:46:10Z" title="2027-01-01 23:46 UTC">2027-01-01</time>
+        <time class="ledger-date" datetime="2027-01-02T04:21:19Z" title="2027-01-02 04:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-wine-30" data-tags="linux merged" data-search="aurora-silicon/wine#30 ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 mib  1. size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 kib). on 16 kib/64 kib arm64 linux kernels, setting vprot_read on only the first…   linux merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#30</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/30" target="_blank" rel="noopener noreferrer">ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</a>
+          </div>
+          <p class="ledger-summary">1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T02:33:01Z" title="2027-01-02 02:33 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-wine-29" data-tags="merged" data-search="aurora-silicon/wine#29 ntdll: preserve apple apflg bit 27 in arm64 cpsr mask when supported  preserve apple apflg bit 27 (0x08000000, af) in wine&#x27;s arm64 cpsr_user_mask on linux aarch64 hosts that advertise hwcap3_apple_apflg (at_hwcap3 bit 63), while keeping 32-bit armnt contexts and non-apple arm64…   merged">
+        <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#29</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/29" target="_blank" rel="noopener noreferrer">ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</a>
+          </div>
+          <p class="ledger-summary">Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine&#x27;s ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T02:32:50Z" title="2027-01-02 02:32 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-vkd3d-proton-48" data-tags="open" data-search="aurora-silicon/vkd3d-proton#48 vkd3d: fix out-of-bounds multi-rt indexing in relaxed resuming beginrenderpass  1. fix a pre-existing out-of-bounds read in d3d12_command_list_beginrenderpass() under relaxed resuming passes where rt[i].beginningaccess indexed render_targets[2 i] past the end of render_targets (rt is alre…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/vkd3d-proton#48</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/vkd3d-proton/pull/48" target="_blank" rel="noopener noreferrer">vkd3d: fix out-of-bounds multi-RT indexing in relaxed resuming BeginRenderPass</a>
+          </div>
+          <p class="ledger-summary">1. Fix a pre-existing out-of-bounds read in d3d12_command_list_BeginRenderPass() under relaxed RESUMING passes where rt[i].BeginningAccess indexed render_targets[2 i] past the end of render_targets (rt is alre…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T02:26:23Z" title="2027-01-02 02:26 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-wine-3" data-tags="open" data-search="aurora-silicon/wine#3 ntdll: tighten arm64 alert spin bounds, add wfxt waits &amp; alert cache, and call sched_yield directly  rebased onto main (following 1) and updated after review to remove the global spinner concurrency cap while keeping tighter per-thread spin bounds, wfxt wait support, per-thread alert entry caching, and direct…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/wine#3</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/3" target="_blank" rel="noopener noreferrer">ntdll: Tighten ARM64 alert spin bounds, add WFxT waits &amp; alert cache, and call sched_yield directly</a>
+          </div>
+          <p class="ledger-summary">Rebased onto main (following 1) and updated after review to remove the global spinner concurrency cap while keeping tighter per-thread spin bounds, WFxT wait support, per-thread alert entry caching, and direct…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:55:55Z" title="2027-01-02 01:55 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-alarm-aurora-1075" data-tags="open" data-search="aurora-silicon/alarm-aurora#1075 mutter-aurora: fix ycbcr color_range property index lookup  packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora 51.2 (pkgrel 3 - 4): - fixes meta_kms_plane_update_set_color_range() in src/backends/native/meta-kms-plane.c to index prop_table…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/alarm-aurora#1075</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/alarm-aurora/pull/1075" target="_blank" rel="noopener noreferrer">mutter-aurora: fix YCbCr COLOR_RANGE property index lookup</a>
+          </div>
+          <p class="ledger-summary">Packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora 51.2 (pkgrel 3 - 4): - Fixes meta_kms_plane_update_set_color_range() in src/backends/native/meta-kms-plane.c to index prop_table…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:50:41Z" title="2027-01-02 01:50 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8747</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
+          </div>
+          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:23:13Z" title="2027-01-02 01:23 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-8721" data-tags="linux open" data-search="aurora-silicon/linux#8721 thunderbolt: bound xdomain property dag amplification and harden tbnet rx/tx  fixes two memory-safety and denial-of-service bugs reachable from untrusted external thunderbolt/usb4 xdomain and thunderboltip peers (rebased onto main after 8709 landed the switch.c and ctl.c fixes): - prope…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#8721</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8721" target="_blank" rel="noopener noreferrer">thunderbolt: bound XDomain property DAG amplification and harden tbnet RX/TX</a>
+          </div>
+          <p class="ledger-summary">Fixes two memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 XDomain and ThunderboltIP peers (rebased onto main after 8709 landed the switch.c and ctl.c fixes): - Prope…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:23:10Z" title="2027-01-02 01:23 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer  eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon socs: - defer cluster unpark past irq-only idle wakes: split waking from wfi (apple_soc_cpufre…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7641</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
+          </div>
+          <p class="ledger-summary">Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:46Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7636" data-tags="linux open" data-search="aurora-silicon/linux#7636 drm/apple: batch iomfb rtkit messages via recv_message_early ring  implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s rtkit ops for iomfb_endpoint (0x37) so routine 120 hz iomfb mailbox bursts stop triggering per-message gfp_atomic work allocations and wq_hig…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7636</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">drm/apple: batch IOMFB RTKit messages via recv_message_early ring</a>
+          </div>
+          <p class="ledger-summary">Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:44Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7634" data-tags="linux open" data-search="aurora-silicon/linux#7634 nvme-apple: arm cold-boot axi2af-ans gating on t6041  enable cold-boot axi2af-ans idle fabric gating on t6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on t6041: allow an optional fourth register window (&quot;axi2af&quot;) on apple,t6041-nvm…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7634</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7634" target="_blank" rel="noopener noreferrer">nvme-apple: arm cold-boot axi2af-ans gating on T6041</a>
+          </div>
+          <p class="ledger-summary">Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window (&quot;axi2af&quot;) on apple,t6041-nvm…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:42Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7633" data-tags="linux open" data-search="aurora-silicon/linux#7633 pmdomain: apple: lower audited unused boot-clkgate domains to pwrgate  add a dt-driven, census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers unused leaf boot-clkgate (target=4, actual=4) domains opted in via apple,boot-clkgate-low…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7633</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7633" target="_blank" rel="noopener noreferrer">pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</a>
+          </div>
+          <p class="ledger-summary">Add a DT-driven, census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains opted in via apple,boot-clkgate-low…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:40Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7632" data-tags="linux open" data-search="aurora-silicon/linux#7632 pci: apple: arm t6041 axi2af idle fabric gating at probe  arm the t6041 gp pcie axi2af idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7632</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</a>
+          </div>
+          <p class="ledger-summary">Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:38Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7631" data-tags="linux open" data-search="aurora-silicon/linux#7631 arm64: dts: apple: t6041-j614c-j616c: enable sn012776 shutdown-dance  enable apple,shutdown-dance on all six sn012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping sdz-supp…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7631</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7631" target="_blank" rel="noopener noreferrer">arm64: dts: apple: t6041-j614c-j616c: enable SN012776 shutdown-dance</a>
+          </div>
+          <p class="ledger-summary">Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping SDZ-supp…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:35Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7539" data-tags="linux open" data-search="aurora-silicon/linux#7539 drm/apple: v27: decouple mini-led blm settle delay from idle cache  decouple mini-led blm 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyproperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. pre…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7539</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7539" target="_blank" rel="noopener noreferrer">drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</a>
+          </div>
+          <p class="ledger-summary">Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyProperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. Pre…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:34Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7347" data-tags="linux open" data-search="aurora-silicon/linux#7347 bluetooth: hci_bcm4377: quiesce to d3hot in s2idle without wake sources  allows broadcom hci_bcm4377 bluetooth controllers to quiesce and enter pci d3hot during s2idle when bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7347</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7347" target="_blank" rel="noopener noreferrer">Bluetooth: hci_bcm4377: quiesce to D3hot in s2idle without wake sources</a>
+          </div>
+          <p class="ledger-summary">Allows Broadcom hci_bcm4377 Bluetooth controllers to quiesce and enter PCI D3hot during s2idle when Bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:29Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1221" data-tags="mesa open" data-search="aurora-silicon/fedora-aurora#1221 firefox: enable wayland native video layers on apple silicon (mesa/agx)  packages wayland-native-video-layers-sdr-scanout.patch as patch906 for firefox 162.0.2 (release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across f44 and f45, byte-identical across alarm-aurora 1074, debia…   mesa open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/fedora-aurora#1221</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1221" target="_blank" rel="noopener noreferrer">firefox: enable Wayland native video layers on Apple Silicon (Mesa/AGX)</a>
+          </div>
+          <p class="ledger-summary">Packages wayland-native-video-layers-sdr-scanout.patch as Patch906 for firefox 162.0.2 (Release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across F44 and F45, byte-identical across alarm-aurora 1074, debia…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:04Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1220" data-tags="open" data-search="aurora-silicon/fedora-aurora#1220 kwin: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin 6.8.4 (release: 3%{?dist}.aurora10 - 3%{?dist}.aurora11, rebased on main and byte-identical to aurora-silicon/alarm-aurora 1073): - patch17 (0017-drm-legacy-yuv-colo…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/fedora-aurora#1220</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1220" target="_blank" rel="noopener noreferrer">kwin: enable Apple DCP legacy YCbCr offload and underlay planes</a>
+          </div>
+          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora10 - 3%{?dist}.aurora11, rebased on main and byte-identical to aurora-silicon/alarm-aurora 1073): - Patch17 (0017-drm-legacy-yuv-colo…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:21:03Z" title="2027-01-02 01:21 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-7197" data-tags="linux open" data-search="aurora-silicon/linux#7197 drm/tiny: appletbdrm: avoid vmalloc usb dma buffers and short-read header checks  fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. usb dma-api violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#7197</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7197" target="_blank" rel="noopener noreferrer">drm/tiny: appletbdrm: avoid vmalloc USB DMA buffers and short-read header checks</a>
+          </div>
+          <p class="ledger-summary">Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T01:05:57Z" title="2027-01-02 01:05 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-9045" data-tags="linux open" data-search="aurora-silicon/linux#9045 wifi: brcmfmac: raise ps_nap tx fast-wake burst threshold to 5 frames  raise the brcmfmac ps_nap unicast tx fast-wake burst threshold from 2 to 5 frames (brcmf_ps_nap_kick_tx_count = 5) within the fixed 250 ms brcmf_ps_nap_kick_window, while keeping upstream&#x27;s 50 ms quiet timeout…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#9045</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9045" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</a>
+          </div>
+          <p class="ledger-summary">Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream&#x27;s 50 ms quiet timeout…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T00:51:45Z" title="2027-01-02 00:51 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-linux-9023" data-tags="linux open" data-search="aurora-silicon/linux#9023 memory: apple: mcc: enable t6041 per-channel dcs dynamic power gating  enable pmgr-guarded per-channel dram channel subsystem (dcs_ctl bit(12)) dynamic power gating on t6041 (m4 max) across mcc, t6041-sleep, dt bindings, and t6041.dtsi, plus harden mcc cache-plane flush timeout a…   linux open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/linux#9023</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9023" target="_blank" rel="noopener noreferrer">memory: apple: mcc: enable T6041 per-channel DCS dynamic power gating</a>
+          </div>
+          <p class="ledger-summary">Enable PMGR-guarded per-channel DRAM Channel Subsystem (DCS_CTL BIT(12)) dynamic power gating on T6041 (M4 Max) across mcc, t6041-sleep, DT bindings, and t6041.dtsi, plus harden MCC cache-plane flush timeout a…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T00:51:39Z" title="2027-01-02 00:51 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora6)  add 0016-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. in meta_kms_plane_update_set_color_range(), pro…   open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">aurora-silicon/ubuntu-aurora#170</span>
+            <a class="ledger-title" href="https://github.com/aurora-silicon/ubuntu-aurora/pull/170" target="_blank" rel="noopener noreferrer">mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora6)</a>
+          </div>
+          <p class="ledger-summary">Add 0016-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. In meta_kms_plane_update_set_color_range(), pro…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-02T00:27:51Z" title="2027-01-02 00:27 UTC">2027-01-02</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-debian-aurora-465" data-tags="open" data-search="aurora-silicon/debian-aurora#465 mutter: fix ycbcr color range property index lookup (51.0-3+aurora9)  add 0013-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 51.0-3+aurora9. in meta_kms_plane_update_set_color_range(), prop_table.p…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1059,7 +1311,19 @@
           <p class="ledger-summary">Add 0013-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 51.0-3+aurora9. In meta_kms_plane_update_set_color_range(), prop_table.p…</p>
           
         </div>
-        <time class="ledger-date" datetime="2027-01-01T23:23:58Z" title="2027-01-01 23:23 UTC">2027-01-01</time>
+        <time class="ledger-date" datetime="2027-01-02T00:01:58Z" title="2027-01-02 00:01 UTC">2027-01-02</time>
+      </article>
+      <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6340" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6340 hyprland 0.57.2-37: power wave, yuv/browser underlay, 2x retina supersampling, trackpad physics, and render optimizations  rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). preserves plugin abi for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to c…   omarchy open">
+        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
+        <div class="ledger-main">
+          <div class="ledger-head">
+            <span class="ledger-repo">omacom/omarchy-pkgs#6340</span>
+            <a class="ledger-title" href="https://github.com/omacom/omarchy-pkgs/pull/6340" target="_blank" rel="noopener noreferrer">hyprland 0.57.2-37: power wave, YUV/browser underlay, 2x Retina supersampling, trackpad physics, and render optimizations</a>
+          </div>
+          <p class="ledger-summary">Rebased onto master (0.57.2-31 - 0.57.2-32, depends on 6339 for aquamarine =0.16.0-2.5 — merge and publish 6339 first). Preserves plugin ABI for omarchy-hyprland-titlebars / libglass_hypr.so (zero changes to C…</p>
+          
+        </div>
+        <time class="ledger-date" datetime="2027-01-01T23:46:10Z" title="2027-01-01 23:46 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-omacom-omarchy-pkgs-6339" data-tags="omarchy open" data-search="omacom/omarchy-pkgs#6339 aquamarine 0.16.0-2.6: scaled yuv scanout, overlay/underlay planes, modifier validation, and kms primary scaling  rebased onto master (0.16.0-2.4 - 0.16.0-2.5, required by 6340) with four clean patches (all applying with patch -np1 --fuzz=0, zero offsets): - aq-yuv-scaled-scanout.patch: hardware-scaled yuv (nv12/p010) pri…   omarchy open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1084,42 +1348,6 @@
           
         </div>
         <time class="ledger-date" datetime="2027-01-01T21:15:50Z" title="2027-01-01 21:15 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7641" data-tags="linux open" data-search="aurora-silicon/linux#7641 cpufreq: apple-soc: defer cluster unpark past irq-only idle wakes and cancel verify_timer  eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on apple silicon socs: - defer cluster unpark past irq-only idle wakes: split waking from wfi (apple_soc_cpufre…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7641</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7641" target="_blank" rel="noopener noreferrer">cpufreq: apple-soc: defer cluster unpark past IRQ-only idle wakes and cancel verify_timer</a>
-          </div>
-          <p class="ledger-summary">Eliminate wasted cluster unparks and redundant 1.0–1.5 ms verify_timer wakeups across idle cycles on Apple Silicon SoCs: - Defer cluster unpark past IRQ-only idle wakes: Split waking from WFI (apple_soc_cpufre…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T18:45:49Z" title="2027-01-01 18:45 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-30" data-tags="linux open" data-search="aurora-silicon/wine#30 ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 mib  1. size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 kib). on 16 kib/64 kib arm64 linux kernels, setting vprot_read on only the first…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#30</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/30" target="_blank" rel="noopener noreferrer">ntdll: size kernel_stack_guard_size to host_page_size and raise 64-bit kernel_stack_size to 4 MiB</a>
-          </div>
-          <p class="ledger-summary">1. Size kernel_stack_guard_size dynamically to max(page_size, host_page_size) in virtual_init() instead of hardcoding 0x1000 (4 KiB). On 16 KiB/64 KiB ARM64 Linux kernels, setting VPROT_READ on only the first…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T12:37:48Z" title="2027-01-01 12:37 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-29" data-tags="open" data-search="aurora-silicon/wine#29 ntdll: preserve apple apflg bit 27 in arm64 cpsr mask when supported  preserve apple apflg bit 27 (0x08000000, af) in wine&#x27;s arm64 cpsr_user_mask on linux aarch64 hosts that advertise hwcap3_apple_apflg (at_hwcap3 bit 63), while keeping 32-bit armnt contexts and non-apple arm64…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#29</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/29" target="_blank" rel="noopener noreferrer">ntdll: preserve Apple APFLG bit 27 in ARM64 CPSR mask when supported</a>
-          </div>
-          <p class="ledger-summary">Preserve Apple APFLG bit 27 (0x08000000, AF) in Wine&#x27;s ARM64 cpsr_user_mask on Linux AArch64 hosts that advertise HWCAP3_APPLE_APFLG (AT_HWCAP3 bit 63), while keeping 32-bit ARMNT contexts and non-Apple ARM64…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T12:37:45Z" title="2027-01-01 12:37 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-5289" data-tags="merged mesa" data-search="aurora-silicon/mesa#5289 agx: narrow 16-bit texture returns across acyclic nir_phi webs  extend agx_nir_opt_16bit_tex_returns() to collect connected acyclic webs of narrowable 32-bit float textures, nir_phi, mov, and vec2/vec3/vec4 nodes (e.g., if (cond) { txd } else { tex } - phi - f2f16). - ever…   merged mesa">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1157,18 +1385,6 @@
         </div>
         <time class="ledger-date" datetime="2027-01-01T11:17:06Z" title="2027-01-01 11:17 UTC">2027-01-01</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-ubuntu-aurora-170" data-tags="open" data-search="aurora-silicon/ubuntu-aurora#170 mutter: fix kms plane ycbcr color range property index lookup (50.1-0ubuntu2.5+aurora6)  add 0016-kms-plane-fix-ycbcr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. in meta_kms_plane_update_set_color_range(), pro…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/ubuntu-aurora#170</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/ubuntu-aurora/pull/170" target="_blank" rel="noopener noreferrer">mutter: fix KMS plane YCbCr color range property index lookup (50.1-0ubuntu2.5+aurora6)</a>
-          </div>
-          <p class="ledger-summary">Add 0016-kms-plane-fix-YCbCr-color-range-property-index-lookup.patch to packages/mutter/patches/ and bump packages/mutter/recipe.json to 50.1-0ubuntu2.5+aurora6. In meta_kms_plane_update_set_color_range(), pro…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T07:34:36Z" title="2027-01-01 07:34 UTC">2027-01-01</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-9061" data-tags="linux open" data-search="aurora-silicon/linux#9061 drm/aurora: fix g17p stamp-wait and ooo_start inflation in feeddetector and fdinfo  fix g17p stamp-wait and out-of-order start (ooo_start) busy-time inflation in feeddetector, fdinfo enginetime, computeowner ewma, and heavy-run accounting: - record each aurora fence&#x27;s retired firmware end tic…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1193,30 +1409,6 @@
         </div>
         <time class="ledger-date" datetime="2027-01-01T06:52:29Z" title="2027-01-01 06:52 UTC">2027-01-01</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-9023" data-tags="linux open" data-search="aurora-silicon/linux#9023 memory: apple: mcc: enable t6041 per-channel dcs dynamic power gating  enable pmgr-guarded per-channel dram channel subsystem (dcs_ctl bit(12)) dynamic power gating on t6041 (m4 max) across mcc, t6041-sleep, dt bindings, and t6041.dtsi, plus harden mcc cache-plane flush timeout a…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#9023</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9023" target="_blank" rel="noopener noreferrer">memory: apple: mcc: enable T6041 per-channel DCS dynamic power gating</a>
-          </div>
-          <p class="ledger-summary">Enable PMGR-guarded per-channel DRAM Channel Subsystem (DCS_CTL BIT(12)) dynamic power gating on T6041 (M4 Max) across mcc, t6041-sleep, DT bindings, and t6041.dtsi, plus harden MCC cache-plane flush timeout a…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T06:52:26Z" title="2027-01-01 06:52 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7633" data-tags="linux open" data-search="aurora-silicon/linux#7633 pmdomain: apple: lower audited unused boot-clkgate domains to pwrgate  add a dt-driven, census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers unused leaf boot-clkgate (target=4, actual=4) domains opted in via apple,boot-clkgate-low…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7633</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7633" target="_blank" rel="noopener noreferrer">pmdomain: apple: lower audited unused boot-CLKGATE domains to PWRGATE</a>
-          </div>
-          <p class="ledger-summary">Add a DT-driven, census-gated late_initcall_sync() cleanup writer in drivers/pmdomain/apple/pmgr-pwrstate.c that lowers unused leaf boot-CLKGATE (TARGET=4, ACTUAL=4) domains opted in via apple,boot-clkgate-low…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T06:51:17Z" title="2027-01-01 06:51 UTC">2027-01-01</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7628" data-tags="linux open" data-search="aurora-silicon/linux#7628 drm/apple: t6041: split dp2hdmi rail gate, allow failed-idle s2r, and expose power status  split the fixed dp2hdmi converter rail gate out of t6041_ext_idle, allow confirmed-dark failed-idle pipes to survive s2r/s2idle/hibernation freeze-thaw, remove the unsafe rtkit idle retry, and add read-only t6…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1228,18 +1420,6 @@
           
         </div>
         <time class="ledger-date" datetime="2027-01-01T06:51:15Z" title="2027-01-01 06:51 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7539" data-tags="linux open" data-search="aurora-silicon/linux#7539 drm/apple: v27: decouple mini-led blm settle delay from idle cache  decouple mini-led blm 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyproperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. pre…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7539</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7539" target="_blank" rel="noopener noreferrer">drm/apple: v27: decouple mini-LED BLM settle delay from idle cache</a>
-          </div>
-          <p class="ledger-summary">Decouple mini-LED BLM 9-swap standing-frame settling onto its own 300 ms v27_blm_deadline while keeping v27_idle_cache (applyProperty(138, 2) and replay registration) on the full 1000 ms v27_idle_deadline. Pre…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T06:51:13Z" title="2027-01-01 06:51 UTC">2027-01-01</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7177" data-tags="linux open" data-search="aurora-silicon/linux#7177 drm/aurora: handle sksm render channelerror events in hardirq  handle sksm render channelerror (event_tag_fault, firmware event 7) events in sksm_event7_hardirq() on sksm 27.2 / chip_f_sksm_v26b123 gpus (t6040, t6041, and m5): - previously, sksm_event7_hardirq() only matc…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
@@ -1253,30 +1433,6 @@
         </div>
         <time class="ledger-date" datetime="2027-01-01T06:51:05Z" title="2027-01-01 06:51 UTC">2027-01-01</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7347" data-tags="linux open" data-search="aurora-silicon/linux#7347 bluetooth: hci_bcm4377: quiesce to d3hot in s2idle without wake sources  allows broadcom hci_bcm4377 bluetooth controllers to quiesce and enter pci d3hot during s2idle when bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7347</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7347" target="_blank" rel="noopener noreferrer">Bluetooth: hci_bcm4377: quiesce to D3hot in s2idle without wake sources</a>
-          </div>
-          <p class="ledger-summary">Allows Broadcom hci_bcm4377 Bluetooth controllers to quiesce and enter PCI D3hot during s2idle when Bluetooth is powered off or has no wake-allowed peers configured: - bcm4377_probe() enables wakeup by default…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T06:20:59Z" title="2027-01-01 06:20 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-mesa-5241" data-tags="mesa open" data-search="aurora-silicon/mesa#5241 aurora/vk: re-admit disjoint alias_bit storage render targets to agx3b compression  re-admit vk_image_create_alias_bit into gen9 (g15/g16/g17p) agx3b lossless tile compression for color_attachment | storage render targets so disjoint placed targets on heaps without an overlapping heap-wide vk…   mesa open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/mesa#5241</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/mesa/pull/5241" target="_blank" rel="noopener noreferrer">aurora/vk: re-admit disjoint ALIAS_BIT storage render targets to AGX3B compression</a>
-          </div>
-          <p class="ledger-summary">Re-admit VK_IMAGE_CREATE_ALIAS_BIT into Gen9 (G15/G16/G17P) AGX3B lossless tile compression for COLOR_ATTACHMENT | STORAGE render targets so disjoint placed targets on heaps without an overlapping heap-wide Vk…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T06:20:31Z" title="2027-01-01 06:20 UTC">2027-01-01</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-5288" data-tags="merged mesa" data-search="aurora-silicon/mesa#5288 agx: allow varying sinking in inline-blend fs before first pixel interlock  replace the blanket uses_fbfetch_output bailout and over-broad block_has_local_pixel_load check in agx_nir_opt_sink_varyings with precise pixel-interlock cfg barriers: - compute post-interlock blocks via forwa…   merged mesa">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
@@ -1289,30 +1445,6 @@
         </div>
         <time class="ledger-date" datetime="2027-01-01T06:04:24Z" title="2027-01-01 06:04 UTC">2027-01-01</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1221" data-tags="mesa open" data-search="aurora-silicon/fedora-aurora#1221 firefox: enable wayland native video layers on apple silicon (mesa/agx)  packages wayland-native-video-layers-sdr-scanout.patch as patch906 for firefox 162.0.2 (release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across f44 and f45, byte-identical across alarm-aurora 1074, debia…   mesa open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/fedora-aurora#1221</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1221" target="_blank" rel="noopener noreferrer">firefox: enable Wayland native video layers on Apple Silicon (Mesa/AGX)</a>
-          </div>
-          <p class="ledger-summary">Packages wayland-native-video-layers-sdr-scanout.patch as Patch906 for firefox 162.0.2 (Release: 1%{?dist}.aurora6 - 1%{?dist}.aurora7, shared across F44 and F45, byte-identical across alarm-aurora 1074, debia…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T05:50:33Z" title="2027-01-01 05:50 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-vkd3d-proton-48" data-tags="open" data-search="aurora-silicon/vkd3d-proton#48 vkd3d: fix out-of-bounds multi-rt indexing in relaxed resuming beginrenderpass  1. fix a pre-existing out-of-bounds read in d3d12_command_list_beginrenderpass() under relaxed resuming passes where rt[i].beginningaccess indexed render_targets[2 i] past the end of render_targets (rt is alre…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/vkd3d-proton#48</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/vkd3d-proton/pull/48" target="_blank" rel="noopener noreferrer">vkd3d: fix out-of-bounds multi-RT indexing in relaxed resuming BeginRenderPass</a>
-          </div>
-          <p class="ledger-summary">1. Fix a pre-existing out-of-bounds read in d3d12_command_list_BeginRenderPass() under relaxed RESUMING passes where rt[i].BeginningAccess indexed render_targets[2 i] past the end of render_targets (rt is alre…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2027-01-01T05:02:56Z" title="2027-01-01 05:02 UTC">2027-01-01</time>
-      </article>
       <article class="ledger-row" id="pr-omacom-omarchy-23702" data-tags="omarchy open" data-search="omacom/omarchy#23702 re-acquire splash textinput activefocus after seat keyboard reset  problem when the quickshell login screen (default/splash/ui/greeter.qml) goes through a suspend/resume cycle or a vt switch (chvt 2; chvt 1), typing stops working even though hyprland and quickshell are still…   omarchy open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1324,30 +1456,6 @@
           
         </div>
         <time class="ledger-date" datetime="2027-01-01T02:24:12Z" title="2027-01-01 02:24 UTC">2027-01-01</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7636" data-tags="linux open" data-search="aurora-silicon/linux#7636 drm/apple: batch iomfb rtkit messages via recv_message_early ring  implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s rtkit ops for iomfb_endpoint (0x37) so routine 120 hz iomfb mailbox bursts stop triggering per-message gfp_atomic work allocations and wq_hig…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7636</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7636" target="_blank" rel="noopener noreferrer">drm/apple: batch IOMFB RTKit messages via recv_message_early ring</a>
-          </div>
-          <p class="ledger-summary">Implement .recv_message_early (dcp_recv_msg_early()) on apple-dcp&#x27;s RTKit ops for IOMFB_ENDPOINT (0x37) so routine 120 Hz IOMFB mailbox bursts stop triggering per-message GFP_ATOMIC work allocations and WQ_HIG…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T23:09:45Z" title="2026-12-31 23:09 UTC">2026-12-31</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8747" data-tags="linux open" data-search="aurora-silicon/linux#8747 drm/aurora: support multiple end-timestamp copies per packet  add drm_aurora_sub_end_timestamp_copies (= 9) and advertise drm_aurora_feat_end_timestamp_copies (= 1ull tsdropnode - stampslot completion across all scheduling tiers before signaling output fences (failing ki…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8747</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8747" target="_blank" rel="noopener noreferrer">drm/aurora: support multiple end-timestamp copies per packet</a>
-          </div>
-          <p class="ledger-summary">Add DRM_AURORA_SUB_END_TIMESTAMP_COPIES (= 9) and advertise DRM_AURORA_FEAT_END_TIMESTAMP_COPIES (= 1ULL TsDropNode - StampSlot completion across all scheduling tiers before signaling output fences (failing KI…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T23:09:41Z" title="2026-12-31 23:09 UTC">2026-12-31</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-mesa-5239" data-tags="merged mesa" data-search="aurora-silicon/mesa#5239 aurora/compiler: make agx_repair_ssa iterative and trim compiler stack frames  eliminate c-stack overflow and trivial-phi explosion when compiling large spilling shaders under proton/wine&#x27;s 1 mib unix syscall stack: 1. replace mutual c-stack recursion (resolve_read() add_phi_operands())…   merged mesa">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1481,30 +1589,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-31T09:41:04Z" title="2026-12-31 09:41 UTC">2026-12-31</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-8721" data-tags="linux open" data-search="aurora-silicon/linux#8721 thunderbolt: bound xdomain property dag amplification and harden tbnet rx/tx  fixes two memory-safety and denial-of-service bugs reachable from untrusted external thunderbolt/usb4 xdomain and thunderboltip peers (rebased onto main after 8709 landed the switch.c and ctl.c fixes): - prope…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#8721</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/8721" target="_blank" rel="noopener noreferrer">thunderbolt: bound XDomain property DAG amplification and harden tbnet RX/TX</a>
-          </div>
-          <p class="ledger-summary">Fixes two memory-safety and denial-of-service bugs reachable from untrusted external Thunderbolt/USB4 XDomain and ThunderboltIP peers (rebased onto main after 8709 landed the switch.c and ctl.c fixes): - Prope…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T09:27:09Z" title="2026-12-31 09:27 UTC">2026-12-31</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7634" data-tags="linux open" data-search="aurora-silicon/linux#7634 nvme-apple: arm cold-boot axi2af-ans gating on t6041  enable cold-boot axi2af-ans idle fabric gating on t6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on t6041: allow an optional fourth register window (&quot;axi2af&quot;) on apple,t6041-nvm…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7634</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7634" target="_blank" rel="noopener noreferrer">nvme-apple: arm cold-boot axi2af-ans gating on T6041</a>
-          </div>
-          <p class="ledger-summary">Enable cold-boot axi2af-ans idle fabric gating on T6041 in nvme-apple: 1. dt-bindings: nvme: apple: document optional axi2af reg on T6041: allow an optional fourth register window (&quot;axi2af&quot;) on apple,t6041-nvm…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-31T08:23:38Z" title="2026-12-31 08:23 UTC">2026-12-31</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7196" data-tags="linux open" data-search="aurora-silicon/linux#7196 hid: appletb-kbd: defer fn mode switches out of atomic input event context  appletb_kbd_inp_event() runs inside input.c&#x27;s dev- event_lock spinlock (irqs disabled) and rcu_read_lock(), yet previously invoked appletb_kbd_set_mode() synchronously, which calls hid_hw_power() - usbhid_powe…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1528,18 +1612,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-31T06:21:06Z" title="2026-12-31 06:21 UTC">2026-12-31</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-9045" data-tags="linux open" data-search="aurora-silicon/linux#9045 wifi: brcmfmac: raise ps_nap tx fast-wake burst threshold to 5 frames  raise the brcmfmac ps_nap unicast tx fast-wake burst threshold from 2 to 5 frames (brcmf_ps_nap_kick_tx_count = 5) within the fixed 250 ms brcmf_ps_nap_kick_window, while keeping upstream&#x27;s 50 ms quiet timeout…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#9045</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/9045" target="_blank" rel="noopener noreferrer">wifi: brcmfmac: raise ps_nap TX fast-wake burst threshold to 5 frames</a>
-          </div>
-          <p class="ledger-summary">Raise the brcmfmac ps_nap unicast TX fast-wake burst threshold from 2 to 5 frames (BRCMF_PS_NAP_KICK_TX_COUNT = 5) within the fixed 250 ms BRCMF_PS_NAP_KICK_WINDOW, while keeping upstream&#x27;s 50 ms quiet timeout…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-30T21:19:43Z" title="2026-12-30 21:19 UTC">2026-12-30</time>
       </article>
       <article class="ledger-row" id="pr-vkpdeveloper-t3code-rune-43" data-tags="merged" data-search="vkpdeveloper/t3code-rune#43 perf(timeline,markdown): reduce scroll and streaming frame spikes  summary improves timeline scrolling and streaming latency on long threads, and fixes two utf-8 char-boundary panics in t3-markdown inline-code path parsing: 1. skip o(n) row fingerprint scan on text-only strea…   merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1565,30 +1637,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-30T16:27:24Z" title="2026-12-30 16:27 UTC">2026-12-30</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7631" data-tags="linux open" data-search="aurora-silicon/linux#7631 arm64: dts: apple: t6041-j614c-j616c: enable sn012776 shutdown-dance  enable apple,shutdown-dance on all six sn012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping sdz-supp…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7631</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7631" target="_blank" rel="noopener noreferrer">arm64: dts: apple: t6041-j614c-j616c: enable SN012776 shutdown-dance</a>
-          </div>
-          <p class="ledger-summary">Enable apple,shutdown-dance on all six SN012776 speaker amplifiers (speaker {left,right} {woof1,woof2,tweet}) in arch/arm64/boot/dts/apple/t6041-j614c-j616c.dtsi, matching t8132-j604.dts while keeping SDZ-supp…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-30T12:23:26Z" title="2026-12-30 12:23 UTC">2026-12-30</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7197" data-tags="linux open" data-search="aurora-silicon/linux#7197 drm/tiny: appletbdrm: avoid vmalloc usb dma buffers and short-read header checks  fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. usb dma-api violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7197</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7197" target="_blank" rel="noopener noreferrer">drm/tiny: appletbdrm: avoid vmalloc USB DMA buffers and short-read header checks</a>
-          </div>
-          <p class="ledger-summary">Fix two bugs in drivers/gpu/drm/tiny/appletbdrm.c: 1. USB DMA-API violation: appletbdrm_plane_begin_fb_access() accumulated frames_size without overflow checks and allocated appletbdrm_state- request via kvzal…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-30T12:22:56Z" title="2026-12-30 12:22 UTC">2026-12-30</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-7426" data-tags="linux open" data-search="aurora-silicon/linux#7426 arm64: dts: apple: t6041-j616c: enable linear overlay below desktop  enable the three-surface dcp layout (apple,iomfb-surfaces = ;) in arch/arm64/boot/dts/apple/t6041-j616c.dts now that the driver support and 3-layer capture-indicator arbitration landed in 8863 (f610870dee7f).…   linux open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1600,18 +1648,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-30T10:17:36Z" title="2026-12-30 10:17 UTC">2026-12-30</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-linux-7632" data-tags="linux open" data-search="aurora-silicon/linux#7632 pci: apple: arm t6041 axi2af idle fabric gating at probe  arm the t6041 gp pcie axi2af idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…   linux open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/linux#7632</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/linux/pull/7632" target="_blank" rel="noopener noreferrer">PCI: apple: arm T6041 AXI2AF idle fabric gating at probe</a>
-          </div>
-          <p class="ledger-summary">Arm the T6041 GP PCIe AXI2AF idle-gating enable bits (+0x104 and +0x108 bit 0) inside apple_pcie_probe() right after mapping the host&#x27;s axi2af window and before apple_pcie_host_init() enumerates any endpoint.…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-30T08:21:08Z" title="2026-12-30 08:21 UTC">2026-12-30</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8751" data-tags="linux merged" data-search="aurora-silicon/linux#8751 drm/aurora: skip unused timeline inner_chain on non-hal300 queues  skip allocating and chaining an unused mirror dma_fence_chain (inner_chain_node) on anchored cumulative timeline submissions for non-hal300 gpus (!is_m5_family()). - drivers/gpu/drm/aurora/shim_internal.h, shi…   linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -1757,18 +1793,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-29T17:29:51Z" title="2026-12-29 17:29 UTC">2026-12-29</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-wine-3" data-tags="open" data-search="aurora-silicon/wine#3 ntdll: tighten arm64 alert spin bounds, add wfxt waits &amp; alert cache, and call sched_yield directly  rebased onto main (following 1) and updated after review to remove the global spinner concurrency cap while keeping tighter per-thread spin bounds, wfxt wait support, per-thread alert entry caching, and direct…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/wine#3</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/wine/pull/3" target="_blank" rel="noopener noreferrer">ntdll: Tighten ARM64 alert spin bounds, add WFxT waits &amp; alert cache, and call sched_yield directly</a>
-          </div>
-          <p class="ledger-summary">Rebased onto main (following 1) and updated after review to remove the global spinner concurrency cap while keeping tighter per-thread spin bounds, WFxT wait support, per-thread alert entry caching, and direct…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T14:11:48Z" title="2026-12-29 14:11 UTC">2026-12-29</time>
-      </article>
       <article class="ledger-row" id="pr-axxzywastaken-cordial-silicon-3" data-tags="open" data-search="axxzywastaken/cordial-silicon#3 default to drs/performance fastflags and more-cores throughput mode  make the verified apple silicon drs and roblox performance fastflags built-in defaults in cordial-runtime, and default shellconfig::graphics_optimization_mode to morecores (&quot;more-cores&quot;, setting cordial_perfor…   open">
         <div class="ledger-status"><span class="pill pill-open">Open</span></div>
         <div class="ledger-main">
@@ -1877,18 +1901,6 @@
         </div>
         <time class="ledger-date" datetime="2026-12-29T06:52:39Z" title="2026-12-29 06:52 UTC">2026-12-29</time>
       </article>
-      <article class="ledger-row" id="pr-aurora-silicon-fedora-aurora-1220" data-tags="open" data-search="aurora-silicon/fedora-aurora#1220 kwin: enable apple dcp legacy ycbcr offload and underlay planes  packages two apple dcp drm patches for kwin 6.8.4 (release: 3%{?dist}.aurora10 - 3%{?dist}.aurora11, rebased on main and byte-identical to aurora-silicon/alarm-aurora 1073): - patch17 (0017-drm-legacy-yuv-colo…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/fedora-aurora#1220</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/fedora-aurora/pull/1220" target="_blank" rel="noopener noreferrer">kwin: enable Apple DCP legacy YCbCr offload and underlay planes</a>
-          </div>
-          <p class="ledger-summary">Packages two Apple DCP DRM patches for kwin 6.8.4 (Release: 3%{?dist}.aurora10 - 3%{?dist}.aurora11, rebased on main and byte-identical to aurora-silicon/alarm-aurora 1073): - Patch17 (0017-drm-legacy-yuv-colo…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T04:50:37Z" title="2026-12-29 04:50 UTC">2026-12-29</time>
-      </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8703" data-tags="linux merged" data-search="aurora-silicon/linux#8703 drm/aurora: fix stampslot fence seqno ordering and hal200 mesh_ticket deadlock  - fix fencecontexts::new_fence_in()&#x27;s off-by-one bounds check (context = self.count) and add fencecontexts::context_id(). - defer fencecontexts::new_fence_in() from stampslot::prepare_in() into stampslot::push…   linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
         <div class="ledger-main">
@@ -1924,18 +1936,6 @@
           
         </div>
         <time class="ledger-date" datetime="2026-12-29T03:09:15Z" title="2026-12-29 03:09 UTC">2026-12-29</time>
-      </article>
-      <article class="ledger-row" id="pr-aurora-silicon-alarm-aurora-1075" data-tags="open" data-search="aurora-silicon/alarm-aurora#1075 mutter-aurora: fix ycbcr color_range property index lookup  packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora 51.2 (pkgrel 3 - 4): - fixes meta_kms_plane_update_set_color_range() in src/backends/native/meta-kms-plane.c to index prop_table…   open">
-        <div class="ledger-status"><span class="pill pill-open">Open</span></div>
-        <div class="ledger-main">
-          <div class="ledger-head">
-            <span class="ledger-repo">aurora-silicon/alarm-aurora#1075</span>
-            <a class="ledger-title" href="https://github.com/aurora-silicon/alarm-aurora/pull/1075" target="_blank" rel="noopener noreferrer">mutter-aurora: fix YCbCr COLOR_RANGE property index lookup</a>
-          </div>
-          <p class="ledger-summary">Packages 0014-kms-plane-fix-ycbcr-color-range-prop-index.patch for mutter-aurora 51.2 (pkgrel 3 - 4): - Fixes meta_kms_plane_update_set_color_range() in src/backends/native/meta-kms-plane.c to index prop_table…</p>
-          
-        </div>
-        <time class="ledger-date" datetime="2026-12-29T02:50:39Z" title="2026-12-29 02:50 UTC">2026-12-29</time>
       </article>
       <article class="ledger-row" id="pr-aurora-silicon-linux-8719" data-tags="linux merged" data-search="aurora-silicon/linux#8719 drm/aurora: skip vm::inner lock in footprint::fill_in_vm when unaliased  - track per-bo live mapping counts, aliased bo count, and single_page mapping count inside mappings (using pre-reserved rbtreenodereservation nodes alongside mapnode, keeping vmmapping at 32 bytes), and mirror…   linux merged">
         <div class="ledger-status"><span class="pill pill-merged">Merged</span></div>
@@ -2006,7 +2006,7 @@
     </section>
     </main>
     <footer>
-      <span>By AxxzyWasTaken. Updated 2027-01-01 23:59 UTC.</span>
+      <span>By AxxzyWasTaken. Updated 2027-01-02 05:55 UTC.</span>
       <span class="foot-links">
         <a href="https://github.com/AxxzyWasTaken" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="feed.xml">RSS</a>
